@@ -22,6 +22,9 @@
     <script async src="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/dist/theme-bundle.font.js"></script>
     <link data-stencil-stylesheet="" href="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/css/theme-b71ac2a0-c91f-013f-0e44-6ac23dbe5adc.css" rel="stylesheet"/>
     <link href="/assets/tyvor/tyvor-custom.css" rel="stylesheet"/>
+    <script defer src="/assets/tyvor/three.min.js"></script>
+    <script defer src="/assets/tyvor/GLTFLoader.js"></script>
+    <script defer src="/assets/tyvor/tyvor-3d-story.js"></script>
     <script defer src="/assets/tyvor/tyvor-store.js"></script>
 </head>
 <body class="page-type-default" data-page-type="default" style="--swiper-pagination-bullet-inactive-color: transparent;--swiper-pagination-color: #001B44; --scroll: 0">
@@ -190,72 +193,47 @@
 </header>
 <div class="body" data-currency-code="USD" id="main-content">
 
-    <section class="slideshow swiper haloSwiper" data-halo-load="animation" data-swiper-autoplay="true" data-swiper-delay="5500" data-swiper-pag="true" data-swiper-speed="1200">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide swiper-slide--first is-tyvor-active o-h" data-hero-slide="0">
-                <div class="heroCarousel-image-wrapper pos-relative halo-fadeZoom">
-                    <a aria-label="Slide number 1" class="image" href="/tyvor-v1-base/">
-                        <img alt="TYVOR V1 Base 1W ExpressLRS 2.4 GHz Controller" class="heroCarousel-image w-100 b-r-0" src="/assets/tyvor/banners/hero-1-tyvor-v1.jpg"/>
-                    </a>
-                    <div class="heroCarousel-content heroCarousel-content--left">
-                        <h2 class="heroCarousel-title f-h1 m-b-16 m-b-8-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block">Aware in Control. 1W ExpressLRS in Your Palm.</span>
-                        </h2>
-                        <p class="heroCarousel-description m-b-32 m-b-tb m-b-16-mb l-h-extra f-size-large f-root-tb f-size-small-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block" data-halo-animate="2">TYVOR V1 (Base) — Built on SaolaLink V1 PCB with an integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, and 4-bearing Hall-effect gimbals.</span>
-                        </p>
-                        <div class="heroCarousel-action o-h">
-                            <a aria-label="Explore TYVOR V1 Base" class="button button--primary button--large f-size-large f-root-tb f-size-small-mb m-0 halo-fadeInUp" href="/tyvor-v1-base/">
-                                <span>Explore TYVOR V1</span>
-                            </a>
-                        </div>
-                    </div>
+    <section class="tyvor-3d-story tyvor-3d-hero" id="tyvor-3d-story" aria-label="TYVOR V1 Interactive 3D Hero Teardown">
+        <div class="tyvor-3d-sticky">
+            <div class="tyvor-3d-topbar">
+                <span class="tyvor-3d-eyebrow">Interactive 3D Teardown · Scroll to Explore Components</span>
+                <div class="tyvor-3d-topbar-actions">
+                    <span class="tyvor-3d-drag-hint">Drag 3D model to rotate 360°</span>
+                    <button type="button" class="tyvor-3d-btn" id="tyvor-3d-explode-btn">Explode All</button>
                 </div>
             </div>
 
-            <div class="swiper-slide o-h" data-hero-slide="1">
-                <div class="heroCarousel-image-wrapper pos-relative halo-fadeZoom">
-                    <a aria-label="Slide number 2" class="image" href="/edgetx-elrs/">
-                        <img alt="TYVOR SaolaLink V1 and V2 Hardware Platform" class="heroCarousel-image w-100 b-r-0" src="/assets/tyvor/banners/hero-2-ergonomics.jpg"/>
-                    </a>
-                    <div class="heroCarousel-content heroCarousel-content--right">
-                        <h2 class="heroCarousel-title f-h1 m-b-16 m-b-8-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block">From DIY Kit to 10-Inch GCS.</span>
-                        </h2>
-                        <p class="heroCarousel-description m-b-32 m-b-tb m-b-16-mb l-h-extra f-size-large f-root-tb f-size-small-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block" data-halo-animate="2">Five purpose-built controllers unified by 1W ExpressLRS 2.4 GHz &amp; SaolaLink V1/V2 PCBs: Edu DIY Kit, V1 Base, Pro Gamepad, Android Tab 7, and GCS 10.</span>
-                        </p>
-                        <div class="heroCarousel-action o-h">
-                            <a aria-label="View Full Roadmap" class="button button--primary button--large f-size-large f-root-tb f-size-small-mb m-0 halo-fadeInUp" href="/shop/">
-                                <span>View 5-Product Lineup</span>
-                            </a>
+            <div class="tyvor-3d-stage">
+                <aside class="tyvor-3d-hud" aria-live="polite">
+                    <div class="tyvor-3d-hud-head">
+                        <span class="tyvor-3d-tag" id="tyvor-3d-tag">TYVOR V1 · 1W EXPRESSLRS</span>
+                        <span class="tyvor-3d-step" id="tyvor-3d-step">01 / 06</span>
+                    </div>
+                    <div class="tyvor-3d-media-banner">
+                        <img id="tyvor-3d-thumb" src="/assets/tyvor/thumbs/banner-1-overview.jpg" alt="TYVOR V1 Component"/>
+                    </div>
+                    <h2 class="tyvor-3d-title" id="tyvor-3d-title">Aware in Control. 1W ExpressLRS in Your Palm.</h2>
+                    <p class="tyvor-3d-desc" id="tyvor-3d-desc">TYVOR V1 (Base) — Built on SaolaLink V1 PCB with an integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, and 4-bearing Hall-effect gimbals.</p>
+                    <div class="tyvor-3d-specs" id="tyvor-3d-specs"></div>
+                    <div class="tyvor-3d-hud-foot">
+                        <a class="tyvor-3d-cta" href="/tyvor-v1-base/">Explore TYVOR V1</a>
+                        <div class="tyvor-3d-arrows">
+                            <button type="button" class="tyvor-3d-btn" id="tyvor-3d-prev" aria-label="Previous component">&larr; Prev</button>
+                            <button type="button" class="tyvor-3d-btn" id="tyvor-3d-next" aria-label="Next component">Next &rarr;</button>
                         </div>
                     </div>
-                </div>
+                </aside>
+
+                <div class="tyvor-3d-canvas-wrap" id="tyvor-3d-canvas-wrap" aria-label="3D TYVOR V1 Controller Model"></div>
             </div>
 
-            <div class="swiper-slide o-h" data-hero-slide="2">
-                <div class="heroCarousel-image-wrapper pos-relative halo-fadeZoom">
-                    <a aria-label="Slide number 3" class="image" href="/about-us/">
-                        <img alt="Saolatek UAV Ecosystem Vatomus 850 and First Aid S1100" class="heroCarousel-image w-100 b-r-0" src="/assets/tyvor/banners/hero-3-ecosystem.jpg"/>
-                    </a>
-                    <div class="heroCarousel-content heroCarousel-content--left">
-                        <h2 class="heroCarousel-title f-h1 m-b-16 m-b-8-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block">Engineered in Vietnam by Saolatek.</span>
-                        </h2>
-                        <p class="heroCarousel-description m-b-32 m-b-tb m-b-16-mb l-h-extra f-size-large f-root-tb f-size-small-mb o-h">
-                            <span class="halo-fadeInUp d-inline-block" data-halo-animate="2">Field-validated alongside Saolatek UAV platforms including Vatomus 850 and First Aid S1100 at Saigon Hi-Tech Park.</span>
-                        </p>
-                        <div class="heroCarousel-action o-h">
-                            <a aria-label="About Saolatek" class="button button--primary button--large f-size-large f-root-tb f-size-small-mb m-0 halo-fadeInUp" href="/about-us/">
-                                <span>About Saolatek</span>
-                            </a>
-                        </div>
-                    </div>
+            <div class="tyvor-3d-bottombar">
+                <div class="tyvor-3d-chapters" id="tyvor-3d-chapters" role="tablist" aria-label="Hardware Layers"></div>
+                <div class="tyvor-3d-progress" aria-hidden="true">
+                    <div class="tyvor-3d-progress-fill" id="tyvor-3d-progress-fill"></div>
                 </div>
             </div>
         </div>
-        <div class="swiper-pagination"></div>
     </section>
 
     <div class="main full">

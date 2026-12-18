@@ -520,7 +520,273 @@
         }
     });
 
+    function initUnifiedHeader() {
+        const header = document.querySelector('header.header');
+        if (!header || header.dataset.tyvorUnified === '1') return;
+
+        const topCenter = header.querySelector('.halo-topHeader .topHeader-item.center');
+        const bottomNav = header.querySelector('.halo-bottomHeader .navPages-container');
+        const quickSearch = topCenter ? topCenter.querySelector('.item--quicksearch') : null;
+        const rightActions = header.querySelector('.halo-topHeader .topHeader-item.right .navUser-section');
+
+        if (!topCenter || !bottomNav) return;
+        header.dataset.tyvorUnified = '1';
+
+        // Move main navigation into the single top header center slot
+        bottomNav.classList.add('tyvor-unified-nav');
+        topCenter.appendChild(bottomNav);
+
+        // Add clean tooltips to icon-only utility buttons
+        const accountLink = header.querySelector('.topHeader-item.right .navUser-item--account .navUser-action');
+        if (accountLink && !accountLink.getAttribute('title')) accountLink.setAttribute('title', 'Partner Portal');
+        const wishLink = header.querySelector('.topHeader-item.right .navUser-item--wishlist .navUser-action');
+        if (wishLink && !wishLink.getAttribute('title')) wishLink.setAttribute('title', 'Wish Lists');
+
+        // Move search form into a clean expandable popover below the single bar
+        if (quickSearch && rightActions) {
+            const popover = document.createElement('div');
+            popover.className = 'tyvor-search-popover';
+            popover.setAttribute('role', 'search');
+
+            const inner = document.createElement('div');
+            inner.className = 'tyvor-search-popover-inner';
+            inner.appendChild(quickSearch);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'tyvor-search-close';
+            closeBtn.setAttribute('aria-label', 'Close search');
+            closeBtn.innerHTML = '&times;';
+            inner.appendChild(closeBtn);
+
+            popover.appendChild(inner);
+            header.appendChild(popover);
+
+            const searchLi = document.createElement('li');
+            searchLi.className = 'navUser-item navUser-item--alt navUser-item--search';
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'tyvor-search-toggle';
+            toggleBtn.setAttribute('aria-label', 'Search products');
+            toggleBtn.setAttribute('title', 'Search');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use xlink:href="#icon-search-2"></use></svg>';
+            searchLi.appendChild(toggleBtn);
+            rightActions.insertBefore(searchLi, rightActions.firstChild);
+
+            const setOpen = open => {
+                popover.classList.toggle('is-open', open);
+                toggleBtn.classList.toggle('is-active', open);
+                toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) {
+                    const inp = popover.querySelector('input');
+                    if (inp) setTimeout(() => inp.focus(), 30);
+                }
+            };
+
+            toggleBtn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen(!popover.classList.contains('is-open'));
+            });
+
+            closeBtn.addEventListener('click', () => setOpen(false));
+
+            document.addEventListener('click', e => {
+                if (popover.classList.contains('is-open') && !popover.contains(e.target) && !toggleBtn.contains(e.target)) {
+                    setOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && popover.classList.contains('is-open')) {
+                    setOpen(false);
+                }
+            });
+        }
+    }
+
+    /* ======================================================================
+       Global EN / VI Language Switcher (All 26 Pages + 3D Scrollytelling)
+       ====================================================================== */
+    const LANG_KEY = 'tyvor_lang';
+    const VI_DICT = {
+        // Header & Navigation
+        'Home': 'Trang chủ',
+        'Products': 'Sản phẩm',
+        'TYVOR V1': 'TYVOR V1',
+        'ELRS 1W & PCB': 'ELRS 1W & Mạch PCB',
+        'Download': 'Tải về',
+        'Support': 'Hỗ trợ',
+        'About Us': 'Về chúng tôi',
+        'Base Controller': 'Tay cầm tiêu chuẩn',
+        'Education DIY Kit': 'Bộ kit giáo dục DIY',
+        'Pro Gamepad': 'Tay cầm Pro Gamepad',
+        '7" Android Smart RC': 'Tay cầm Android 7"',
+        '10" GCS Station': 'Trạm mặt đất GCS 10"',
+        'Partner Portal': 'Cổng đối tác',
+        'Wish Lists': 'Yêu thích',
+        'Quote Cart': 'Báo giá',
+        'Skip to main content': 'Chuyển đến nội dung chính',
+
+        // Hero Slideshow
+        'Aware in Control. 1W ExpressLRS in Your Palm.': 'Làm Chủ Điều Khiển. ExpressLRS 1W Trong Lòng Bàn Tay.',
+        'TYVOR V1 (Base) — Built on SaolaLink V1 PCB with an integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, and 4-bearing Hall-effect gimbals.': 'TYVOR V1 (Bản Tiêu Chuẩn) — Phát triển trên bo mạch SaolaLink V1 tích hợp mô-đun RF ExpressLRS 2.4 GHz 1W, hệ điều hành EdgeTX và cặp gimbal Hall 4 bạc đạn.',
+        'Explore TYVOR V1': 'Khám phá TYVOR V1',
+        'From DIY Kit to 10-Inch GCS.': 'Từ Bộ Kit DIY Đến Trạm Điều Khiển 10-Inch.',
+        'Five purpose-built controllers unified by 1W ExpressLRS 2.4 GHz & SaolaLink V1/V2 PCBs: Edu DIY Kit, V1 Base, Pro Gamepad, Android Tab 7, and GCS 10.': 'Năm dòng tay điều khiển chuyên dụng dùng chung nền tảng ExpressLRS 2.4 GHz 1W & mạch SaolaLink V1/V2: Edu DIY Kit, V1 Base, Pro Gamepad, Android Tab 7 và GCS 10.',
+        'View 5-Product Lineup': 'Xem 5 dòng sản phẩm',
+        'Engineered in Vietnam by Saolatek.': 'Thiết Kế & Chế Tạo Tại Việt Nam Bởi Saolatek.',
+        'Field-validated alongside Saolatek UAV platforms including Vatomus 850 and First Aid S1100 at Saigon Hi-Tech Park.': 'Kiểm chứng thực địa cùng các dòng UAV của Saolatek như Vatomus 850 và First Aid S1100 tại Khu Công nghệ cao TP.HCM.',
+        'About Saolatek': 'Về Saolatek',
+
+        // Homepage Sections & Product Cards
+        '5 Product Pillars': '5 Dòng Sản Phẩm Chủ Lực',
+        'View All': 'Xem tất cả',
+        'TYVOR Hardware Lineup': 'Hệ Sinh Thái Phần Cứng TYVOR',
+        'Compare All 5 Models': 'So sánh cả 5 mẫu',
+        'Flagship · 1W': 'Chủ lực · 1W',
+        'Edu DIY': 'Giáo dục DIY',
+        'Request Quote': 'Yêu cầu báo giá',
+        'Coming Soon': 'Sắp ra mắt',
+        'TYVOR V1 (Base Edition) — 1W ExpressLRS 2.4 GHz Controller': 'TYVOR V1 (Bản Tiêu Chuẩn) — Tay Điều Khiển ExpressLRS 2.4 GHz 1W',
+        'TYVOR Edu DIY Kit — Self-Assembly UAV Controller Kit': 'TYVOR Edu DIY Kit — Bộ Kit Tự Lắp Ráp Tay Điều Khiển UAV',
+        'TYVOR Pro (Gamepad Edition) — Ergonomic 1W ELRS Controller': 'TYVOR Pro (Bản Gamepad) — Tay Điều Khiển 1W ELRS Công Thái Học',
+        'TYVOR Tab 7 — 7-Inch Android Integrated Smart Controller': 'TYVOR Tab 7 — Tay Điều Khiển Thông Minh Tích Hợp Android 7 Inch',
+        'TYVOR GCS 10 — 10-Inch Industrial Ground Control Station': 'TYVOR GCS 10 — Trạm Điều Khiển Mặt Đất Công Nghiệp 10 Inch',
+        'Designed for the Field. Powered by 1W ELRS.': 'Sinh Ra Cho Thực Địa. Sức Mạnh Từ 1W ELRS.',
+        'Every TYVOR controller is built around our in-house SaolaLink PCB architecture and integrated 1W ExpressLRS 2.4 GHz RF module — scaling seamlessly from our current TYVOR V1 Base to Edu DIY Kits, Pro Gamepads, 7-inch Android Smart RCs, and 10-inch Industrial GCS consoles.': 'Mọi tay điều khiển TYVOR đều xây dựng trên kiến trúc mạch SaolaLink tự chủ và mô-đun RF ExpressLRS 2.4 GHz 1W tích hợp — mở rộng liền mạch từ TYVOR V1 Base đến Edu DIY Kit, Pro Gamepad, Android 7 inch và Trạm GCS 10 inch.',
+        'Inspect SaolaLink PCBs': 'Khám phá mạch SaolaLink',
+
+        // Subscribe & Footer
+        'Be the first to know': 'Nhận thông tin ra mắt sớm nhất',
+        'Get launch notifications for TYVOR Edu DIY Kit, TYVOR Pro Gamepad, TYVOR Tab 7, and TYVOR GCS 10.': 'Đăng ký nhận thông báo mở bán TYVOR Edu DIY Kit, TYVOR Pro Gamepad, TYVOR Tab 7 và TYVOR GCS 10.',
+        'Subscribe': 'Đăng ký',
+        'TYVOR LINEUP': 'DÒNG SẢN PHẨM TYVOR',
+        'TECHNOLOGY': 'CÔNG NGHỆ',
+        'SUPPORT': 'HỖ TRỢ',
+        'RESOURCES': 'TÀI NGUYÊN',
+        'TYVOR V1 (Base)': 'TYVOR V1 (Tiêu chuẩn)',
+        'TYVOR V1 Deep Dive': 'Chi tiết TYVOR V1',
+        '1W ELRS & SaolaLink PCBs': '1W ELRS & Mạch SaolaLink',
+        'Download Center': 'Trung tâm tải về',
+        'Support & ODM/OEM': 'Hỗ trợ & ODM/OEM',
+        'Contact Us': 'Liên hệ',
+        'Warranty Policy': 'Chính sách bảo hành',
+        'Privacy Policy': 'Chính sách bảo mật',
+        'EdgeTX & 1W ELRS FAQ': 'Hỏi đáp EdgeTX & 1W ELRS',
+        'Add to Quote Cart': 'Thêm vào giỏ báo giá',
+        'Full Specs & Gallery': 'Thông số & Hình ảnh',
+        'View Product': 'Xem sản phẩm',
+        'Continue Browsing': 'Tiếp tục xem sản phẩm',
+        'Proceed to Quote Request (Saolatek Sales)': 'Gửi yêu cầu báo giá (Kinh doanh Saolatek)'
+    };
+
+    const VI_PLACEHOLDERS = {
+        'Search TYVOR V1, Edu Kit, Pro Gamepad, Tab 7, GCS 10...': 'Tìm TYVOR V1, Edu Kit, Pro Gamepad, Tab 7, GCS 10...',
+        'Your email address': 'Nhập địa chỉ email của bạn'
+    };
+
+    function applyLanguage(lang) {
+        const normalized = lang === 'vi' ? 'vi' : 'en';
+        window.TYVOR_LANG = normalized;
+        try { localStorage.setItem(LANG_KEY, normalized); } catch (e) { }
+        document.documentElement.lang = normalized;
+
+        // Translate text nodes losslessly (storing original EN on parent or weak map)
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') continue;
+            if (parent.closest('#tyvor-3d-story')) continue; // 3D story handles its own localized chapters
+
+            const orig = node._tyvorEn !== undefined ? node._tyvorEn : node.nodeValue;
+            const trimmed = orig.trim();
+            if (!trimmed) continue;
+
+            if (VI_DICT[trimmed]) {
+                if (node._tyvorEn === undefined) node._tyvorEn = orig;
+                if (normalized === 'vi') {
+                    node.nodeValue = orig.replace(trimmed, VI_DICT[trimmed]);
+                } else {
+                    node.nodeValue = node._tyvorEn;
+                }
+            }
+        }
+
+        // Translate input placeholders and submit values
+        document.querySelectorAll('input[placeholder]').forEach(inp => {
+            if (inp.dataset.tyvorEnPh === undefined) inp.dataset.tyvorEnPh = inp.getAttribute('placeholder') || '';
+            const origPh = inp.dataset.tyvorEnPh;
+            if (VI_PLACEHOLDERS[origPh]) {
+                inp.setAttribute('placeholder', normalized === 'vi' ? VI_PLACEHOLDERS[origPh] : origPh);
+            }
+        });
+
+        document.querySelectorAll('input[type="submit"][value]').forEach(inp => {
+            if (inp.dataset.tyvorEnVal === undefined) inp.dataset.tyvorEnVal = inp.value;
+            const origVal = inp.dataset.tyvorEnVal;
+            if (VI_DICT[origVal]) {
+                inp.value = normalized === 'vi' ? VI_DICT[origVal] : origVal;
+            }
+        });
+
+        // Update active state on all EN/VI toggle buttons
+        document.querySelectorAll('.tyvor-lang-btn').forEach(btn => {
+            btn.classList.toggle('is-active', btn.dataset.tyvorLang === normalized);
+        });
+
+        window.dispatchEvent(new CustomEvent('tyvor:langchange', { detail: { lang: normalized } }));
+    }
+
+    function createLangSwitcher(extraClass) {
+        const wrap = document.createElement('div');
+        wrap.className = 'tyvor-lang-switch' + (extraClass ? ' ' + extraClass : '');
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', 'Language switcher');
+
+        ['en', 'vi'].forEach(code => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tyvor-lang-btn';
+            btn.dataset.tyvorLang = code;
+            btn.textContent = code.toUpperCase();
+            btn.title = code === 'vi' ? 'Tiếng Việt' : 'English';
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                applyLanguage(code);
+            });
+            wrap.appendChild(btn);
+        });
+        return wrap;
+    }
+
+    function initLanguageSwitcher() {
+        // Desktop unified header
+        const rightActions = document.querySelector('header.header .halo-topHeader .topHeader-item.right .navUser-section');
+        if (rightActions && !rightActions.querySelector('.tyvor-lang-switch')) {
+            const li = document.createElement('li');
+            li.className = 'navUser-item navUser-item--alt navUser-item--lang';
+            li.appendChild(createLangSwitcher(''));
+            rightActions.insertBefore(li, rightActions.firstChild);
+        }
+
+        // Mobile header
+        const mobileRight = document.querySelector('header.header .halo-middleHeader .middleHeader-item--right');
+        if (mobileRight && !mobileRight.querySelector('.tyvor-lang-switch--mobile')) {
+            mobileRight.insertBefore(createLangSwitcher('tyvor-lang-switch--mobile'), mobileRight.firstChild);
+        }
+
+        let saved = 'en';
+        try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { }
+        applyLanguage(saved);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        initUnifiedHeader();
+        initLanguageSwitcher();
         initHeroSlideshow();
         initQuickSearch();
         initSearchPage();

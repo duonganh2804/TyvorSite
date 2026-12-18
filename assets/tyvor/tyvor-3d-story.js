@@ -1,0 +1,1115 @@
+/* TYVOR V1 — Full SolidWorks 3D Assembly Hero (Real tyvor-v1-basic.glb + PBR Materials + 6-Part Zoom) */
+(function () {
+    'use strict';
+
+    const CHAPTERS = [
+        {
+            id: 'overview',
+            step: '01 / 06',
+            tag: 'TYVOR V1 · FULL 3D CAD ASSEMBLY',
+            title: 'Aware in Control. 1W ExpressLRS in Your Palm.',
+            desc: 'Drag freely to rotate the complete TYVOR V1 SolidWorks 3D assembly 360°. Click directly on any component — or choose a layer below — to separate and zoom in.',
+            img: '/assets/tyvor/thumbs/banner-1-overview.jpg',
+            showSpecs: true,
+            specs: [
+                ['RF Core', '1W (1000 mW) ExpressLRS 2.4 GHz'],
+                ['Mainboard', 'SaolaLink V1 (60 × 50 mm)'],
+                ['Firmware', 'EdgeTX OS (Native)'],
+                ['Chassis', '163.6 × 125.6 × 49.6 mm']
+            ],
+            cam: { x: 0.0, y: 0.14, z: 6.95, lookX: 0.0, lookY: 0.12, lookZ: 0.0 },
+            rot: { x: 0.10, y: -0.24 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            layerAlpha: { batteries: 0 }
+        },
+        {
+            id: 'antenna',
+            step: '02 / 06',
+            tag: 'RF MODULE · SL-TX24 1W',
+            title: 'Saolatek SL-TX24 1W ELRS RF & SMA Antenna',
+            desc: 'In-house designed SL-TX24 2.4 GHz 1W ExpressLRS RF module with ESP Main + ESP Backpack, active cooling fan header, and shielded RF stage feeding the real brass SMA T-antenna.',
+            img: '/assets/tyvor/thumbs/banner-2-rf.jpg',
+            showSpecs: true,
+            specs: [
+                ['RF Board', 'SL-TX24 (Designed by Saolatek)'],
+                ['TX Output', 'Up to 1W (30 dBm) 2.4 GHz ELRS'],
+                ['Architecture', 'ESP Main + ESP Backpack'],
+                ['Cooling & RF', 'Active Fan Header · U.FL to SMA']
+            ],
+            cam: { x: -0.95, y: 0.72, z: 4.15, lookX: 0.0, lookY: 0.65, lookZ: 0.15 },
+            rot: { x: 0.08, y: 0.34 },
+            explode: { antenna: 0.12, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: 0, batteries: 0, grips: 0 },
+            layerAlpha: { batteries: 0 }
+        },
+        {
+            id: 'controls',
+            step: '03 / 06',
+            tag: 'SWITCHES, KNOBS & LCD',
+            title: '4× Toggles, Dual Rotary Pots & 128×64 LCD',
+            desc: 'Real SolidWorks mechanical controls precision-mounted in the front shell: four metal toggle switches, two rotary potentiometers, 4-petal D-pad, ribbed scroll wheel, and backlit OLED.',
+            img: '/assets/tyvor/thumbs/banner-3-controls.jpg',
+            showSpecs: true,
+            specs: [
+                ['Switches', '4× Metal Toggle Switches (2/3-Pos)'],
+                ['Rotary Pots', '2× Knurled Analog Dials (±21 mm)'],
+                ['Display', '128 × 64 OLED (62.8 × 39.6 mm)'],
+                ['Navigation', '4-Petal D-Pad + 19.6 mm Scroll Wheel']
+            ],
+            cam: { x: -0.48, y: 0.08, z: 4.35, lookX: 0.0, lookY: -0.08, lookZ: 0.35 },
+            rot: { x: 0.12, y: 0.22 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0.35, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            layerAlpha: { batteries: 0 }
+        },
+        {
+            id: 'gimbals',
+            step: '04 / 06',
+            tag: 'PRECISION INPUT',
+            title: 'Dual 4-Bearing Hall-Effect Gimbals',
+            desc: 'Real 3D mechanical Hall-effect gimbal assemblies mounted at ±41 mm spacing with quad-bearing suspension and CNC knurled aluminum stick ends.',
+            img: '/assets/tyvor/thumbs/banner-4-gimbal.jpg',
+            showSpecs: true,
+            specs: [
+                ['Sensor Type', 'Contactless Hall-Effect Magnetic'],
+                ['Cutout Size', 'Ø 37.4 mm · ±41.0 mm Spacing'],
+                ['Stick Ends', 'CNC Knurled Aluminum'],
+                ['Bearings', '4 Precision Ball Bearings / Gimbal']
+            ],
+            cam: { x: 0.52, y: 0.06, z: 4.10, lookX: 0.0, lookY: -0.02, lookZ: 0.35 },
+            rot: { x: 0.16, y: -0.26 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0.35, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            layerAlpha: { batteries: 0 }
+        },
+        {
+            id: 'pcb',
+            step: '05 / 06',
+            tag: 'CUSTOM VIETNAM SILICON CORE',
+            title: 'SaolaLink V1 Mainboard PCB (60 × 50 mm)',
+            desc: 'Designed in-house by Saolatek engineers — a compact 60 × 50 mm multi-layer ENIG gold mainboard unifying EdgeTX MCU control, SL-TX24 1W ELRS RF interconnect, USB-C simulator/data, and power regulation.',
+            img: '/assets/tyvor/thumbs/banner-5-pcb.jpg',
+            showSpecs: true,
+            specs: [
+                ['Dimensions', '60.0 × 50.0 mm Multi-Layer ENIG'],
+                ['RF Link', 'Dedicated SL-TX24 1W Bus'],
+                ['Connectivity', 'USB-C Data, Flashing & Sim'],
+                ['Architecture', 'EdgeTX Native Hardware Target']
+            ],
+            cam: { x: -0.95, y: -0.10, z: 3.95, lookX: 0.0, lookY: -0.25, lookZ: 0.0 },
+            rot: { x: 0.10, y: 0.38 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: 0, batteries: 0, grips: 0 },
+            layerAlpha: { batteries: 0 }
+        },
+        {
+            id: 'rear',
+            step: '06 / 06',
+            tag: 'POWER CORE & REAR CHASSIS',
+            title: 'Dual 18650 Power Core & Molded Rear Shell',
+            desc: 'Real injection-molded TYVOR V1 chassis (163.6 × 125.6 × 49.6 mm) with separate contoured orange ergonomic grips, dual 18650 cells (USB-C QC3), SaolaLink V1 mainboard, and SL-TX24 1W RF module.',
+            img: '/assets/tyvor/thumbs/banner-6-rear.jpg',
+            showSpecs: true,
+            specs: [
+                ['Chassis', '163.6 × 125.6 × 49.6 mm Molded'],
+                ['Battery', '2× 18650 Li-Ion (18 × 65 mm)'],
+                ['RF & Main', 'SaolaLink V1 + SL-TX24 1W'],
+                ['Rear Grips', 'Contoured Ergonomic Orange Panels']
+            ],
+            cam: { x: 1.65, y: 0.16, z: 4.85, lookX: 0.0, lookY: -0.10, lookZ: -0.65 },
+            rot: { x: 0.12, y: -2.65 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: -0.15, batteries: -0.62, grips: -1.12 },
+            layerAlpha: { batteries: 1 }
+        }
+    ];
+
+    const EXPLODED_ALL_PRESET = {
+        cam: { x: 2.05, y: 0.28, z: 8.55, lookX: 0.0, lookY: 0.04, lookZ: -0.10 },
+        rot: { x: 0.13, y: -0.56 },
+        explode: { antenna: 0.36, faceplate: 1.48, upperShell: 1.08, controls: 1.86, gimbals: 1.28, pcb: 0.0, rear: -1.05, batteries: -1.52, grips: -2.02 },
+        layerAlpha: { batteries: 1 }
+    };
+
+    const CHAPTERS_VI = [
+        {
+            pill: 'TỔNG QUAN',
+            tag: 'TYVOR V1 · BẢN VẼ LẮP RÁP 3D THẬT',
+            title: 'Làm Chủ Điều Khiển. ExpressLRS 1W Trong Lòng Bàn Tay.',
+            desc: 'Kéo chuột xoay 360° toàn bộ bản vẽ lắp ráp SolidWorks thật của TYVOR V1 (đủ mặt trước, vỏ khuôn, 2 ốp cam, gimbal, công tắc, con lăn, D-pad & mạch thật). Click trực tiếp từng phần để tách lớp & zoom cận.',
+            specs: [
+                ['Lõi RF', 'ExpressLRS 2.4 GHz 1W (1000 mW)'],
+                ['Bo mạch chính', 'SaolaLink V1 (60 × 50 mm)'],
+                ['Hệ điều hành', 'EdgeTX OS (Tích hợp sẵn)'],
+                ['Kích thước vỏ', '163.6 × 125.6 × 49.6 mm']
+            ]
+        },
+        {
+            pill: 'RF SL-TX24',
+            tag: 'MÔ-ĐUN RF · SL-TX24 1W',
+            title: 'Mô-đun RF Saolatek SL-TX24 1W & Anten SMA',
+            desc: 'Bo mạch RF ExpressLRS 2.4 GHz 1W (SL-TX24) do Saolatek tự thiết kế, tích hợp ESP Main + ESP Backpack, chân điều khiển quạt tản nhiệt chủ động và đầu nối U.FL ra anten SMA đồng nguyên khối.',
+            specs: [
+                ['Bo mạch RF', 'SL-TX24 (Thiết kế bởi Saolatek)'],
+                ['Công suất phát', 'Tối đa 1W (30 dBm) ELRS 2.4 GHz'],
+                ['Vi điều khiển', 'ESP Main + ESP Backpack'],
+                ['Tản nhiệt & RF', 'Chân quạt FAN +/-/SIG · U.FL ra SMA']
+            ]
+        },
+        {
+            pill: 'CÔNG TẮC & LCD',
+            tag: 'CÔNG TẮC, NÚM XOAY & MÀN HÌNH',
+            title: '4 Công Tắc Gạt, 2 Núm Xoay & LCD 128×64',
+            desc: 'Hệ thống điều khiển cơ khí thật lắp khít trên mặt trước: 4 công tắc gạt kim loại, 2 chiết áp xoay vô cấp (±21 mm), cụm D-pad 4 cánh, vòng xoay phẳng 19.6 mm và màn hình OLED 128×64.',
+            specs: [
+                ['Công tắc', '4 công tắc gạt kim loại (2/3 nấc)'],
+                ['Chiết áp', '2 núm xoay analog (±21.0 mm)'],
+                ['Màn hình', 'OLED 128 × 64 (62.8 × 39.6 mm)'],
+                ['Điều hướng', 'Phím D-pad 4 cánh + Vòng xoay phẳng']
+            ]
+        },
+        {
+            pill: 'GIMBAL HALL',
+            tag: 'ĐIỀU KHIỂN CHÍNH XÁC',
+            title: 'Cặp Gimbal Cảm Biến Hall 4 Bạc Đạn',
+            desc: 'Cụm cơ khí Gimbal Hall thật bố trí chuẩn ±41 mm, cảm biến từ trường không tiếp xúc kết hợp cụm treo 4 bạc đạn cơ khí cho độ mượt tuyệt đối và đầu cần nhôm CNC chống trượt.',
+            specs: [
+                ['Cảm biến', 'Hall từ trường không tiếp xúc'],
+                ['Lỗ lắp CAD', 'Ø 37.4 mm · Khoảng cách ±41.0 mm'],
+                ['Đầu cần', 'Nhôm CNC tiện nhám'],
+                ['Bạc đạn', '4 bạc đạn chính xác / cụm']
+            ]
+        },
+        {
+            pill: 'MẠCH PCB',
+            tag: 'BO MẠCH THIẾT KẾ TẠI VIỆT NAM',
+            title: 'Bo Mạch Chính SaolaLink V1 (60 × 50 mm)',
+            desc: 'Thiết kế hoàn toàn bởi đội ngũ kỹ sư Saolatek — bo mạch đa lớp phủ vàng ENIG 60 × 50 mm tích hợp MCU EdgeTX, kết nối trực tiếp mô-đun RF SL-TX24 1W và cổng USB-C nạp firmware.',
+            specs: [
+                ['Kích thước', '60.0 × 50.0 mm đa lớp mạ vàng'],
+                ['Kết nối RF', 'Bus chuyên dụng cho SL-TX24 1W'],
+                ['Kết nối', 'USB-C dữ liệu, Flash & Sim'],
+                ['Kiến trúc', 'Phần cứng chuẩn EdgeTX']
+            ]
+        },
+        {
+            pill: 'PIN & VỎ SAU',
+            tag: 'TOÀN CẢNH BUNG LINH KIỆN',
+            title: 'Pin Kép 18650 & Vỏ Đúc Khuôn Công Thái Học',
+            desc: 'Thân vỏ đúc khuôn chuẩn cơ khí (163.6 × 125.6 × 49.6 mm) kèm 2 mảng ốp tay cầm cam tách rời thật, chứa cặp pin Li-Ion 18650 sạc nhanh USB-C QC3, mạch SaolaLink V1 và mô-đun RF SL-TX24.',
+            specs: [
+                ['Kích thước vỏ', '163.6 × 125.6 × 49.6 mm đúc khuôn'],
+                ['Nguồn pin', '2× 18650 Li-Ion (18 × 65 mm)'],
+                ['Lõi điện tử', 'SaolaLink V1 + SL-TX24 1W'],
+                ['Ốp tay cầm', '2 ốp cam công thái học tách rời']
+            ]
+        }
+    ];
+
+    function getLang() {
+        return (window.TYVOR_LANG || localStorage.getItem('tyvor_lang') || 'en') === 'vi' ? 'vi' : 'en';
+    }
+
+    function loadCrispTexture(loader, url) {
+        const tex = loader.load(url);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+    }
+
+    function createStudioEnvMap(renderer) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0c0f16);
+
+        const addPanel = (color, w, h, x, y, z, rx, ry) => {
+            const m = new THREE.Mesh(
+                new THREE.PlaneGeometry(w, h),
+                new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+            );
+            m.position.set(x, y, z);
+            m.rotation.set(rx, ry, 0);
+            envScene.add(m);
+        };
+        addPanel(0xffffff, 22, 14, 0, 12, 5, Math.PI / 2, 0);
+        addPanel(0xf8fafc, 14, 12, 11, 5, 8, 0, -Math.PI / 3.5);
+        addPanel(0xe2e8f0, 10, 12, -11, 4, 4, 0, Math.PI / 3);
+        addPanel(0x94a3b8, 12, 8, 0, -6, -10, 0, 0);
+
+        const rt = pmrem.fromScene(envScene, 0.04);
+        pmrem.dispose();
+        return rt.texture;
+    }
+
+    function applyPlanarFaceUVs(geom) {
+        const pos = geom.attributes.position;
+        const uvs = new Float32Array(pos.count * 2);
+        const minX = -0.0768, spanX = 0.1536;
+        const minY = -0.0646, spanY = 0.1156;
+        for (let i = 0; i < pos.count; i++) {
+            uvs[i * 2] = (pos.getX(i) - minX) / spanX;
+            uvs[i * 2 + 1] = (pos.getY(i) - minY) / spanY;
+        }
+        geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    }
+
+    function applyPlanarBoundsUVs(geom) {
+        geom.computeBoundingBox();
+        const bb = geom.boundingBox;
+        const pos = geom.attributes.position;
+        const uvs = new Float32Array(pos.count * 2);
+        const spanX = Math.max(1e-5, bb.max.x - bb.min.x);
+        const spanY = Math.max(1e-5, bb.max.y - bb.min.y);
+        for (let i = 0; i < pos.count; i++) {
+            uvs[i * 2] = (pos.getX(i) - bb.min.x) / spanX;
+            uvs[i * 2 + 1] = (pos.getY(i) - bb.min.y) / spanY;
+        }
+        geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    }
+
+    function buildSolidWorksAssembly(texLoader) {
+        const root = new THREE.Group();
+        const parts = {
+            antenna: new THREE.Group(),
+            faceplate: new THREE.Group(),
+            upperShell: new THREE.Group(),
+            controls: new THREE.Group(),
+            gimbals: new THREE.Group(),
+            pcb: new THREE.Group(),
+            batteries: new THREE.Group(),
+            rear: new THREE.Group(),
+            grips: new THREE.Group()
+        };
+        Object.values(parts).forEach(g => root.add(g));
+
+        // Exact CAD millimeter -> Three.js units (same 163.6 x 125.6 mm SolidWorks coordinates)
+        const S = 20.0;
+        const mm = v => (v / 1000.0) * S;
+        const offY = mm(6.8);
+        const offZ = mm(24.0);
+        const cadX = xMm => mm(xMm);
+        const cadY = yMm => mm(yMm) + offY;
+        const cadZ = zMm => mm(zMm) + offZ;
+
+        // Studio PBR Materials — calibrated directly to real physical TYVOR V1 photos (ảnh mẫu.jpg & Mặt sau.jpg)
+        const titaniumFaceMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/faceplate-titanium-tyvor.jpg'),
+            color: 0xffffff,
+            roughness: 0.28,
+            metalness: 0.62
+        });
+        const matteBlackMat = new THREE.MeshStandardMaterial({
+            color: 0x0a0c10,
+            roughness: 0.44,
+            metalness: 0.08
+        });
+        const darkControlMat = new THREE.MeshStandardMaterial({
+            color: 0x080a0e,
+            roughness: 0.30,
+            metalness: 0.14
+        });
+        const gimbalBodyMat = new THREE.MeshStandardMaterial({
+            color: 0x07090d,
+            roughness: 0.26,
+            metalness: 0.20
+        });
+        const chromeMat = new THREE.MeshStandardMaterial({
+            color: 0xeef2f6,
+            roughness: 0.15,
+            metalness: 0.94
+        });
+        const brassMat = new THREE.MeshStandardMaterial({
+            color: 0xdca432,
+            roughness: 0.19,
+            metalness: 0.94
+        });
+        const orangeGripMat = new THREE.MeshStandardMaterial({
+            color: 0xf45114,
+            roughness: 0.52,
+            metalness: 0.02
+        });
+        const pcbOledCarrierMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-oled-carrier.jpg'),
+            color: 0xffffff,
+            roughness: 0.36,
+            metalness: 0.18,
+            flatShading: true
+        });
+        const pcbGreenMat = new THREE.MeshStandardMaterial({
+            color: 0x0b4c2b,
+            roughness: 0.38,
+            metalness: 0.16,
+            flatShading: true
+        });
+        const pcbMainRealMat = new THREE.MeshStandardMaterial({
+            color: 0x1c220e,
+            roughness: 0.42,
+            metalness: 0.18
+        });
+        const pcbMainFrontMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-mainboard-front.jpg'),
+            color: 0xffffff,
+            roughness: 0.36,
+            metalness: 0.18,
+            polygonOffset: true,
+            polygonOffsetFactor: -1
+        });
+        const pcbMainBackMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-mainboard-back.jpg'),
+            color: 0xffffff,
+            roughness: 0.36,
+            metalness: 0.18,
+            polygonOffset: true,
+            polygonOffsetFactor: -1
+        });
+        const pcbRfRealMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-rf-real.jpg'),
+            color: 0xffffff,
+            roughness: 0.34,
+            metalness: 0.22
+        });
+        const pcbCompMat = new THREE.MeshStandardMaterial({
+            color: 0x1b2029,
+            roughness: 0.40,
+            metalness: 0.32
+        });
+
+        const clickableMeshes = [];
+        const focusGroups = {
+            faceplate: { meshes: [], mats: [] },
+            antenna: { meshes: [], mats: [] },
+            rf_board: { meshes: [], mats: [] },
+            controls: { meshes: [], mats: [] },
+            gimbals: { meshes: [], mats: [] },
+            pcb: { meshes: [], mats: [] },
+            rear: { meshes: [], mats: [] }
+        };
+
+        function registerClickable(obj, chapterIdx, focusKey) {
+            obj.traverse(child => {
+                if (child.isMesh) {
+                    // Give each focus group its own material instance so fading one part never affects another
+                    if (child.material && !Array.isArray(child.material)) {
+                        child.material = child.material.clone();
+                        if (focusGroups[focusKey]) {
+                            focusGroups[focusKey].mats.push(child.material);
+                        }
+                    }
+                    child.userData.chapterIdx = chapterIdx;
+                    child.userData.focusKey = focusKey;
+                    clickableMeshes.push(child);
+                    if (focusGroups[focusKey]) {
+                        focusGroups[focusKey].meshes.push(child);
+                    }
+                }
+            });
+        }
+
+        // ------------------------------------------------------------------
+        // 1. LOAD COMPLETE SOLIDWORKS ASSEMBLY (tyvor-v1-basic.glb)
+        // ------------------------------------------------------------------
+        if (typeof THREE.GLTFLoader !== 'undefined') {
+            const gltfLoader = new THREE.GLTFLoader();
+            gltfLoader.load('/assets/tyvor/models/tyvor-v1-basic.glb', gltf => {
+                const meshes = [];
+                gltf.scene.traverse(obj => {
+                    if (obj.isMesh) meshes.push(obj);
+                });
+
+                meshes.forEach(mesh => {
+                    const name = (mesh.name || (mesh.parent && mesh.parent.name) || '').toLowerCase();
+                    mesh.geometry.computeVertexNormals();
+                    mesh.scale.set(S, S, S);
+                    mesh.position.set(0, offY, offZ);
+
+                    if (name.includes('faceplate')) {
+                        applyPlanarFaceUVs(mesh.geometry);
+                        mesh.material = titaniumFaceMat;
+                        parts.faceplate.add(mesh);
+                        registerClickable(mesh, 0, 'faceplate');
+                    } else if (name.includes('front_shell')) {
+                        mesh.material = matteBlackMat;
+                        parts.upperShell.add(mesh);
+                        registerClickable(mesh, 0, 'faceplate');
+                    } else if (name.includes('rear_shell')) {
+                        mesh.material = matteBlackMat;
+                        parts.rear.add(mesh);
+                        registerClickable(mesh, 5, 'rear');
+                    } else if (name.includes('rear_grips')) {
+                        mesh.material = orangeGripMat;
+                        parts.grips.add(mesh);
+                        registerClickable(mesh, 5, 'rear');
+                    } else if (name.includes('sma_brass')) {
+                        mesh.material = brassMat;
+                        parts.antenna.add(mesh);
+                        registerClickable(mesh, 1, 'antenna');
+                    } else if (name.includes('gimbals_metal')) {
+                        mesh.material = chromeMat;
+                        parts.gimbals.add(mesh);
+                        registerClickable(mesh, 3, 'gimbals');
+                    } else if (name.includes('gimbals_body')) {
+                        mesh.material = gimbalBodyMat;
+                        parts.gimbals.add(mesh);
+                        registerClickable(mesh, 3, 'gimbals');
+                    } else if (name.includes('controls_chrome')) {
+                        mesh.material = chromeMat;
+                        parts.controls.add(mesh);
+                        registerClickable(mesh, 2, 'controls');
+                    } else if (name.includes('controls_dark')) {
+                        mesh.material = darkControlMat;
+                        parts.controls.add(mesh);
+                        registerClickable(mesh, 2, 'controls');
+                    } else if (name.includes('oled_pcb')) {
+                        applyPlanarBoundsUVs(mesh.geometry);
+                        mesh.material = pcbOledCarrierMat;
+                        parts.controls.add(mesh);
+                        registerClickable(mesh, 2, 'controls');
+                    } else if (name.includes('pcb_mainboard')) {
+                        mesh.material = pcbMainRealMat;
+                        parts.pcb.add(mesh);
+                        registerClickable(mesh, 4, 'pcb');
+                    } else if (name.includes('pcb_rf_board')) {
+                        applyPlanarBoundsUVs(mesh.geometry);
+                        mesh.material = pcbRfRealMat;
+                        parts.pcb.add(mesh);
+                        registerClickable(mesh, 1, 'rf_board');
+                    } else if (name.includes('pcb_subboards')) {
+                        mesh.material = pcbGreenMat;
+                        parts.pcb.add(mesh);
+                        registerClickable(mesh, 4, 'pcb');
+                    } else if (name.includes('pcb_components')) {
+                        mesh.material = pcbCompMat;
+                        parts.pcb.add(mesh);
+                        registerClickable(mesh, 4, 'pcb');
+                    } else {
+                        mesh.material = pcbGreenMat;
+                        parts.pcb.add(mesh);
+                        registerClickable(mesh, 4, 'pcb');
+                    }
+                });
+            });
+        }
+
+        // ------------------------------------------------------------------
+        // 2. OPEN-FRAME 2.4 GHz T-ANTENNA MOUNTED ON THE REAL BRASS SMA
+        // ------------------------------------------------------------------
+        const topY = cadY(65.0);
+        const antZ = cadZ(-15.5);
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(mm(2.0), mm(2.4), mm(32.0), 16), matteBlackMat);
+        mast.position.set(0, topY + mm(15.0), antZ);
+        const antHead = new THREE.Group();
+        antHead.position.set(0, topY + mm(38.0), antZ);
+        const tTop = new THREE.Mesh(new THREE.BoxGeometry(mm(38.0), mm(4.2), mm(3.8)), matteBlackMat); tTop.position.y = mm(9.5);
+        const tBot = new THREE.Mesh(new THREE.BoxGeometry(mm(38.0), mm(4.2), mm(3.8)), matteBlackMat); tBot.position.y = -mm(9.5);
+        const tL = new THREE.Mesh(new THREE.BoxGeometry(mm(4.2), mm(22.5), mm(3.8)), matteBlackMat); tL.position.x = -mm(17.0);
+        const tR = new THREE.Mesh(new THREE.BoxGeometry(mm(4.2), mm(22.5), mm(3.8)), matteBlackMat); tR.position.x = mm(17.0);
+        const tC = new THREE.Mesh(new THREE.BoxGeometry(mm(5.0), mm(19.0), mm(4.2)), matteBlackMat);
+        antHead.add(tTop, tBot, tL, tR, tC);
+        parts.antenna.add(mast, antHead);
+        registerClickable(mast, 1, 'antenna');
+        registerClickable(antHead, 1, 'antenna');
+
+        const rfRings = [];
+        for (let i = 0; i < 3; i++) {
+            const rMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+            const ring = new THREE.Mesh(new THREE.RingGeometry(0.38 + i * 0.16, 0.41 + i * 0.16, 48), rMat);
+            ring.position.set(0, topY + mm(38.0), antZ);
+            ring.rotation.x = Math.PI / 2;
+            parts.antenna.add(ring);
+            rfRings.push(ring);
+        }
+
+        // ------------------------------------------------------------------
+        // 3. REAL ILLUMINATED OLED DISPLAY OVERLAY FLUSH ON REAL OLED BEZEL
+        // ------------------------------------------------------------------
+        const lcdTex = loadCrispTexture(texLoader, '/assets/tyvor/thumbs/real-oled-screen.jpg');
+        const lcdScreen = new THREE.Mesh(
+            new THREE.PlaneGeometry(mm(57.0), mm(34.2)),
+            new THREE.MeshBasicMaterial({ map: lcdTex })
+        );
+        lcdScreen.position.set(cadX(0), cadY(-42.8), cadZ(1.32));
+        parts.controls.add(lcdScreen);
+        registerClickable(lcdScreen, 2, 'controls');
+
+        // ------------------------------------------------------------------
+        // 3B. REAL FRONT & BACK SAOLALINK V1 MAINBOARD ARTWORK FLUSH ON 60x50mm PCB
+        // ------------------------------------------------------------------
+        const mbFrontPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(59.6), mm(49.6)), pcbMainFrontMat);
+        mbFrontPlane.position.set(cadX(3.2), cadY(-40.7), cadZ(-12.22));
+        parts.pcb.add(mbFrontPlane);
+        registerClickable(mbFrontPlane, 4, 'pcb');
+
+        const mbBackPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(59.6), mm(49.6)), pcbMainBackMat);
+        mbBackPlane.position.set(cadX(3.2), cadY(-40.7), cadZ(-13.98));
+        mbBackPlane.rotation.y = Math.PI;
+        parts.pcb.add(mbBackPlane);
+        registerClickable(mbBackPlane, 4, 'pcb');
+
+        // ------------------------------------------------------------------
+        // 4. DUAL 18650 LI-ION BATTERY CELLS (Aligned inside exact left/right rear grip bays!)
+        // ------------------------------------------------------------------
+        const bChromeMat = new THREE.MeshStandardMaterial({ color: 0xedf2f7, roughness: 0.16, metalness: 0.94, transparent: true, opacity: 0 });
+        const bBlueMat = new THREE.MeshStandardMaterial({ color: 0x1668dc, roughness: 0.28, metalness: 0.50, transparent: true, opacity: 0 });
+        const bOrangeMat = new THREE.MeshStandardMaterial({ color: 0xf96b1f, roughness: 0.35, metalness: 0.40, transparent: true, opacity: 0 });
+        const battMats = [bChromeMat, bBlueMat, bOrangeMat];
+
+        [
+            { xMm: -46.5, rz: -0.095 },
+            { xMm: 46.5, rz: 0.095 }
+        ].forEach(({ xMm, rz }) => {
+            const cell = new THREE.Group();
+            cell.position.set(cadX(xMm), cadY(-15.9), cadZ(-38.5));
+            cell.rotation.z = rz;
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(mm(9.0), mm(9.0), mm(63.0), 28), bBlueMat);
+            const band = new THREE.Mesh(new THREE.CylinderGeometry(mm(9.15), mm(9.15), mm(8.0), 28), bOrangeMat);
+            band.position.y = mm(14.0);
+            const capPos = new THREE.Mesh(new THREE.CylinderGeometry(mm(4.2), mm(4.8), mm(2.5), 20), bChromeMat);
+            capPos.position.y = mm(32.5);
+            const capNeg = new THREE.Mesh(new THREE.CylinderGeometry(mm(7.6), mm(7.6), mm(1.6), 20), bChromeMat);
+            capNeg.position.y = -mm(32.0);
+            cell.add(body, band, capPos, capNeg);
+            parts.batteries.add(cell);
+            registerClickable(cell, 5, 'rear');
+            cell.traverse(c => {
+                if (c.isMesh && c.material) c.material.userData.isBattery = true;
+            });
+        });
+        parts.batteries.visible = false;
+
+        return {
+            root,
+            parts,
+            rfRings,
+            clickableMeshes,
+            focusGroups,
+            materials: { battMats }
+        };
+    }
+
+    function init3DHero() {
+        const section = document.getElementById('tyvor-3d-story');
+        if (!section) return;
+
+        const canvasWrap = document.getElementById('tyvor-3d-canvas-wrap');
+        const stepBadge = document.getElementById('tyvor-3d-step');
+        const tagEl = document.getElementById('tyvor-3d-tag');
+        const titleEl = document.getElementById('tyvor-3d-title');
+        const descEl = document.getElementById('tyvor-3d-desc');
+        const thumbEl = document.getElementById('tyvor-3d-thumb');
+        const specsEl = document.getElementById('tyvor-3d-specs');
+        const navWrap = document.getElementById('tyvor-3d-chapters');
+        const explodeBtn = document.getElementById('tyvor-3d-explode-btn');
+        const prevBtn = document.getElementById('tyvor-3d-prev');
+        const nextBtn = document.getElementById('tyvor-3d-next');
+        const eyebrowEl = section.querySelector('.tyvor-3d-eyebrow');
+        const dragHintEl = section.querySelector('.tyvor-3d-drag-hint');
+        const ctaEl = section.querySelector('.tyvor-3d-cta');
+
+        let flipBtn = document.getElementById('tyvor-3d-flip-btn');
+        let isFlippedBack = false;
+        if (!flipBtn && explodeBtn && explodeBtn.parentElement) {
+            flipBtn = document.createElement('button');
+            flipBtn.type = 'button';
+            flipBtn.id = 'tyvor-3d-flip-btn';
+            flipBtn.className = 'tyvor-3d-btn';
+            explodeBtn.parentElement.insertBefore(flipBtn, explodeBtn);
+        }
+
+        const EXPLODED_FOCUS_CAM = {
+            faceplate: { cam: { x: 0.65, y: 0.14, z: 5.15, lookX: 0.0, lookY: 0.02, lookZ: 1.35 }, rot: { x: 0.10, y: -0.24 } },
+            antenna:   { cam: { x: 0.95, y: 1.48, z: 4.35, lookX: 0.0, lookY: 1.25, lookZ: 0.95 }, rot: { x: 0.08, y: -0.28 } },
+            rf_board:  { cam: { x: -1.15, y: 0.35, z: 3.55, lookX: 0.0, lookY: 0.25, lookZ: 0.0 }, rot: { x: 0.08, y: 0.42 } },
+            controls:  { cam: { x: -0.55, y: 0.08, z: 5.15, lookX: 0.0, lookY: -0.10, lookZ: 1.86 }, rot: { x: 0.10, y: 0.24 } },
+            gimbals:   { cam: { x: 0.72, y: 0.08, z: 4.85, lookX: 0.0, lookY: -0.02, lookZ: 1.28 }, rot: { x: 0.12, y: -0.28 } },
+            pcb:       { cam: { x: -1.15, y: -0.14, z: 3.85, lookX: 0.0, lookY: -0.35, lookZ: 0.0 }, rot: { x: 0.10, y: 0.44 } },
+            rear:      { cam: { x: 1.65, y: 0.12, z: 3.85, lookX: 0.0, lookY: -0.12, lookZ: -1.55 }, rot: { x: 0.12, y: -0.68 } }
+        };
+
+        let activeChapter = 0;
+        let isExplodedAll = false;
+        let explodedFocusKey = null;
+        let targetDragRotY = 0;
+        let targetDragRotX = 0;
+        let targetZoom = 1.0;
+        let curZoom = 1.0;
+        const ZOOM_MIN = 0.42;
+        const ZOOM_MAX = 1.65;
+
+        // Floating sleek zoom toolbar (+ / % / -) in bottom-right of the 3D stage
+        let zoomPctEl = null;
+        if (canvasWrap && !document.getElementById('tyvor-3d-zoom-bar')) {
+            const zBar = document.createElement('div');
+            zBar.id = 'tyvor-3d-zoom-bar';
+            zBar.className = 'tyvor-3d-zoom-bar';
+            zBar.innerHTML =
+                '<button type="button" class="tyvor-3d-zoom-btn" data-zoom="out" aria-label="Zoom out">&minus;</button>' +
+                '<span class="tyvor-3d-zoom-pct" data-zoom="reset" title="Reset zoom">100%</span>' +
+                '<button type="button" class="tyvor-3d-zoom-btn" data-zoom="in" aria-label="Zoom in">+</button>';
+            canvasWrap.appendChild(zBar);
+            zoomPctEl = zBar.querySelector('.tyvor-3d-zoom-pct');
+            zBar.addEventListener('pointerdown', e => e.stopPropagation());
+            zBar.addEventListener('click', e => {
+                const act = e.target && e.target.getAttribute('data-zoom');
+                if (act === 'in') setZoom(targetZoom * 0.82);
+                else if (act === 'out') setZoom(targetZoom * 1.22);
+                else if (act === 'reset') {
+                    setZoom(1.0);
+                    targetDragRotX = 0;
+                    targetDragRotY = isFlippedBack ? Math.PI : 0;
+                }
+            });
+        }
+
+        function setZoom(z) {
+            targetZoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+            if (zoomPctEl) {
+                zoomPctEl.textContent = Math.round((1 / targetZoom) * 100) + '%';
+            }
+        }
+
+        const pillBtns = CHAPTERS.map((ch, idx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tyvor-3d-pill' + (idx === 0 ? ' is-active' : '');
+            b.textContent = (idx + 1) + '. ' + ch.id.toUpperCase();
+            b.addEventListener('click', () => selectChapter(idx));
+            navWrap.appendChild(b);
+            return b;
+        });
+
+        function updateStaticChrome() {
+            const vi = getLang() === 'vi';
+            if (eyebrowEl) {
+                eyebrowEl.textContent = vi
+                    ? 'Bản Vẽ Lắp Ráp 3D Thật · Xoay 360° & Tách Linh Kiện'
+                    : 'Full 3D CAD Assembly · Rotate 360° & Inspect Parts';
+            }
+            if (dragHintEl) {
+                if (isExplodedAll && explodedFocusKey) {
+                    dragHintEl.textContent = vi ? 'Cuộn chuột để zoom · Click ra nền trống để quay lại' : 'Scroll to zoom · Click background to return';
+                } else if (isExplodedAll) {
+                    dragHintEl.textContent = vi ? 'Click linh kiện để zoom cận · Cuộn chuột zoom · Kéo xoay 360°' : 'Click part to isolate · Scroll zoom · Drag 360°';
+                } else {
+                    dragHintEl.textContent = vi ? 'Kéo xoay 360° · Cuộn chuột để zoom · Click linh kiện' : 'Drag 360° · Scroll to zoom · Click component';
+                }
+            }
+            if (flipBtn) {
+                flipBtn.classList.toggle('is-active', isFlippedBack);
+                flipBtn.textContent = isFlippedBack
+                    ? (vi ? 'Xem Mặt Trước' : 'Front View')
+                    : (vi ? 'Xem Mặt Sau' : 'Back View');
+            }
+            if (explodeBtn) {
+                explodeBtn.classList.toggle('is-active', isExplodedAll);
+                explodeBtn.textContent = isExplodedAll
+                    ? (vi ? 'Lắp Lại' : 'Assemble')
+                    : (vi ? 'Bung Toàn Bộ' : 'Explode All');
+            }
+            if (prevBtn) prevBtn.innerHTML = vi ? '&larr; Trước' : '&larr; Prev';
+            if (nextBtn) nextBtn.innerHTML = vi ? 'Tiếp &rarr;' : 'Next &rarr;';
+            if (ctaEl) ctaEl.innerHTML = vi ? 'Khám Phá TYVOR V1' : 'Explore TYVOR V1';
+            pillBtns.forEach((p, i) => {
+                p.textContent = (i + 1) + '. ' + (vi ? CHAPTERS_VI[i].pill : CHAPTERS[i].id.toUpperCase());
+            });
+        }
+
+        function renderChapterUI(idx) {
+            const ch = CHAPTERS[idx];
+            const loc = getLang() === 'vi' ? CHAPTERS_VI[idx] : ch;
+            stepBadge.textContent = ch.step;
+            tagEl.textContent = loc.tag;
+            titleEl.textContent = loc.title;
+            descEl.textContent = loc.desc;
+            if (thumbEl) {
+                thumbEl.src = ch.img;
+                thumbEl.alt = loc.title;
+            }
+            specsEl.innerHTML = loc.specs
+                .map(([k, v]) => `<div class="tyvor-3d-spec"><span>${k}</span><strong>${v}</strong></div>`)
+                .join('');
+            pillBtns.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+            updateStaticChrome();
+        }
+
+        function selectChapter(idx) {
+            activeChapter = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+            isExplodedAll = false;
+            explodedFocusKey = null;
+            isFlippedBack = false;
+            targetDragRotX = 0;
+            targetDragRotY = 0;
+            setZoom(1.0);
+            renderChapterUI(activeChapter);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => selectChapter((activeChapter - 1 + CHAPTERS.length) % CHAPTERS.length));
+        if (nextBtn) nextBtn.addEventListener('click', () => selectChapter((activeChapter + 1) % CHAPTERS.length));
+        if (flipBtn) {
+            flipBtn.addEventListener('click', () => {
+                isFlippedBack = !isFlippedBack;
+                explodedFocusKey = null;
+                targetDragRotX = 0;
+                targetDragRotY = isFlippedBack ? Math.PI : 0;
+                setZoom(1.0);
+                updateStaticChrome();
+            });
+        }
+        if (explodeBtn) {
+            explodeBtn.addEventListener('click', () => {
+                if (isExplodedAll) {
+                    // Lắp Lại -> always reassemble complete controller cleanly back to Overview (01/06)
+                    isExplodedAll = false;
+                    explodedFocusKey = null;
+                    activeChapter = 0;
+                    isFlippedBack = false;
+                    targetDragRotX = 0;
+                    targetDragRotY = 0;
+                    setZoom(1.0);
+                    renderChapterUI(0);
+                } else {
+                    // Bung Toàn Bộ -> keep current left card, explode all parts
+                    isExplodedAll = true;
+                    explodedFocusKey = null;
+                    isFlippedBack = false;
+                    targetDragRotX = 0;
+                    targetDragRotY = 0;
+                    setZoom(1.0);
+                    updateStaticChrome();
+                }
+            });
+        }
+
+        window.addEventListener('tyvor:langchange', () => renderChapterUI(activeChapter));
+        renderChapterUI(0);
+
+        if (typeof THREE === 'undefined') return;
+        let renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        } catch (err) {
+            return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        canvasWrap.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        scene.environment = createStudioEnvMap(renderer);
+
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 0.14, 6.95);
+
+        // High-contrast studio lighting so jet-black ABS stays deep black while aluminum/chrome/brass gleam
+        scene.add(new THREE.HemisphereLight(0xdbeafe, 0x050914, 0.32));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+        keyLight.position.set(4.2, 6.5, 6.2);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.72);
+        rimLight.position.set(-5.5, 3.8, -4.5);
+        scene.add(rimLight);
+        const backFill = new THREE.DirectionalLight(0xffedd5, 0.48);
+        backFill.position.set(2.5, -2.5, -5.5);
+        scene.add(backFill);
+
+        const texLoader = new THREE.TextureLoader();
+        const model = buildSolidWorksAssembly(texLoader);
+        scene.add(model.root);
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2(-9, -9);
+
+        let isDragging = false;
+        let downX = 0, downY = 0, lastX = 0, lastY = 0;
+        let dragRotY = 0, dragRotX = 0;
+
+        renderer.domElement.addEventListener('pointerdown', e => {
+            isDragging = true;
+            downX = lastX = e.clientX;
+            downY = lastY = e.clientY;
+            renderer.domElement.setPointerCapture(e.pointerId);
+        });
+
+        function isObjectVisibleInHierarchy(obj) {
+            let o = obj;
+            while (o) {
+                if (!o.visible) return false;
+                o = o.parent;
+            }
+            return true;
+        }
+
+        function raycastVisibleComponent() {
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(model.clickableMeshes, false);
+            for (let i = 0; i < hits.length; i++) {
+                if (isObjectVisibleInHierarchy(hits[i].object)) return hits[i];
+            }
+            return null;
+        }
+
+        renderer.domElement.addEventListener('pointermove', e => {
+            const rect = renderer.domElement.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            pointer.set(nx, ny);
+
+            if (isDragging) {
+                const dx = e.clientX - lastX;
+                const dy = e.clientY - lastY;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                targetDragRotY += dx * 0.0085;
+                targetDragRotX = Math.max(-1.15, Math.min(1.15, targetDragRotX + dy * 0.0065));
+                return;
+            }
+
+            const hit = raycastVisibleComponent();
+            renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+        });
+
+        renderer.domElement.addEventListener('pointerup', e => {
+            if (!isDragging) return;
+            isDragging = false;
+            const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+            if (moved < 7) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                pointer.set(
+                    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                    -((e.clientY - rect.top) / rect.height) * 2 + 1
+                );
+                const hit = raycastVisibleComponent();
+                if (isExplodedAll) {
+                    if (hit) {
+                        const { chapterIdx, focusKey } = hit.object.userData;
+                        if (explodedFocusKey === focusKey) {
+                            explodedFocusKey = null;
+                        } else {
+                            explodedFocusKey = focusKey;
+                            activeChapter = chapterIdx;
+                            renderChapterUI(activeChapter);
+                        }
+                        targetDragRotX = 0;
+                        targetDragRotY = 0;
+                        isFlippedBack = false;
+                        setZoom(1.0);
+                        updateStaticChrome();
+                    } else if (explodedFocusKey !== null) {
+                        // Click empty background -> smoothly zoom back out to full exploded view
+                        explodedFocusKey = null;
+                        targetDragRotX = 0;
+                        targetDragRotY = 0;
+                        isFlippedBack = false;
+                        setZoom(1.0);
+                        updateStaticChrome();
+                    }
+                } else {
+                    if (hit) {
+                        const hitIdx = hit.object.userData.chapterIdx;
+                        selectChapter(activeChapter === hitIdx ? 0 : hitIdx);
+                    } else if (activeChapter !== 0) {
+                        selectChapter(0);
+                    }
+                }
+            }
+        });
+        renderer.domElement.addEventListener('pointercancel', () => { isDragging = false; });
+
+        // Optimal line-of-sight Mouse Wheel Zoom with smart page-scroll pass-through at max zoom-out
+        renderer.domElement.addEventListener('wheel', e => {
+            const zoomingIn = e.deltaY < 0;
+            if (!zoomingIn && targetZoom >= ZOOM_MAX - 0.01) {
+                // Already zoomed out to max -> let user scroll down the page naturally
+                return;
+            }
+            if (zoomingIn && targetZoom <= ZOOM_MIN + 0.01) {
+                e.preventDefault();
+                return;
+            }
+            e.preventDefault();
+            const factor = e.deltaY > 0 ? 1.11 : 0.90;
+            setZoom(targetZoom * factor);
+        }, { passive: false });
+
+        // 2-finger pinch-to-zoom on touch devices
+        let pinchDist = 0;
+        renderer.domElement.addEventListener('touchstart', e => {
+            if (e.touches.length === 2) {
+                pinchDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+            }
+        }, { passive: true });
+        renderer.domElement.addEventListener('touchmove', e => {
+            if (e.touches.length === 2 && pinchDist > 0) {
+                e.preventDefault();
+                const d = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                if (d > 0) {
+                    setZoom(targetZoom * (pinchDist / d));
+                    pinchDist = d;
+                }
+            }
+        }, { passive: false });
+        renderer.domElement.addEventListener('touchend', () => { pinchDist = 0; }, { passive: true });
+
+        function resize() {
+            const w = canvasWrap.clientWidth || 640;
+            const h = canvasWrap.clientHeight || 480;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const cur = {
+            camX: CHAPTERS[0].cam.x, camY: CHAPTERS[0].cam.y, camZ: CHAPTERS[0].cam.z,
+            lookX: CHAPTERS[0].cam.lookX, lookY: CHAPTERS[0].cam.lookY, lookZ: CHAPTERS[0].cam.lookZ,
+            rotX: CHAPTERS[0].rot.x, rotY: CHAPTERS[0].rot.y,
+            antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0,
+            aBatt: 0,
+            vis: { faceplate: 1, antenna: 1, rf_board: 1, controls: 1, gimbals: 1, pcb: 1, rear: 1 }
+        };
+
+        function shouldGroupBeVisible(key) {
+            if (isExplodedAll) {
+                if (!explodedFocusKey) return true;
+                if (explodedFocusKey === 'antenna' || explodedFocusKey === 'rf_board') {
+                    return key === 'antenna' || key === 'rf_board';
+                }
+                if (explodedFocusKey === 'pcb') {
+                    return key === 'pcb' || key === 'rf_board';
+                }
+                return key === explodedFocusKey;
+            }
+            // 1. TỔNG QUAN -> keep full assembled controller
+            if (activeChapter === 0) return true;
+            // 2..6 -> isolate ONLY that component!
+            if (activeChapter === 1) return key === 'antenna' || key === 'rf_board';
+            if (activeChapter === 2) return key === 'controls';
+            if (activeChapter === 3) return key === 'gimbals';
+            if (activeChapter === 4) return key === 'pcb' || key === 'rf_board';
+            if (activeChapter === 5) return key === 'rear';
+            return true;
+        }
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            const ch = isExplodedAll ? EXPLODED_ALL_PRESET : CHAPTERS[activeChapter];
+            const focusPreset = (isExplodedAll && explodedFocusKey && EXPLODED_FOCUS_CAM[explodedFocusKey])
+                ? EXPLODED_FOCUS_CAM[explodedFocusKey]
+                : null;
+            const targetCam = focusPreset ? focusPreset.cam : ch.cam;
+            const targetRot = focusPreset ? focusPreset.rot : ch.rot;
+            const smooth = 0.085;
+
+            cur.camX = lerp(cur.camX, targetCam.x, smooth);
+            cur.camY = lerp(cur.camY, targetCam.y, smooth);
+            cur.camZ = lerp(cur.camZ, targetCam.z, smooth);
+            cur.lookX = lerp(cur.lookX, targetCam.lookX, smooth);
+            cur.lookY = lerp(cur.lookY, targetCam.lookY, smooth);
+            cur.lookZ = lerp(cur.lookZ, targetCam.lookZ, smooth);
+            cur.rotX = lerp(cur.rotX, targetRot.x, smooth);
+            cur.rotY = lerp(cur.rotY, targetRot.y, smooth);
+
+            cur.antenna = lerp(cur.antenna, ch.explode.antenna, smooth);
+            cur.faceplate = lerp(cur.faceplate, ch.explode.faceplate, smooth);
+            cur.upperShell = lerp(cur.upperShell, ch.explode.upperShell, smooth);
+            cur.controls = lerp(cur.controls, ch.explode.controls, smooth);
+            cur.gimbals = lerp(cur.gimbals, ch.explode.gimbals, smooth);
+            cur.pcb = lerp(cur.pcb, ch.explode.pcb, smooth);
+            cur.batteries = lerp(cur.batteries, ch.explode.batteries, smooth);
+            cur.rear = lerp(cur.rear, ch.explode.rear, smooth);
+            cur.grips = lerp(cur.grips, ch.explode.grips, smooth);
+
+            cur.aBatt = lerp(cur.aBatt, ch.layerAlpha.batteries, smooth);
+
+            dragRotX = lerp(dragRotX, targetDragRotX, 0.12);
+            dragRotY = lerp(dragRotY, targetDragRotY, 0.12);
+            curZoom = lerp(curZoom, targetZoom, 0.12);
+
+            // Zoom smoothly along the exact camera-to-target line of sight
+            const vx = cur.camX - cur.lookX;
+            const vy = cur.camY - cur.lookY;
+            const vz = cur.camZ - cur.lookZ;
+            camera.position.set(
+                cur.lookX + vx * curZoom,
+                cur.lookY + vy * curZoom,
+                cur.lookZ + vz * curZoom
+            );
+            camera.lookAt(cur.lookX, cur.lookY, cur.lookZ);
+
+            model.root.position.y = -0.22 + Math.sin(t * 1.25) * 0.025;
+            model.root.rotation.x = cur.rotX + dragRotX;
+            model.root.rotation.y = cur.rotY + dragRotY + Math.sin(t * 0.45) * 0.018;
+
+            model.parts.antenna.position.set(0, cur.antenna, cur.upperShell);
+            model.parts.faceplate.position.z = cur.faceplate;
+            model.parts.upperShell.position.z = cur.upperShell;
+            model.parts.controls.position.z = cur.controls;
+            model.parts.gimbals.position.z = cur.gimbals;
+            model.parts.pcb.position.z = cur.pcb;
+            model.parts.batteries.position.z = cur.batteries;
+            model.parts.rear.position.z = cur.rear;
+            model.parts.grips.position.z = cur.grips;
+
+            const rearVis = cur.vis.rear;
+            const battAlpha = cur.aBatt * rearVis;
+            model.parts.batteries.visible = battAlpha > 0.02;
+
+            // Smoothly hide all non-selected parts when inspecting a clicked component in exploded view
+            Object.keys(model.focusGroups).forEach(key => {
+                const targetVis = shouldGroupBeVisible(key) ? 1 : 0;
+                cur.vis[key] = lerp(cur.vis[key], targetVis, 0.14);
+                const op = cur.vis[key];
+                const grp = model.focusGroups[key];
+                const isShown = op > 0.03;
+                grp.meshes.forEach(mesh => {
+                    mesh.visible = isShown;
+                });
+                grp.mats.forEach(mat => {
+                    const effOp = mat.userData && mat.userData.isBattery ? op * cur.aBatt : op;
+                    if (effOp >= 0.98) {
+                        if (mat.transparent) {
+                            mat.transparent = false;
+                            mat.depthWrite = true;
+                            mat.needsUpdate = true;
+                        }
+                        mat.opacity = 1;
+                    } else if (effOp > 0.02) {
+                        if (!mat.transparent) {
+                            mat.transparent = true;
+                            mat.needsUpdate = true;
+                        }
+                        mat.depthWrite = effOp > 0.5;
+                        mat.opacity = effOp;
+                    }
+                });
+            });
+
+            model.rfRings.forEach((ring, i) => {
+                const showRings = activeChapter === 1 && shouldGroupBeVisible('antenna');
+                if (showRings) {
+                    const pulse = ((t * 0.9 + i * 0.33) % 1);
+                    const sc = 0.55 + pulse * 1.35;
+                    ring.scale.set(sc, sc, 1);
+                    ring.material.opacity = (1 - pulse) * 0.58;
+                } else {
+                    ring.material.opacity = lerp(ring.material.opacity, 0, 0.12);
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    }
+
+    document.addEventListener('DOMContentLoaded', init3DHero);
+})();
