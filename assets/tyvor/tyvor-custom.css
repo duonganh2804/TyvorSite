@@ -1,0 +1,756 @@
+/* TYVOR by Saolatek — Custom Polish Layer on top of Halo Theme */
+
+/* CRITICAL: Ensure Halo animation classes never stay stuck at opacity: 0 */
+.halo-fadeInDown,
+.halo-fadeInUp,
+.halo-fadeZoom,
+.halo-fadeIn {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.card .card-image.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.card:hover .card-image-hover:first-of-type {
+    opacity: 1 !important;
+}
+
+/* Crisp Header Logo Lockup (White-on-Dark TYVOR Logo) */
+.header-logo-image-container {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-image {
+    max-height: 42px !important;
+    width: auto !important;
+    max-width: 215px !important;
+    object-fit: contain;
+    position: static !important;
+}
+
+@media (max-width: 1024px) {
+    .header-logo-image {
+        max-height: 34px !important;
+        max-width: 165px !important;
+    }
+}
+
+/* Hero Slideshow — Clean Single-Slide Viewport with Smooth Switching */
+.slideshow {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background: #081224;
+}
+
+.slideshow .swiper-wrapper {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    transform: none !important;
+}
+
+.slideshow .swiper-slide {
+    display: none;
+    width: 100% !important;
+    position: relative;
+}
+
+.slideshow .swiper-slide.is-tyvor-active {
+    display: block;
+}
+
+.slideshow .heroCarousel-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 750;
+    object-fit: cover;
+    display: block;
+}
+
+.slideshow .heroCarousel-content {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 4;
+}
+
+.slideshow .heroCarousel-title,
+.slideshow .heroCarousel-description {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.slideshow .tyvor-hero-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 6;
+}
+
+.slideshow .tyvor-hero-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slideshow .tyvor-hero-dot.is-active {
+    background: #ffffff;
+    width: 28px;
+    border-radius: 999px;
+}
+
+.slideshow .tyvor-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(8, 19, 38, 0.55);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.slideshow .tyvor-hero-arrow:hover {
+    background: rgba(22, 104, 220, 0.85);
+}
+
+.slideshow .tyvor-hero-prev {
+    left: 18px;
+}
+
+.slideshow .tyvor-hero-next {
+    right: 18px;
+}
+
+@media (min-width: 1025px) {
+    .slideshow .heroCarousel-content--left {
+        left: 7% !important;
+        max-width: 560px !important;
+    }
+
+    .slideshow .heroCarousel-content--right {
+        right: 7% !important;
+        left: auto !important;
+        max-width: 540px !important;
+        text-align: left !important;
+    }
+}
+
+/* Homepage 5-Column Category Row & 4-Column Product Grids */
+.featuredCategories .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    transform: none !important;
+}
+
+.featuredCategories .featuredCategories__item {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#halo-product-block-1 .productCarousel .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    transform: none !important;
+}
+
+#halo-related-products .productCarousel .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    transform: none !important;
+}
+
+#halo-product-block-1 .productCarousel-slide,
+#halo-related-products .productCarousel-slide {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 1024px) {
+    .featuredCategories .swiper-wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    #halo-product-block-1 .productCarousel .swiper-wrapper,
+    #halo-related-products .productCarousel .swiper-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .featuredCategories .swiper-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Shop / Category Page Product Grid (override Halo float/clearfix rules cleanly) */
+.productGrid.tyvor-product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.productGrid.tyvor-product-grid::before,
+.productGrid.tyvor-product-grid::after {
+    display: none !important;
+    content: none !important;
+}
+
+.productGrid.tyvor-product-grid>li.product {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    float: none !important;
+    display: block !important;
+}
+
+@media (min-width: 1360px) {
+    .productGrid.tyvor-product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .productGrid.tyvor-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
+
+/* Product Detail Page Column Overrides */
+.tyvor-productView-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 38px !important;
+    align-items: start !important;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 32px;
+}
+
+.tyvor-productView-grid::before,
+.tyvor-productView-grid::after {
+    display: none !important;
+    content: none !important;
+}
+
+.tyvor-productView-grid .productView-images,
+.tyvor-productView-grid .productView-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+.tyvor-productView-grid .button {
+    height: auto !important;
+    line-height: 1.35 !important;
+    padding: 12px 18px !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 900px) {
+    .tyvor-productView-grid {
+        grid-template-columns: 1fr !important;
+        padding: 20px;
+    }
+}
+
+/* Category & Product Card Crisp Square Framing */
+.featuredCategories__img {
+    display: block !important;
+    width: 100% !important;
+}
+
+.featuredCategories__img img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #f4f6f9;
+    display: block;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(10, 22, 46, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 24px rgba(10, 22, 46, 0.1);
+    transform: translateY(-2px);
+}
+
+.card-img-container {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f5f7fa;
+    border-radius: 12px;
+    max-width: none !important;
+}
+
+.card-img-container img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+.card .halo-badges .halo-badge {
+    padding: 3px 9px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+}
+
+.card-price-badge {
+    display: inline-block;
+    font-weight: 700;
+    color: #1668dc;
+    font-size: 14px;
+}
+
+.tyvor-status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: #eef4ff;
+    color: #1668dc;
+    margin-bottom: 6px;
+}
+
+.tyvor-status-pill--orange {
+    background: #fff1e8;
+    color: #e05206;
+}
+
+/* Product Detail Page Enhancements */
+.productView-image-main-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f4f6f9;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.productView-image-main-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease;
+}
+
+.tyvor-thumbs-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.tyvor-thumb-btn {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f4f6f9;
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.tyvor-thumb-btn:hover,
+.tyvor-thumb-btn.is-active {
+    border-color: #1668dc;
+    transform: translateY(-2px);
+}
+
+.tyvor-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Rich Content Pages (TYVOR V1, EdgeTX & ELRS, Download, Support, About, Specs) */
+.tyvor-section-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 14px rgba(10, 22, 46, 0.05);
+}
+
+.tyvor-hero-band {
+    background: linear-gradient(135deg, #081326 0%, #0f254a 60%, #133262 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 44px 40px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.tyvor-hero-band h1,
+.tyvor-hero-band h2 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.tyvor-hero-band p {
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.7;
+}
+
+.tyvor-hero-band img {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 14px;
+}
+
+.tyvor-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.tyvor-kpi-card {
+    background: #f6f8fc;
+    border: 1px solid #e4eaf4;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.tyvor-kpi-card .kpi-val {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0b2247;
+    margin-bottom: 4px;
+}
+
+.tyvor-kpi-card .kpi-lbl {
+    font-size: 13px;
+    color: #53627c;
+    line-height: 1.45;
+}
+
+.tyvor-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.tyvor-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tyvor-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.tyvor-spec-table th,
+.tyvor-spec-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e7ecf3;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tyvor-spec-table th {
+    background: #f4f7fb;
+    color: #0b2247;
+    font-weight: 700;
+    width: 32%;
+}
+
+.tyvor-callout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.tyvor-callout-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: #f7f9fc;
+    border-radius: 12px;
+    border-left: 3px solid #f96b1f;
+}
+
+.tyvor-callout-num {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f96b1f;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tyvor-download-card {
+    border: 1px solid #e4eaf4;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tyvor-download-card:hover {
+    box-shadow: 0 10px 26px rgba(10, 22, 46, 0.1);
+    transform: translateY(-2px);
+}
+
+.tyvor-download-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.tyvor-download-card .dl-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tyvor-brochure-img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(10, 22, 46, 0.12);
+    display: block;
+    margin: 16px 0;
+}
+
+.tyvor-faq-item {
+    border: 1px solid #e4eaf4;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.tyvor-faq-item summary {
+    padding: 16px 20px;
+    font-weight: 700;
+    color: #0b2247;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tyvor-faq-item summary::after {
+    content: "+";
+    font-size: 20px;
+    color: #1668dc;
+}
+
+.tyvor-faq-item[open] summary::after {
+    content: "−";
+}
+
+.tyvor-faq-item .faq-answer {
+    padding: 0 20px 18px;
+    color: #42526e;
+    line-height: 1.65;
+}
+
+/* Footer Document Buttons (replacing App Store badges cleanly) */
+.footer-doc-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: inherit !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-doc-btn:hover {
+    background: rgba(22, 104, 220, 0.18);
+    border-color: #1668dc;
+}
+
+.footer-saolatek-badge {
+    margin-top: 14px;
+    font-size: 12px;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+/* Quick Search Dropdown Live Results */
+.tyvor-quicksearch-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #dfe6f0;
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(10, 22, 46, 0.15);
+    z-index: 999;
+    max-height: 420px;
+    overflow-y: auto;
+    display: none;
+    text-align: left;
+}
+
+.tyvor-quicksearch-dropdown.is-open {
+    display: block;
+}
+
+.tyvor-qs-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f3f8;
+    text-decoration: none;
+    color: #0b2247;
+}
+
+.tyvor-qs-item:hover {
+    background: #f5f8fd;
+}
+
+.tyvor-qs-item img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.tyvor-qs-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.tyvor-qs-meta strong {
+    font-size: 14px;
+    color: #0b2247;
+}
+
+.tyvor-qs-meta span {
+    font-size: 12px;
+    color: #5b6b84;
+}
+
+/* Toast notification */
+.tyvor-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0b2247;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 99999;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.tyvor-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+
+    .tyvor-hero-band,
+    .tyvor-grid-2,
+    .tyvor-grid-3,
+    .tyvor-callout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tyvor-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tyvor-section-card {
+        padding: 20px;
+    }
+
+    .tyvor-hero-band {
+        padding: 28px 20px;
+    }
+}

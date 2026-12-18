@@ -1,0 +1,14 @@
+# Unused legacy assets & raw source/CAD documents
+assets/oxbot.com/
+doc/
+
+# Local agent configuration
+.agents/
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*~

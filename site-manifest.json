@@ -1,0 +1,39 @@
+{
+  "brand": "TYVOR \u2014 Aware in Control (by Saolatek Co., Ltd.)",
+  "rf_core": "Integrated 1W (1000 mW) ExpressLRS 2.4 GHz RF Module",
+  "pcbs": [
+    "SaolaLink V1 (60.0x50.0mm \u2014 Base & Edu)",
+    "SaolaLink V2 (56.0x57.1mm \u2014 Pro Gamepad)"
+  ],
+  "pages_count": 26,
+  "products_count": 5,
+  "categories_count": 5,
+  "pages": [
+    "about-us/index.html",
+    "android-controller/index.html",
+    "base-controller/index.html",
+    "cart.php.html",
+    "contact-us/index.html",
+    "download/index.html",
+    "edgetx-elrs/index.html",
+    "edgetx-faq/index.html",
+    "education-kit/index.html",
+    "ground-control-station/index.html",
+    "index.html",
+    "login.php.html",
+    "privacy-policy/index.html",
+    "pro-gamepad/index.html",
+    "search.php.html",
+    "shop/index.html",
+    "sitemap.php.html",
+    "support/index.html",
+    "tyvor-edu-diy-kit/index.html",
+    "tyvor-gcs-10/index.html",
+    "tyvor-pro-gamepad/index.html",
+    "tyvor-tab-7/index.html",
+    "tyvor-v1-base/index.html",
+    "tyvor-v1/index.html",
+    "warranty-policy/index.html",
+    "wishlist.php.html"
+  ]
+}
