@@ -1978,6 +1978,11 @@ header.header {
     }
 }
 
+html,
+body {
+    overflow-x: clip !important;
+}
+
 /* Clean Unified Light-Studio Product Cards (All 5 TYVOR Products) */
 .featuredCategories__item .image,
 .card .card-figure,
