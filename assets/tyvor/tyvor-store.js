@@ -629,9 +629,7 @@
             subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
             subDiv.innerHTML =
                 '<div class="container"><ul class="navPage-subMenu-list">' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/tyvor-v1/"><span>TYVOR V1 Overview</span></a></li>' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/tyvor-v1-base/"><span>TYVOR V1 Product &amp; Quote</span></a></li>' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/"><span>Firmware (WebDFU) &amp; PDF</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/tyvor-v1/"><span>View TYVOR V1</span></a></li>' +
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>FAQ</span></a></li>' +
                 '</ul></div>';
             v1Li.appendChild(subDiv);
@@ -778,9 +776,7 @@
         'Products': 'Sản phẩm',
         'All Products': 'Tất cả sản phẩm',
         'TYVOR V1': 'TYVOR V1',
-        'TYVOR V1 Overview': 'Tổng quan TYVOR V1 (19 điểm)',
-        'TYVOR V1 Product & Quote': 'Sản phẩm & Báo giá V1',
-        'Firmware (WebDFU) & PDF': 'Nạp Firmware (WebDFU) & PDF',
+        'View TYVOR V1': 'Xem sản phẩm TYVOR V1',
         'FAQ': 'Hỏi đáp (FAQ)',
         'Flash Firmware (WebDFU)': 'Nạp Firmware vào Mạch (WebDFU)',
         'MicroSD Card Setup (SD Tools)': 'Chép Thẻ Nhớ MicroSD (SD Tools)',
