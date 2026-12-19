@@ -16,7 +16,7 @@
             status: 'Current Flagship · Request Quote',
             statusVi: 'Chủ lực hiện tại · Yêu cầu báo giá',
             badge: 'Flagship · 1W ELRS',
-            img: '/assets/tyvor/products/tyvor-v1-ti-1.jpg',
+            img: '/assets/tyvor/products/tyvor-v1-clean-studio.jpg',
             hoverImg: '/assets/tyvor/products/tyvor-v1-ti-2.jpg',
             summary: 'Our flagship palm-sized remote controller powered by the custom SaolaLink V1 PCB (60×50 mm) and integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 OLED (SSD1309), Nano module bay, and dual 18650 USB-C charging.',
             summaryVi: 'Tay điều khiển cầm tay chủ lực trang bị bo mạch SaolaLink V1 (60×50 mm) tự chủ và mô-đun RF ExpressLRS 2.4 GHz 1W tích hợp, hệ điều hành EdgeTX, gimbal Hall 4 bạc đạn, màn hình OLED 128×64 (SSD1309), khay mô-đun Nano và sạc USB-C 2×18650.',
