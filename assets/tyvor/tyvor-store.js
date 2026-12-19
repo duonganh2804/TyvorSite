@@ -637,7 +637,33 @@
             v1Li.appendChild(subDiv);
         }
 
-        // Make dropdowns ('Products' & 'TYVOR V1') toggle cleanly on click instead of navigating away immediately
+        // Turn 'Download' nav item into a clean dropdown (WebDFU, MicroSD Tools, PDF Manuals, Knowledge Base) across all 26 pages
+        const dlLink = bottomNav.querySelector('a.navPages-action[href="/download/"]');
+        if (dlLink && !dlLink.closest('.navPages-item').classList.contains('has-dropdown')) {
+            const dlLi = dlLink.closest('.navPages-item');
+            dlLi.classList.add('has-dropdown');
+            dlLink.classList.remove('no-subMenu');
+            dlLink.classList.add('has-subMenu');
+            if (!dlLink.querySelector('.navPages-action-moreIcon')) {
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'icon navPages-action-moreIcon';
+                iconSpan.setAttribute('aria-hidden', 'true');
+                iconSpan.innerHTML = '<svg><use xlink:href="#icon-chevron-down"></use></svg>';
+                dlLink.appendChild(iconSpan);
+            }
+            const subDiv = document.createElement('div');
+            subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
+            subDiv.innerHTML =
+                '<div class="container"><ul class="navPage-subMenu-list">' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/download/#tyvor-webdfu-app"><span>Flash Firmware (WebDFU)</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/#tyvor-sd-setup"><span>MicroSD Card Setup (SD Tools)</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/#docs"><span>Manuals &amp; PDF Guides</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>Knowledge Base &amp; FAQ</span></a></li>' +
+                '</ul></div>';
+            dlLi.appendChild(subDiv);
+        }
+
+        // Make dropdowns ('Products', 'TYVOR V1' & 'Download') toggle cleanly on click instead of navigating away immediately
         bottomNav.querySelectorAll('.navPages-item.has-dropdown').forEach(ddItem => {
             const trigger = ddItem.querySelector(':scope > .navPages-action');
             const subList = ddItem.querySelector('.navPage-subMenu-list');
@@ -655,6 +681,11 @@
                     if (willOpen) ddItem.classList.add('is-open');
                 });
             }
+            ddItem.querySelectorAll('.navPage-subMenu a').forEach(subA => {
+                subA.addEventListener('click', () => {
+                    ddItem.classList.remove('is-open');
+                });
+            });
         });
         document.addEventListener('click', e => {
             if (!e.target.closest('.navPages-item.has-dropdown')) {
@@ -751,6 +782,10 @@
         'TYVOR V1 Product & Quote': 'Sản phẩm & Báo giá V1',
         'Firmware (WebDFU) & PDF': 'Nạp Firmware (WebDFU) & PDF',
         'FAQ': 'Hỏi đáp (FAQ)',
+        'Flash Firmware (WebDFU)': 'Nạp Firmware vào Mạch (WebDFU)',
+        'MicroSD Card Setup (SD Tools)': 'Chép Thẻ Nhớ MicroSD (SD Tools)',
+        'Manuals & PDF Guides': 'Tài Liệu & Hướng Dẫn PDF',
+        'Knowledge Base & FAQ': 'Kiến Thức & Hỏi Đáp (FAQ)',
         'ELRS 1W & PCB': 'ELRS 1W & Mạch PCB',
         'Download': 'Tải về',
         'Support': 'Hỗ trợ',
