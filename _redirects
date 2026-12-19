@@ -1,0 +1,6 @@
+# Legacy .php utility redirects for Cloudflare Pages & Netlify
+/cart.php      /cart/      301
+/login.php     /login/     301
+/wishlist.php  /wishlist/  301
+/search.php    /search/    301
+/sitemap.php   /sitemap/   301

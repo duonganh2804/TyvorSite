@@ -207,7 +207,7 @@
         });
         html +=
             '<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">' +
-            '<a href="/cart.php" class="button button--primary" style="width:100%;text-align:center;">' + t('View Quote Cart', 'Xem Giỏ Báo Giá') + '</a>' +
+            '<a href="/cart/" class="button button--primary" style="width:100%;text-align:center;">' + t('View Quote Cart', 'Xem Giỏ Báo Giá') + '</a>' +
             '<a href="/contact-us/" class="button" style="width:100%;text-align:center;">' + t('Request Official Quote', 'Yêu Cầu Báo Giá Chính Thức') + '</a>' +
             '</div></div>';
         drawer.innerHTML = html;
@@ -284,7 +284,7 @@
     }
 
     function initQuickSearch() {
-        document.querySelectorAll('form[data-quick-search-form], form[action="/search.php"]').forEach(form => {
+        document.querySelectorAll('form[data-quick-search-form], form[action="/search/"]').forEach(form => {
             const input = form.querySelector('input[type="text"], input[type="search"], input[name="quick_search_header"], input[name="search_query"]');
             if (!input) return;
             const field = input.closest('.form-field') || form;
@@ -313,7 +313,7 @@
                         '<div class="tyvor-qs-meta"><strong>' + pField(p, 'name') + '</strong><span>' + pField(p, 'category') + ' · ' + p.sku + '</span></div>' +
                         '</a>'
                     ).join('') +
-                        '<a class="tyvor-qs-item" href="/search.php?search_query=' + encodeURIComponent(q) + '" style="justify-content:center;font-weight:700;color:#1668dc;">' + t('View all results for "', 'Xem tất cả kết quả cho "') + q.replace(/</g, '&lt;') + '"</a>';
+                        '<a class="tyvor-qs-item" href="/search/?search_query=' + encodeURIComponent(q) + '" style="justify-content:center;font-weight:700;color:#1668dc;">' + t('View all results for "', 'Xem tất cả kết quả cho "') + q.replace(/</g, '&lt;') + '"</a>';
                 }
                 dd.classList.add('is-open');
             });
@@ -321,7 +321,7 @@
             form.addEventListener('submit', e => {
                 e.preventDefault();
                 const q = input.value.trim();
-                if (q) window.location.href = '/search.php?search_query=' + encodeURIComponent(q);
+                if (q) window.location.href = '/search/?search_query=' + encodeURIComponent(q);
             });
         });
 
@@ -499,17 +499,38 @@
 
         const contactForm = document.getElementById('tyvor-contact-form');
         if (contactForm) {
-            contactForm.addEventListener('submit', e => {
+            contactForm.addEventListener('submit', async e => {
                 e.preventDefault();
+                const fd = new FormData(contactForm);
+                const name = (fd.get('name') || '').toString().trim();
+                const email = (fd.get('email') || '').toString().trim();
+                const topic = (fd.get('topic') || 'TYVOR Quote / Technical Inquiry').toString().trim();
+                const message = (fd.get('message') || '').toString().trim();
+
+                if (window.TYVOR_FORM_ENDPOINT) {
+                    try {
+                        await fetch(window.TYVOR_FORM_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+                    } catch (_) { }
+                }
+
+                const mailSubject = encodeURIComponent('[TYVOR] ' + topic + (name ? ' — ' + name : ''));
+                const mailBody = encodeURIComponent(
+                    'Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\nMessage:\n' + message
+                );
+                const mailtoHref = 'mailto:contact@saolatek.vn?subject=' + mailSubject + '&body=' + mailBody;
+
                 const msg = document.getElementById('tyvor-contact-status');
                 if (msg) {
                     msg.style.display = 'block';
-                    msg.textContent = t(
-                        'Thank you! Your inquiry has been recorded. For immediate assistance, contact Saolatek directly at contact@saolatek.vn or +84 586 721 021.',
-                        'Cảm ơn bạn! Yêu cầu của bạn đã được ghi nhận. Để được hỗ trợ ngay, vui lòng liên hệ Saolatek qua email contact@saolatek.vn hoặc hotline +84 586 721 021.'
-                    );
+                    msg.innerHTML =
+                        t(
+                            'Thank you! Your inquiry is ready. Click below to send directly via your email app to <strong>contact@saolatek.vn</strong> or call <strong>+84 586 721 021</strong>.',
+                            'Cảm ơn bạn! Yêu cầu đã sẵn sàng. Bấm nút dưới để gửi trực tiếp qua ứng dụng email tới <strong>contact@saolatek.vn</strong> hoặc gọi <strong>+84 586 721 021</strong>.'
+                        ) +
+                        ' <a href="' + mailtoHref + '" style="display:inline-block;margin-left:8px;color:#d90429;font-weight:700;text-decoration:underline;">' +
+                        t('Open Email App →', 'Mở ứng dụng Email →') + '</a>';
                 }
-                showToast(t('Inquiry submitted to Saolatek team!', 'Đã gửi yêu cầu đến đội ngũ Saolatek!'));
+                showToast(t('Inquiry prepared for Saolatek team!', 'Đã chuẩn bị yêu cầu gửi đội ngũ Saolatek!'));
                 contactForm.reset();
             });
         }

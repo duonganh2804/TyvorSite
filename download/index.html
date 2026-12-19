@@ -23,7 +23,6 @@
     <link data-stencil-stylesheet="" href="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/css/theme-b71ac2a0-c91f-013f-0e44-6ac23dbe5adc.css" rel="stylesheet"/>
     <link href="/assets/tyvor/tyvor-custom.css" rel="stylesheet"/>
     <script defer src="/assets/tyvor/tyvor-store.js"></script>
-    <script defer src="/assets/tyvor/tyvor-webdfu.js"></script>
 </head>
 <body class="page-type-page" data-page-type="page" style="--swiper-pagination-bullet-inactive-color: transparent;--swiper-pagination-color: #001B44; --scroll: 0">
 <svg class="icons-svg-sprite" data-src="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/img/icon-sprite.svg"></svg>
@@ -46,7 +45,7 @@
             <div class="topHeader-item z-index-2 f-1 center">
                 <div class="item--quicksearch item--searchMobile w-100 halo-search halo-search-main">
                     <div class="quickSearch" id="quickSearch">
-                        <form action="/search.php" class="form" data-quick-search-form="" data-url="/search.php">
+                        <form action="/search/" class="form" data-quick-search-form="" data-url="/search/">
                             <fieldset class="form-fieldset">
                                 <div class="form-field pos-relative">
                                     <label class="is-srOnly" for="quick_search_header">Search</label>
@@ -64,19 +63,19 @@
                 <nav class="navUser">
                     <ul class="navUser-section navUser-section--action navUser-section--alt">
                         <li class="navUser-item navUser-item--alt navUser-item--account center">
-                            <a aria-label="Partner Portal" class="navUser-action link-line" href="/login.php">
+                            <a aria-label="Partner Portal" class="navUser-action link-line" href="/login/">
                                 <svg aria-label="Partner Portal" class="icon" role="img"><use xlink:href="#icon-account"></use></svg>
                                 <span class="item-label d-block f-size-tiny">Partner Portal</span>
                             </a>
                         </li>
                         <li class="navUser-item navUser-item--alt navUser-item--wishlist center">
-                            <a aria-label="Wish Lists" class="navUser-action link-line" href="/wishlist.php">
+                            <a aria-label="Wish Lists" class="navUser-action link-line" href="/wishlist/">
                                 <svg aria-label="Wish Lists" class="icon" role="img"><use xlink:href="#icon-heart"></use></svg>
                                 <span class="item-label d-block f-size-tiny">Wish Lists</span>
                             </a>
                         </li>
                         <li class="navUser-item navUser-item--alt navUser-item--cart center">
-                            <a aria-label="Quote Cart" class="navUser-action link-line" data-cart-preview="" href="/cart.php">
+                            <a aria-label="Quote Cart" class="navUser-action link-line" data-cart-preview="" href="/cart/">
                                 <svg aria-label="Quote Cart" class="icon" role="img"><use xlink:href="#icon-cart"></use></svg>
                                 <span class="countPill cart-quantity">0</span>
                                 <span class="item-label d-block f-size-tiny">Quote Cart</span>
@@ -99,10 +98,10 @@
                 </a>
             </div>
             <div class="middleHeader-item middleHeader-item--right d-flex a-i-center">
-                <a class="navUser-action" href="/search.php" aria-label="Search" style="padding:8px;">
+                <a class="navUser-action" href="/search/" aria-label="Search" style="padding:8px;">
                     <svg class="icon"><use xlink:href="#icon-search-2"></use></svg>
                 </a>
-                <a class="navUser-action" href="/cart.php" aria-label="Quote Cart" style="padding:8px;position:relative;">
+                <a class="navUser-action" href="/cart/" aria-label="Quote Cart" style="padding:8px;position:relative;">
                     <svg class="icon"><use xlink:href="#icon-cart"></use></svg>
                     <span class="countPill cart-quantity">0</span>
                 </a>
@@ -394,7 +393,7 @@
             }
         </style>
 
-        <!-- Oxbot-inspired Clean Header + 3 Quick Action Tiles -->
+        <!-- Clean Header + 3 Quick Action Tiles -->
         <section class="ox-hero-head">
             <h1 class="ox-hero-title" data-vi="Firmware TYVOR">TYVOR Firmware</h1>
             <div class="ox-action-row">
@@ -404,7 +403,7 @@
             </div>
         </section>
 
-        <!-- Clean Introduction & 5 Key Features (Oxbot-style readability) -->
+        <!-- Clean Introduction & 5 Key Features -->
         <article class="ox-doc-body">
             <h2 class="ox-doc-subtitle" data-vi="Firmware EdgeTX 3.0.0 &amp; ExpressLRS 1W">TYVOR EdgeTX 3.0.0 &amp; 1W ELRS Firmware</h2>
 
@@ -691,7 +690,7 @@
                     <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/warranty-policy/"><span>Warranty Policy</span></a></li>
                     <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/privacy-policy/"><span>Privacy Policy</span></a></li>
                     <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/edgetx-faq/"><span>EdgeTX &amp; 1W ELRS FAQ</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/sitemap.php"><span>Sitemap</span></a></li>
+                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/sitemap/"><span>Sitemap</span></a></li>
                 </ul>
             </article>
             <article class="footer-info-col footer-info-col--small" data-section-type="footer-social">
@@ -765,7 +764,7 @@
             <a class="close" href="#"><svg aria-label="Close" class="icon" role="img"><use xlink:href="#icon-close"></use></svg></a>
         </div>
         <div class="halo-sidebar-wrapper haloCustomScrollbar" style="padding:16px;">
-            <form action="/search.php" class="form" data-quick-search-form="">
+            <form action="/search/" class="form" data-quick-search-form="">
                 <div class="form-field pos-relative">
                     <input class="form-input" name="search_query" placeholder="Search TYVOR products..." type="text"/>
                     <button class="button button--primary pos-absolute" style="right:0;top:0;height:100%;" type="submit">Go</button>
@@ -773,15 +772,15 @@
             </form>
             <div style="margin-top:16px;">
                 <p style="font-weight:700;font-size:13px;margin-bottom:10px;">Popular Searches</p>
-                <ul style="list-style:none;padding:0;margin:0;"><li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=TYVOR V1 Base">TYVOR V1 Base</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=1W ExpressLRS">1W ExpressLRS</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=TYVOR Edu DIY Kit">TYVOR Edu DIY Kit</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=TYVOR Pro Gamepad">TYVOR Pro Gamepad</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=TYVOR Tab 7">TYVOR Tab 7</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=TYVOR GCS 10">TYVOR GCS 10</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=SaolaLink V1 PCB">SaolaLink V1 PCB</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=SaolaLink V2 PCB">SaolaLink V2 PCB</a></li>
-<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search.php?search_query=EdgeTX">EdgeTX</a></li></ul>
+                <ul style="list-style:none;padding:0;margin:0;"><li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=TYVOR V1 Base">TYVOR V1 Base</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=1W ExpressLRS">1W ExpressLRS</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=TYVOR Edu DIY Kit">TYVOR Edu DIY Kit</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=TYVOR Pro Gamepad">TYVOR Pro Gamepad</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=TYVOR Tab 7">TYVOR Tab 7</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=TYVOR GCS 10">TYVOR GCS 10</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=SaolaLink V1 PCB">SaolaLink V1 PCB</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=SaolaLink V2 PCB">SaolaLink V2 PCB</a></li>
+<li class="item d-inline-block m-r-8 m-b-8"><a class="link" href="/search/?search_query=EdgeTX">EdgeTX</a></li></ul>
             </div>
         </div>
     </div>

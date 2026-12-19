@@ -17,9 +17,10 @@ class CloneHandler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path: str) -> str:
         parsed = urllib.parse.urlparse(path)
         clean_path = urllib.parse.unquote(parsed.path)
-        # Map .php utility pages to .php.html
+        # Map legacy .php utility pages to clean /<name>/index.html
         if clean_path.endswith(".php"):
-            candidate = ROOT / (clean_path.lstrip("/") + ".html")
+            stem = clean_path.lstrip("/")[:-4]
+            candidate = ROOT / stem / "index.html"
             if candidate.is_file():
                 return str(candidate)
         # Map /shop/?page=2 -> /shop/page-2.html

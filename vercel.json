@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/cart.php", "destination": "/cart/", "permanent": true },
+    { "source": "/login.php", "destination": "/login/", "permanent": true },
+    { "source": "/wishlist.php", "destination": "/wishlist/", "permanent": true },
+    { "source": "/search.php", "destination": "/search/", "permanent": true },
+    { "source": "/sitemap.php", "destination": "/sitemap/", "permanent": true }
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/shop/</loc><priority>0.9</priority></url>
+  <url><loc>/tyvor-v1/</loc><priority>0.9</priority></url>
+  <url><loc>/tyvor-v1-base/</loc><priority>0.9</priority></url>
+  <url><loc>/tyvor-edu-diy-kit/</loc><priority>0.8</priority></url>
+  <url><loc>/tyvor-pro-gamepad/</loc><priority>0.8</priority></url>
+  <url><loc>/tyvor-tab-7/</loc><priority>0.8</priority></url>
+  <url><loc>/tyvor-gcs-10/</loc><priority>0.8</priority></url>
+  <url><loc>/edgetx-elrs/</loc><priority>0.8</priority></url>
+  <url><loc>/edgetx-faq/</loc><priority>0.7</priority></url>
+  <url><loc>/download/</loc><priority>0.9</priority></url>
+  <url><loc>/flasher/</loc><priority>0.9</priority></url>
+  <url><loc>/support/</loc><priority>0.7</priority></url>
+  <url><loc>/about-us/</loc><priority>0.7</priority></url>
+  <url><loc>/contact-us/</loc><priority>0.7</priority></url>
+  <url><loc>/warranty-policy/</loc><priority>0.5</priority></url>
+  <url><loc>/privacy-policy/</loc><priority>0.5</priority></url>
+</urlset>
