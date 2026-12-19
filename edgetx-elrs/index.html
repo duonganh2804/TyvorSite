@@ -190,169 +190,275 @@
 </header>
 <div class="body" data-currency-code="USD" id="main-content">
 
-    <div class="hm-container" style="padding-top:20px;padding-bottom:48px;">
-        <div class="hm-section-head" style="margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
-            <div>
-                <h1 style="font-size:clamp(22px,2.5vw,30px);margin:0;color:#0b2247;" data-vi="ExpressLRS 2.4 GHz 1W &amp; 4 Phiên Bản Bo Mạch SaolaLink">1W ExpressLRS 2.4 GHz &amp; 4 SaolaLink PCB Editions</h1>
-                <p style="margin:5px 0 0;font-size:14px;color:#42526e;max-width:680px;" data-vi="Chọn từng thế hệ phần cứng bên dưới để xem bo mạch chính, mô-đun RF SL-TX24 1W và so sánh 4 nền tảng tay cầm TYVOR.">Select a hardware generation below to inspect its mainboard PCB, 1W SL-TX24 RF module, and compare all 4 TYVOR controller platforms.</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="/download/" class="hm-btn-primary" data-vi="Nạp Firmware (WebDFU)">Flash Firmware (WebDFU)</a>
-                <a href="/edgetx-faq/" class="hm-btn-ghost" data-vi="Hỏi đáp EdgeTX &amp; ELRS">EdgeTX &amp; ELRS FAQ</a>
-            </div>
+    <div class="container container-1600" style="padding-top:16px;padding-bottom:64px;">
+        <div class="breadcrumb-wrapper" style="margin-bottom:18px;">
+            <nav aria-label="Breadcrumb" class="breadcrumbs-content bg-white b-r-10 pos-relative is-scroll">
+                <ol class="breadcrumbs disable-srollbar">
+                    <li class="breadcrumb"><a class="breadcrumb-label d-inline-block v-a-middle" href="/"><span>Home</span></a></li>
+                    <li class="breadcrumb is-active"><a aria-current="page" class="breadcrumb-label d-inline-block v-a-middle" href="/edgetx-elrs/"><span data-vi="ELRS 1W &amp; Mạch SaolaLink">1W ELRS &amp; SaolaLink PCB</span></a></li>
+                </ol>
+            </nav>
         </div>
 
         <style>
-            .tyvor-ver-tabs {
+            .pcb-wrap { max-width: 1100px; margin: 0 auto; }
+            .pcb-hero { text-align: center; padding: 14px 0 28px; }
+            .pcb-hero h1 {
+                margin: 0 0 10px;
+                font-size: clamp(28px, 3.6vw, 40px);
+                font-weight: 600;
+                color: #0b2247;
+                letter-spacing: -0.02em;
+            }
+            .pcb-hero p {
+                margin: 0 auto 20px;
+                max-width: 620px;
+                font-size: 15px;
+                color: #475569;
+                line-height: 1.6;
+            }
+            .pcb-tabs {
                 display: flex;
+                justify-content: center;
                 flex-wrap: wrap;
                 gap: 8px;
-                margin: 0 0 22px;
-                padding: 6px;
-                border-radius: 14px;
-                background: #f1f5f9;
-                border: 1px solid #e2e8f0;
+                margin: 0 0 28px;
             }
-            .tyvor-ver-tab {
-                flex: 1 1 180px;
-                padding: 11px 14px;
-                border: 0;
-                border-radius: 10px;
-                background: transparent;
+            .pcb-tab {
+                padding: 10px 20px;
+                border-radius: 999px;
+                border: 1px solid #dbe2ea;
+                background: #ffffff;
                 color: #334155;
-                font-size: 13.5px;
-                font-weight: 700;
+                font-size: 14px;
+                font-weight: 600;
                 cursor: pointer;
-                text-align: left;
-                transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+                transition: all 0.15s ease;
+            }
+            .pcb-tab:hover { border-color: #0b2247; color: #0b2247; }
+            .pcb-tab.is-active {
+                background: #0b2247;
+                border-color: #0b2247;
+                color: #ffffff;
+            }
+            .pcb-panel { display: none; }
+            .pcb-panel.is-active { display: block; }
+            .pcb-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+                margin-bottom: 42px;
+            }
+            .pcb-card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+                overflow: hidden;
                 display: flex;
                 flex-direction: column;
-                gap: 2px;
             }
-            .tyvor-ver-tab small {
-                font-size: 11.5px;
-                font-weight: 500;
-                opacity: 0.78;
+            .pcb-media {
+                background: #0b1628;
+                padding: 16px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                align-items: center;
             }
-            .tyvor-ver-tab:hover {
-                background: rgba(255, 255, 255, 0.7);
-                color: #0b2247;
+            .pcb-media--single {
+                grid-template-columns: 1fr;
+                justify-items: center;
             }
-            .tyvor-ver-tab.is-active {
-                background: #0b2247;
-                color: #ffffff;
-                box-shadow: 0 6px 18px rgba(11, 34, 71, 0.22);
-            }
-            .tyvor-ver-panel {
-                display: none;
-            }
-            .tyvor-ver-panel.is-active {
+            .pcb-media img {
+                width: 100%;
+                aspect-ratio: 6 / 5;
+                object-fit: contain;
+                border-radius: 8px;
                 display: block;
             }
-            .tyvor-ver-badge {
-                display: inline-block;
-                padding: 3px 9px;
-                border-radius: 999px;
-                font-size: 11px;
-                font-weight: 700;
-                letter-spacing: 0.03em;
+            .pcb-media--single img {
+                max-height: 235px;
+                aspect-ratio: auto;
             }
-            .tyvor-ver-badge--live { background: rgba(16, 185, 129, 0.15); color: #059669; }
-            .tyvor-ver-badge--rd   { background: rgba(249, 107, 31, 0.16); color: #d9530f; }
-            .tyvor-ver-badge--pro  { background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+            .pcb-body {
+                padding: 20px 22px 22px;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                justify-content: space-between;
+            }
+            .pcb-kicker {
+                font-size: 11.5px;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                color: #059669;
+                margin-bottom: 6px;
+            }
+            .pcb-kicker--blue { color: #0284c7; }
+            .pcb-kicker--orange { color: #d9530f; }
+            .pcb-body h2 {
+                margin: 0 0 8px;
+                font-size: 18px;
+                font-weight: 700;
+                color: #0b2247;
+            }
+            .pcb-body p, .pcb-body li {
+                font-size: 14px;
+                line-height: 1.65;
+                color: #475569;
+            }
+            .pcb-body p { margin: 0; }
+            .pcb-body ul { margin: 6px 0 0; padding-left: 18px; }
+            .pcb-body li { margin-bottom: 6px; }
+            .pcb-links {
+                display: flex;
+                gap: 14px;
+                margin-top: 16px;
+                padding-top: 14px;
+                border-top: 1px solid #f1f5f9;
+                font-size: 13.5px;
+                font-weight: 700;
+            }
+            .pcb-links a { color: #d90429; text-decoration: none; }
+            .pcb-links a:hover { text-decoration: underline; }
+            .pcb-links a.muted { color: #0b2247; }
+
+            .pcb-compare {
+                padding-top: 28px;
+                border-top: 1px solid #e2e8f0;
+            }
+            .pcb-compare h2 {
+                margin: 0 0 16px;
+                font-size: 20px;
+                font-weight: 700;
+                color: #0b2247;
+                text-align: center;
+            }
+            .pcb-table-wrap { overflow-x: auto; }
+            .pcb-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+            }
+            .pcb-table th, .pcb-table td {
+                padding: 13px 12px;
+                border-bottom: 1px solid #e2e8f0;
+                text-align: left;
+                white-space: nowrap;
+            }
+            .pcb-table th {
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: #64748b;
+                background: #f8fafc;
+            }
+            .pcb-status {
+                display: inline-block;
+                padding: 3px 10px;
+                border-radius: 999px;
+                font-size: 11.5px;
+                font-weight: 700;
+            }
+            .pcb-status--live { background: #ecfdf5; color: #059669; }
+            .pcb-status--rd   { background: #fff7ed; color: #d9530f; }
+            .pcb-status--pro  { background: #f0f9ff; color: #0284c7; }
+            @media (max-width: 820px) {
+                .pcb-grid { grid-template-columns: 1fr; }
+            }
         </style>
 
-        <div class="tyvor-section-card" style="padding:20px 22px;">
-            <div class="tyvor-ver-tabs" role="tablist">
-                <button type="button" class="tyvor-ver-tab is-active" data-ver-tab="v1" role="tab" aria-selected="true">
-                    <span data-vi="1. SaolaLink V1 (Hiện tại)">1. SaolaLink V1 (Flagship)</span>
-                    <small data-vi="TYVOR V1 Base &amp; Edu DIY Kit">TYVOR V1 Base &amp; Edu DIY Kit</small>
-                </button>
-                <button type="button" class="tyvor-ver-tab" data-ver-tab="v2" role="tab" aria-selected="false">
-                    <span data-vi="2. SaolaLink V2 (Gamepad)">2. SaolaLink V2 (Gamepad)</span>
-                    <small data-vi="TYVOR Pro Gamepad Edition">TYVOR Pro Gamepad Edition</small>
-                </button>
-                <button type="button" class="tyvor-ver-tab" data-ver-tab="tab7" role="tab" aria-selected="false">
-                    <span data-vi="3. Nền tảng Tab 7 (Android)">3. Tab 7 Smart RC Core</span>
-                    <small data-vi="TYVOR Tab 7 · Màn hình 7 inch">TYVOR Tab 7 · 7&quot; Smart GCS</small>
-                </button>
-                <button type="button" class="tyvor-ver-tab" data-ver-tab="gcs10" role="tab" aria-selected="false">
-                    <span data-vi="4. Nền tảng GCS 10 (Công nghiệp)">4. GCS 10 Industrial Core</span>
-                    <small data-vi="TYVOR GCS 10 · Trạm 10 inch">TYVOR GCS 10 · 10&quot; Station</small>
-                </button>
+        <div class="pcb-wrap">
+            <section class="pcb-hero">
+                <h1 data-vi="ELRS 1W &amp; Bo Mạch SaolaLink">1W ExpressLRS &amp; SaolaLink PCB</h1>
+                <p data-vi="4 thế hệ phần cứng tự chủ do Saolatek thiết kế — dùng chung nền tảng ExpressLRS 2.4 GHz 1W và hệ điều hành EdgeTX 3.0.">Four generations of in-house Saolatek hardware — unified by 1W ExpressLRS 2.4 GHz and EdgeTX 3.0.</p>
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                    <a href="/flasher/" class="hm-btn-primary" data-vi="Mở Công cụ Nạp WebDFU">Open WebDFU Flasher</a>
+                    <a href="/edgetx-faq/" class="hm-btn-ghost" data-vi="Hỏi đáp (FAQ)">FAQ</a>
+                </div>
+            </section>
+
+            <div class="pcb-tabs" role="tablist">
+                <button type="button" class="pcb-tab is-active" data-ver-tab="v1" role="tab" aria-selected="true" data-vi="1. SaolaLink V1 (Hiện tại)">1. SaolaLink V1 (Flagship)</button>
+                <button type="button" class="pcb-tab" data-ver-tab="v2" role="tab" aria-selected="false" data-vi="2. SaolaLink V2 (Gamepad)">2. SaolaLink V2 (Gamepad)</button>
+                <button type="button" class="pcb-tab" data-ver-tab="tab7" role="tab" aria-selected="false" data-vi="3. Tab 7 (Android)">3. Tab 7 (Android)</button>
+                <button type="button" class="pcb-tab" data-ver-tab="gcs10" role="tab" aria-selected="false" data-vi="4. GCS 10 (Công nghiệp)">4. GCS 10 (Industrial)</button>
             </div>
 
-            <!-- PANEL 1: SAOLALINK V1 (Clean Balanced 2-Column Showcase) -->
-            <div class="tyvor-ver-panel is-active" data-ver-panel="v1">
-                <div class="tyvor-grid-2">
-                    <div class="tyvor-download-card">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;background:#0b1628;">
-                            <img src="/assets/tyvor/thumbs/pcb-mainboard-front.jpg" alt="SaolaLink V1 PCB Front" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;background:#0b1628;"/>
-                            <img src="/assets/tyvor/thumbs/pcb-mainboard-back.jpg" alt="SaolaLink V1 PCB Back" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;background:#0b1628;"/>
+            <!-- TAB 1: SAOLALINK V1 -->
+            <div class="pcb-panel is-active" data-ver-panel="v1">
+                <div class="pcb-grid">
+                    <div class="pcb-card">
+                        <div class="pcb-media">
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-front.jpg" alt="SaolaLink V1 PCB Front"/>
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-back.jpg" alt="SaolaLink V1 PCB Back"/>
                         </div>
-                        <div class="dl-body">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="BO MẠCH CHÍNH · 60 × 50 MM">MAINBOARD · 60 × 50 MM</span>
-                                <h3 style="margin:8px 0 6px;font-size:17px;" data-vi="Bo Mạch Chính SaolaLink V1 (2 Mặt 3D)">SaolaLink V1 Mainboard (3D Front &amp; Back)</h3>
-                                <p style="font-size:13.5px;color:#42526e;line-height:1.55;margin:0;" data-vi="STM32F407VETx (168 MHz), EdgeTX 3.0.0, nguồn analog +3.3VA riêng cho gimbal Hall, Dual USB-C &amp; khe MicroSD.">STM32F407VETx (168 MHz), EdgeTX 3.0.0, isolated +3.3VA Hall rail, Dual USB-C &amp; MicroSD.</p>
+                                <div class="pcb-kicker" data-vi="BO MẠCH CHÍNH · 60 × 50 MM">MAINBOARD · 60 × 50 MM</div>
+                                <h2 data-vi="Bo Mạch Chính SaolaLink V1 (2 Mặt 3D)">SaolaLink V1 Mainboard (3D Front &amp; Back)</h2>
+                                <p data-vi="Vi điều khiển STM32F407VETx (168 MHz), EdgeTX 3.0.0, nguồn analog +3.3VA riêng cho gimbal Hall, Dual USB-C và khe MicroSD.">STM32F407VETx (168 MHz), EdgeTX 3.0.0, isolated +3.3VA Hall gimbal rail, Dual USB-C, and MicroSD slot.</p>
                             </div>
-                            <div style="display:flex;gap:8px;margin-top:14px;">
-                                <a href="/tyvor-v1/" class="hm-btn-primary" style="flex:1;height:36px;font-size:13px;" data-vi="Xem TYVOR V1">TYVOR V1</a>
-                                <a href="/tyvor-edu-diy-kit/" class="hm-btn-ghost" style="flex:1;height:36px;font-size:13px;" data-vi="Edu DIY Kit">Edu DIY Kit</a>
+                            <div class="pcb-links">
+                                <a href="/tyvor-v1/" data-vi="Xem TYVOR V1 →">View TYVOR V1 &rarr;</a>
+                                <a href="/tyvor-edu-diy-kit/" class="muted" data-vi="Xem Edu DIY Kit →">Edu DIY Kit &rarr;</a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="tyvor-download-card">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;background:#0b1628;align-items:center;justify-items:center;">
-                            <img src="/assets/tyvor/rf/top_without_shield.png" alt="Saolatek SL-TX24 1W RF Top" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
-                            <img src="/assets/tyvor/rf/bottom.png" alt="Saolatek SL-TX24 1W RF Bottom" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
+                    <div class="pcb-card">
+                        <div class="pcb-media">
+                            <img src="/assets/tyvor/rf/top_without_shield.png" alt="Saolatek SL-TX24 1W RF Top"/>
+                            <img src="/assets/tyvor/rf/bottom.png" alt="Saolatek SL-TX24 1W RF Bottom"/>
                         </div>
-                        <div class="dl-body">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="MÔ-ĐUN RF 1W · 40 × 30 MM">1W RF MODULE · 40 × 30 MM</span>
-                                <h3 style="margin:8px 0 6px;font-size:17px;" data-vi="Mô-đun RF Saolatek SL-TX24 (30 dBm)">Saolatek SL-TX24 1W RF Module</h3>
-                                <p style="font-size:13.5px;color:#42526e;line-height:1.55;margin:0;" data-vi="ESP Main + ESP Backpack, CRSF 400 kbaud, chân điều khiển quạt FAN +/-/SIG và đầu nối U.FL ra SMA đồng.">ESP Main + ESP Backpack, CRSF 400 kbaud, active cooling fan header (FAN +/-/SIG), and U.FL to SMA feed.</p>
+                                <div class="pcb-kicker pcb-kicker--blue" data-vi="MÔ-ĐUN RF 1W · 40 × 30 MM">1W RF MODULE · 40 × 30 MM</div>
+                                <h2 data-vi="Mô-đun RF Saolatek SL-TX24 (30 dBm)">Saolatek SL-TX24 1W RF Module</h2>
+                                <p data-vi="ESP Main + ESP Backpack, giao thức CRSF 400 kbaud, chân điều khiển quạt FAN +/-/SIG và đầu nối U.FL ra SMA đồng.">ESP Main + ESP Backpack, CRSF 400 kbaud, active cooling fan header (FAN +/-/SIG), and U.FL to SMA feed.</p>
                             </div>
-                            <div style="display:flex;gap:8px;margin-top:14px;">
-                                <a href="/download/" class="hm-btn-primary" style="flex:1;height:36px;font-size:13px;" data-vi="Nạp Firmware saolalinkv1">Flash saolalinkv1</a>
+                            <div class="pcb-links">
+                                <a href="/flasher/" data-vi="Nạp Firmware WebDFU →">Flash via WebDFU &rarr;</a>
+                                <a href="/download/" class="muted" data-vi="Tải file .bin →">Download .bin &rarr;</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- PANEL 2: SAOLALINK V2 -->
-            <div class="tyvor-ver-panel" data-ver-panel="v2">
-                <div class="tyvor-grid-2">
-                    <div class="tyvor-download-card">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;background:#0b1628;">
-                            <img src="/assets/tyvor/pcb/saolalink-v2-top.jpg" alt="SaolaLink V2 Mainboard PCB 3D Top (56.0 x 57.1 mm)" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;"/>
-                            <img src="/assets/tyvor/pcb/saolalink-v2-bot.jpg" alt="SaolaLink V2 Mainboard PCB 3D Bottom (JST & Power)" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;"/>
+            <!-- TAB 2: SAOLALINK V2 -->
+            <div class="pcb-panel" data-ver-panel="v2">
+                <div class="pcb-grid">
+                    <div class="pcb-card">
+                        <div class="pcb-media">
+                            <img src="/assets/tyvor/pcb/saolalink-v2-top.jpg" alt="SaolaLink V2 PCB 3D Top"/>
+                            <img src="/assets/tyvor/pcb/saolalink-v2-bot.jpg" alt="SaolaLink V2 PCB 3D Bottom"/>
                         </div>
-                        <div class="dl-body">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="MẠCH ĐEN 3D THẬT · 56.0 × 57.1 MM">REAL 3D STEP PCB · 56.0 × 57.1 MM</span>
-                                <h3 style="margin:8px 0 6px;font-size:17px;" data-vi="Bo Mạch Chính SaolaLink V2 (2 Mặt 3D)">SaolaLink V2 Mainboard (3D Top &amp; Bottom)</h3>
-                                <p style="font-size:13.5px;color:#42526e;line-height:1.55;margin:0;" data-vi="Bo mạch vuông mật độ cao nền đen cho <strong>TYVOR Pro (Gamepad)</strong>: tích hợp USB-C &amp; MicroSD cạnh trên, MCU LQFP-100, đầu nối FPC màn hình và 11 cổng JST cắm gọn phía mặt dưới.">High-density matte-black square mainboard for <strong>TYVOR Pro (Gamepad)</strong>: top-edge USB-C &amp; MicroSD, LQFP-100 MCU, FPC display header, and 11 bottom-side JST connectors.</p>
+                                <div class="pcb-kicker pcb-kicker--orange" data-vi="MẠCH ĐEN 3D THẬT · 56.0 × 57.1 MM">REAL 3D STEP PCB · 56.0 × 57.1 MM</div>
+                                <h2 data-vi="Bo Mạch Chính SaolaLink V2 (2 Mặt 3D)">SaolaLink V2 Mainboard (3D Top &amp; Bottom)</h2>
+                                <p data-vi="Bo mạch vuông mật độ cao cho <strong>TYVOR Pro (Gamepad)</strong>: tích hợp USB-C &amp; MicroSD cạnh trên, MCU LQFP-100, đầu nối FPC màn hình và 11 cổng JST mặt dưới.">High-density matte-black mainboard for <strong>TYVOR Pro (Gamepad)</strong>: top-edge USB-C &amp; MicroSD, LQFP-100 MCU, FPC display header, and 11 bottom JST connectors.</p>
                             </div>
-                            <div style="display:flex;gap:8px;margin-top:14px;">
-                                <a href="/tyvor-pro-gamepad/" class="hm-btn-primary" style="flex:1;height:36px;font-size:13px;" data-vi="Xem TYVOR Pro Gamepad">Explore TYVOR Pro Gamepad</a>
+                            <div class="pcb-links">
+                                <a href="/tyvor-pro-gamepad/" data-vi="Xem TYVOR Pro Gamepad →">Explore TYVOR Pro Gamepad &rarr;</a>
                             </div>
                         </div>
                     </div>
-                    <div class="tyvor-download-card">
-                        <div style="padding:14px;background:#0b1628;display:flex;align-items:center;justify-content:center;">
-                            <img src="/assets/tyvor/pcb/saolalink-v2-layout.jpg" alt="SaolaLink V2 Multi-Layer PCB Routing Layout" style="width:100%;max-height:260px;object-fit:contain;border-radius:8px;"/>
+
+                    <div class="pcb-card">
+                        <div class="pcb-media pcb-media--single">
+                            <img src="/assets/tyvor/pcb/saolalink-v2-layout.jpg" alt="SaolaLink V2 Multi-Layer PCB Layout"/>
                         </div>
-                        <div class="dl-body">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="SƠ ĐỒ ĐI DÂY ĐA LỚP · CẢI TIẾN SO VỚI V1">MULTI-LAYER LAYOUT · KEY OPTIMIZATIONS</span>
-                                <h3 style="margin:8px 0 8px;font-size:17px;" data-vi="Layout Đa Lớp Tối Ưu Cho Thân Máy Gamepad">Multi-Layer Routing for Compact Gamepad Shell</h3>
-                                <ul style="color:#42526e;font-size:13.5px;line-height:1.65;padding-left:18px;margin:0;">
-                                    <li data-vi="<strong>Giảm độ dày tổng thể:</strong> Chuyển kết nối màn hình sang cáp FPC và tối ưu bố trí nguồn Buck 5V gọn mật độ cao."><strong>Reduced Stack Height:</strong> Low-profile FPC display routing and compact 5V Buck layout.</li>
-                                    <li data-vi="<strong>Tích hợp RF công suất cao:</strong> Tối ưu đường dẫn 1W 2.4 GHz và tản nhiệt trong thân máy mỏng."><strong>High-Power RF Routing:</strong> Optimized 1W 2.4 GHz signal &amp; thermal path inside thin shells.</li>
-                                    <li data-vi="<strong>Giữ nguyên hệ sinh thái EdgeTX 3.0:</strong> Dùng chung bộ firmware, Lua script và telemetry SaolaLink."><strong>Shared EdgeTX 3.0 Ecosystem:</strong> Compatible with SaolaLink firmware, Lua scripts &amp; CRSF telemetry.</li>
+                                <div class="pcb-kicker pcb-kicker--blue" data-vi="LAYOUT ĐA LỚP · CẢI TIẾN SO VỚI V1">MULTI-LAYER LAYOUT · KEY UPGRADES</div>
+                                <h2 data-vi="Tối Ưu Mật Độ Cho Thân Máy Gamepad">Multi-Layer Routing for Compact Shell</h2>
+                                <ul>
+                                    <li data-vi="<strong>Mỏng &amp; gọn hơn:</strong> Chuyển cáp màn hình sang FPC, bố trí nguồn Buck 5V tối ưu."><strong>Thinner Stack:</strong> Low-profile FPC display and compact 5V Buck stage.</li>
+                                    <li data-vi="<strong>Giữ nguyên 1W ELRS &amp; EdgeTX 3.0:</strong> Dùng chung hệ sinh thái firmware &amp; Lua script."><strong>Shared 1W ELRS &amp; EdgeTX 3.0:</strong> Compatible with SaolaLink firmware &amp; Lua tools.</li>
                                 </ul>
                             </div>
                         </div>
@@ -360,107 +466,118 @@
                 </div>
             </div>
 
-            <!-- PANEL 3: TAB 7 SMART RC -->
-            <div class="tyvor-ver-panel" data-ver-panel="tab7">
-                <div class="tyvor-grid-2">
-                    <div class="tyvor-download-card">
-                        <div class="dl-body">
+            <!-- TAB 3: TAB 7 -->
+            <div class="pcb-panel" data-ver-panel="tab7">
+                <div class="pcb-grid">
+                    <div class="pcb-card">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="NGHIÊN CỨU PHÁT TRIỂN · ANDROID 7 INCH">R&amp;D PLATFORM · 7&quot; ANDROID SMART RC</span>
-                                <h3 style="margin:10px 0 8px;" data-vi="Kiến Trúc Kép: Lõi RC ExpressLRS + Cụm Xử Lý Android 7&quot;">Dual-Domain Architecture: ELRS RC Core + 7&quot; Android Compute</h3>
-                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Dành cho dòng <strong>TYVOR Tab 7</strong>: tách biệt hoàn toàn vi điều khiển thời gian thực (đọc Gimbal Hall, công tắc, phát sóng ExpressLRS 1W an toàn tuyệt đối) với bộ xử lý Android chạy bản đồ, QGroundControl &amp; truyền hình ảnh số HD.">Engineered for <strong>TYVOR Tab 7</strong>: isolates the real-time RC microcontroller (Hall gimbals, safety switches, 1W ELRS uplink) from the Android compute module running maps, QGroundControl, and HD video downlink.</p>
+                                <div class="pcb-kicker pcb-kicker--orange" data-vi="LỘ TRÌNH · ANDROID 7 INCH">ROADMAP · 7&quot; ANDROID SMART RC</div>
+                                <h2 data-vi="Kiến Trúc 2 Miền Độc Lập (RC + Android)">Dual-Domain Architecture (RC + Android)</h2>
+                                <p data-vi="Tách biệt hoàn toàn vi điều khiển bay thời gian thực (Gimbal Hall, công tắc, sóng ELRS 1W) với cụm xử lý Android chạy QGroundControl, bản đồ &amp; video HD.">Isolates the real-time RC microcontroller (Hall gimbals, switches, 1W ELRS uplink) from the Android compute module running QGroundControl, maps, and HD video.</p>
                             </div>
-                            <a href="/tyvor-tab-7/" class="button button--primary" style="text-align:center;margin-top:14px;" data-vi="Xem TYVOR Tab 7">Explore TYVOR Tab 7</a>
+                            <div class="pcb-links">
+                                <a href="/tyvor-tab-7/" data-vi="Xem TYVOR Tab 7 →">Explore TYVOR Tab 7 &rarr;</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="tyvor-download-card">
-                        <div class="dl-body">
-                            <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="ĐẶC ĐIỂM KỸ THUẬT LÕI">CORE TECHNICAL HIGHLIGHTS</span>
-                            <ul style="color:#42526e;font-size:14px;line-height:1.75;padding-left:18px;margin:12px 0 0;">
-                                <li data-vi="<strong>An toàn bay độc lập:</strong> Dù ứng dụng Android khởi động lại, mạch điều khiển RC &amp; sóng ELRS 1W vẫn duy trì điều khiển UAV liên tục."><strong>Fail-Safe Isolation:</strong> Even if Android apps restart, the dedicated RC MCU &amp; 1W ELRS link keep uninterrupted UAV control.</li>
-                                <li data-vi="<strong>Cầu nối MAVLink / CRSF nội bộ:</strong> Truyền telemetry trực tiếp từ mô-đun RF sang màn hình cảm ứng 7 inch không cần dây ngoài."><strong>Internal MAVLink / CRSF Bridge:</strong> Streams live telemetry directly from the RF stage to the 7&quot; touchscreen with zero external cables.</li>
-                                <li data-vi="<strong>Hỗ trợ nhận video số độ trễ thấp:</strong> Tích hợp gọn cho nhiệm vụ khảo sát, nông nghiệp và FPV công nghiệp."><strong>Low-Latency Digital Video Ready:</strong> Built for surveying, inspection, and industrial UAV field missions.</li>
-                            </ul>
+                    <div class="pcb-card">
+                        <div class="pcb-body">
+                            <div>
+                                <div class="pcb-kicker pcb-kicker--blue" data-vi="ĐIỂM NỔI BẬT">KEY HIGHLIGHTS</div>
+                                <h2 data-vi="An Toàn Bay &amp; Cầu Nối Telemetry Nội Bộ">Fail-Safe Control &amp; Internal Telemetry</h2>
+                                <ul>
+                                    <li data-vi="<strong>Độc lập an toàn:</strong> Ứng dụng Android khởi động lại vẫn giữ nguyên điều khiển RC."><strong>Fail-Safe Isolation:</strong> RC control stays live even if Android apps restart.</li>
+                                    <li data-vi="<strong>Cầu nối MAVLink / CRSF:</strong> Truyền telemetry trực tiếp lên màn hình 7 inch không dây ngoài."><strong>Internal MAVLink / CRSF Bridge:</strong> Direct telemetry to the 7&quot; screen with no external wires.</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- PANEL 4: GCS 10 INDUSTRIAL -->
-            <div class="tyvor-ver-panel" data-ver-panel="gcs10">
-                <div class="tyvor-grid-2">
-                    <div class="tyvor-download-card">
-                        <div class="dl-body">
+            <!-- TAB 4: GCS 10 -->
+            <div class="pcb-panel" data-ver-panel="gcs10">
+                <div class="pcb-grid">
+                    <div class="pcb-card">
+                        <div class="pcb-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="TRẠM ĐIỀU KHIỂN MẶT ĐẤT · 10 INCH CÔNG NGHIỆP">INDUSTRIAL GCS · 10&quot; GROUND STATION</span>
-                                <h3 style="margin:10px 0 8px;" data-vi="Kiến Trúc Đa Băng Tần &amp; I/O Công Nghiệp — TYVOR GCS 10">Multi-Band RF &amp; Industrial I/O — TYVOR GCS 10</h3>
-                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Phát triển cho các nhiệm vụ UAV tải trọng lớn (như <strong>Vatomus 850</strong> &amp; <strong>First Aid S1100</strong>): kết hợp cụm điều khiển vật lý chuẩn công nghiệp, màn hình 10 inch siêu sáng ngoài trời và hệ thống truyền dẫn tầm xa song công.">Built for heavy-lift &amp; mission-critical UAVs (such as <strong>Vatomus 850</strong> &amp; <strong>First Aid S1100</strong>): combines industrial physical controls, a 10&quot; sunlight-readable display, and long-range duplex data/video links.</p>
+                                <div class="pcb-kicker pcb-kicker--blue" data-vi="TRẠM MẶT ĐẤT · 10 INCH CÔNG NGHIỆP">INDUSTRIAL GCS · 10&quot; STATION</div>
+                                <h2 data-vi="Kiến Trúc Đa Băng Tần &amp; I/O Công Nghiệp">Multi-Band RF &amp; Industrial I/O</h2>
+                                <p data-vi="Thiết kế cho UAV tải trọng lớn (Vatomus 850, First Aid S1100): màn hình 10 inch siêu sáng ngoài trời, cần điều khiển cỡ lớn và liên kết dữ liệu tầm xa song công.">Engineered for heavy-lift UAVs (Vatomus 850, First Aid S1100): 10&quot; daylight display, full-size industrial joysticks, and long-range duplex data/video links.</p>
                             </div>
-                            <a href="/tyvor-gcs-10/" class="button button--primary" style="text-align:center;margin-top:14px;" data-vi="Xem TYVOR GCS 10">Explore TYVOR GCS 10</a>
+                            <div class="pcb-links">
+                                <a href="/tyvor-gcs-10/" data-vi="Xem TYVOR GCS 10 →">Explore TYVOR GCS 10 &rarr;</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="tyvor-download-card">
-                        <div class="dl-body">
-                            <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="MỞ RỘNG &amp; TÙY BIẾN OEM/ODM">INDUSTRIAL EXPANSION &amp; OEM/ODM</span>
-                            <ul style="color:#42526e;font-size:14px;line-height:1.75;padding-left:18px;margin:12px 0 0;">
-                                <li data-vi="<strong>Đa liên kết RF:</strong> Hỗ trợ song song ExpressLRS 2.4 GHz 1W cùng mô-đun datalink tầm xa 900 MHz / 2.4 GHz / 5.8 GHz."><strong>Multi-Link RF Bay:</strong> Supports 2.4 GHz 1W ELRS alongside long-range 900 MHz / 2.4 GHz / 5.8 GHz digital datalinks.</li>
-                                <li data-vi="<strong>Cổng giao tiếp công nghiệp:</strong> Ethernet RJ45, HDMI xuất màn hình phụ, USB-C dữ liệu &amp; Dual UART telemetry."><strong>Industrial I/O:</strong> Ethernet RJ45, HDMI external monitor output, USB-C data, and dual UART telemetry buses.</li>
-                                <li data-vi="<strong>Tùy biến theo yêu cầu dự án:</strong> Hỗ trợ đặt hàng ODM/OEM bo mạch, gán công tắc tải trọng và firmware riêng."><strong>Custom ODM/OEM Ready:</strong> Customizable PCB pinouts, payload switches, and mission-specific firmware.</li>
-                            </ul>
+                    <div class="pcb-card">
+                        <div class="pcb-body">
+                            <div>
+                                <div class="pcb-kicker" data-vi="MỞ RỘNG &amp; ODM/OEM">EXPANSION &amp; ODM/OEM</div>
+                                <h2 data-vi="Đa Liên Kết RF &amp; Tùy Biến Dự Án">Multi-Link RF Bay &amp; Custom Pinouts</h2>
+                                <ul>
+                                    <li data-vi="<strong>Đa băng tần:</strong> Hỗ trợ song song ELRS 2.4 GHz 1W cùng datalink 900 MHz / 2.4 GHz / 5.8 GHz."><strong>Multi-Link Bay:</strong> Runs 2.4 GHz 1W ELRS alongside 900 MHz / 2.4 GHz / 5.8 GHz datalinks.</li>
+                                    <li data-vi="<strong>Cổng công nghiệp:</strong> Ethernet RJ45, HDMI, USB-C &amp; Dual UART telemetry."><strong>Industrial I/O:</strong> Ethernet RJ45, HDMI monitor output, USB-C, and dual UART.</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="tyvor-section-card">
-            <h2 style="margin-top:0;" data-vi="Bảng So Sánh Nhanh Các Phiên Bản Phần Cứng TYVOR">Quick Comparison — TYVOR Hardware Generations</h2>
-            <table class="tyvor-spec-table">
-                <thead>
-                    <tr>
-                        <th data-vi="Phiên bản">Edition</th>
-                        <th data-vi="Bo mạch chính">Mainboard</th>
-                        <th data-vi="Vi điều khiển / Xử lý">MCU / Compute</th>
-                        <th data-vi="Mô-đun RF">RF Architecture</th>
-                        <th data-vi="Màn hình &amp; HĐH">Display &amp; OS</th>
-                        <th data-vi="Trạng thái">Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>TYVOR V1 &amp; Edu Kit</strong></td>
-                        <td>SaolaLink V1 (60×50 mm)</td>
-                        <td>STM32F407VETx (168 MHz)</td>
-                        <td>SL-TX24 1W ELRS 2.4 GHz</td>
-                        <td>OLED 128×64 · EdgeTX 3.0.0</td>
-                        <td><span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="Đang thương mại">Production</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TYVOR Pro Gamepad</strong></td>
-                        <td>SaolaLink V2 (56×57.1 mm)</td>
-                        <td>STM32F4 / Compact Core</td>
-                        <td>Integrated 1W ELRS 2.4 GHz</td>
-                        <td>FPC Display · EdgeTX 3.0</td>
-                        <td><span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="Tối ưu R&amp;D">R&amp;D</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TYVOR Tab 7</strong></td>
-                        <td>SaolaLink Smart Core</td>
-                        <td>RC MCU + Android SoC</td>
-                        <td>1W ELRS + Digital Video</td>
-                        <td>7&quot; Touch · Android + EdgeTX</td>
-                        <td><span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="Lộ trình phát triển">Roadmap</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TYVOR GCS 10</strong></td>
-                        <td>Industrial GCS Core</td>
-                        <td>Dual-Domain Compute</td>
-                        <td>Multi-Band RF + Long-Range</td>
-                        <td>10&quot; Daylight · QGC / MP</td>
-                        <td><span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="Dự án OEM/ODM">Industrial / ODM</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Compact Comparison Table -->
+            <section class="pcb-compare">
+                <h2 data-vi="So Sánh Nhanh 4 Thế Hệ Phần Cứng">Quick Hardware Comparison</h2>
+                <div class="pcb-table-wrap">
+                    <table class="pcb-table">
+                        <thead>
+                            <tr>
+                                <th data-vi="Phiên bản">Edition</th>
+                                <th data-vi="Bo mạch">Mainboard</th>
+                                <th data-vi="Vi điều khiển">MCU / Compute</th>
+                                <th data-vi="Mô-đun RF">RF</th>
+                                <th data-vi="Màn hình &amp; HĐH">Display &amp; OS</th>
+                                <th data-vi="Trạng thái">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TYVOR V1 &amp; Edu Kit</strong></td>
+                                <td>SaolaLink V1 (60×50 mm)</td>
+                                <td>STM32F407VETx (168 MHz)</td>
+                                <td>SL-TX24 1W ELRS 2.4 GHz</td>
+                                <td>OLED 128×64 · EdgeTX 3.0.0</td>
+                                <td><span class="pcb-status pcb-status--live" data-vi="Thương mại">Production</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TYVOR Pro Gamepad</strong></td>
+                                <td>SaolaLink V2 (56×57.1 mm)</td>
+                                <td>STM32F4 / Compact Core</td>
+                                <td>1W ELRS 2.4 GHz</td>
+                                <td>FPC Display · EdgeTX 3.0</td>
+                                <td><span class="pcb-status pcb-status--rd" data-vi="Tối ưu R&amp;D">R&amp;D</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TYVOR Tab 7</strong></td>
+                                <td>SaolaLink Smart Core</td>
+                                <td>RC MCU + Android SoC</td>
+                                <td>1W ELRS + Digital Video</td>
+                                <td>7&quot; Touch · Android + EdgeTX</td>
+                                <td><span class="pcb-status pcb-status--rd" data-vi="Lộ trình">Roadmap</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TYVOR GCS 10</strong></td>
+                                <td>Industrial GCS Core</td>
+                                <td>Dual-Domain Compute</td>
+                                <td>Multi-Band RF</td>
+                                <td>10&quot; Daylight · QGC / MP</td>
+                                <td><span class="pcb-status pcb-status--pro" data-vi="OEM / ODM">Industrial / ODM</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
 
         <script>
@@ -482,27 +599,6 @@
                 });
             });
         </script>
-
-        <div class="tyvor-grid-2" style="margin-bottom:28px;">
-            <div class="tyvor-section-card" style="margin-bottom:0;">
-                <h2 style="margin-top:0;" data-vi="1. Mô-đun RF ExpressLRS 2.4 GHz 1W Tích Hợp">1. Integrated 1W ExpressLRS 2.4 GHz RF Module</h2>
-                <ul style="color:#42526e;line-height:1.75;padding-left:20px;">
-                    <li data-vi="<strong>Công suất phát đến 1W (1000 mW):</strong> Điều khiển tầm xa ổn định, chống nhiễu cao trên băng tần 2.400 – 2.480 GHz."><strong>Up to 1W (1000 mW) Output Power:</strong> Confident long-range control and interference resilience across 2.400 – 2.480 GHz.</li>
-                    <li data-vi="<strong>Hỗ trợ 16–32 kênh (CRSF 400 kbaud):</strong> Độ trễ cực thấp, cài sẵn 12 kênh trên DRONE FPV &amp; DRONE SIM kèm telemetry thời gian thực."><strong>16–32 Channels (CRSF 400 kbaud):</strong> Ultra-low-latency stick control, pre-mapped 12 CH profiles, and real-time telemetry.</li>
-                    <li data-vi="<strong>Ăng-ten chữ T đầu nối đồng SMA:</strong> Tháo rời gọn nhẹ khi di chuyển hoặc dễ dàng thay thế ăng-ten định hướng 2.4 GHz."><strong>Threaded Gold SMA T-Antenna:</strong> Detachable for compact transport or swapping to directional 2.4 GHz antennas.</li>
-                    <li data-vi="<strong>Cổng mở rộng AUX UART 3.3V:</strong> Linh hoạt mở rộng mô-đun truyền nhận và thiết bị ngoại vi công nghiệp."><strong>AUX UART 3.3V Expansion:</strong> Flexible support for external RF links and industrial UAV telemetry accessories.</li>
-                </ul>
-            </div>
-            <div class="tyvor-section-card" style="margin-bottom:0;">
-                <h2 style="margin-top:0;" data-vi="2. Hệ Điều Hành EdgeTX 3.0.0 Cài Sẵn">2. Pre-Installed EdgeTX 3.0.0 Open-Source OS</h2>
-                <ul style="color:#42526e;line-height:1.75;padding-left:20px;">
-                    <li data-vi="<strong>Target phần cứng riêng (<code>saolalinkv1</code>):</strong> Cấu hình không giới hạn profile bay cho FPV drone, VTOL, xe tự hành và robot."><strong>Dedicated Target (<code>saolalinkv1</code>):</strong> Unlimited model profiles &amp; mixing for FPV drones, VTOLs, rovers, and robotics.</li>
-                    <li data-vi="<strong>2 cổng USB-C riêng biệt:</strong> Cổng Trái sạc pin 2S; cổng Phải chơi Simulator (HID), đọc thẻ MicroSD, Serial VCP &amp; nạp DFU."><strong>Dual Dedicated USB-C Ports:</strong> Left for 2S charging; Right for PC Simulator (HID), MicroSD storage, Serial VCP &amp; DFU flashing.</li>
-                    <li data-vi="<strong>Tích hợp sẵn <code>elrsV3.lua</code>:</strong> Chỉnh công suất phát, Packet Rate (250Hz/500Hz) và Bind trực tiếp trên màn hình OLED 128×64."><strong>Preloaded <code>elrsV3.lua</code>:</strong> Configure TX power, packet rate (250Hz/500Hz), and binding directly on the 128×64 OLED.</li>
-                    <li data-vi="<strong>Hệ sinh thái mở:</strong> Tương thích hoàn toàn ArduPilot, PX4, Betaflight, INAV và các nền tảng UAV của Saolatek."><strong>Open Ecosystem:</strong> Compatible with ArduPilot, PX4, Betaflight, INAV, and Saolatek UAV platforms.</li>
-                </ul>
-            </div>
-        </div>
     </div>
 </div>
 
