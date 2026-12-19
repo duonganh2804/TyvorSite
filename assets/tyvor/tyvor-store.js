@@ -727,6 +727,17 @@
             const trigger = ddItem.querySelector(':scope > .navPages-action');
             const subList = ddItem.querySelector('.navPage-subMenu-list');
             if (subList && trigger && trigger.getAttribute('href') === '/shop/' && !subList.querySelector('.tyvor-all-products')) {
+                const directMap = {
+                    '/base-controller/': '/tyvor-v1-base/',
+                    '/education-kit/': '/tyvor-edu-diy-kit/',
+                    '/pro-gamepad/': '/tyvor-pro-gamepad/',
+                    '/android-controller/': '/tyvor-tab-7/',
+                    '/ground-control-station/': '/tyvor-gcs-10/'
+                };
+                subList.querySelectorAll('a[href]').forEach(a => {
+                    const h = a.getAttribute('href');
+                    if (directMap[h]) a.setAttribute('href', directMap[h]);
+                });
                 const allLi = document.createElement('li');
                 allLi.className = 'navPage-subMenu-item-child';
                 allLi.innerHTML = `<a class="navPage-subMenu-action navPages-action tyvor-all-products" href="${trigger.getAttribute('href')}"><span>All Products</span></a>`;
