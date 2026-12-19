@@ -19,7 +19,7 @@
             ],
             cam: { x: 0.0, y: 0.14, z: 6.95, lookX: 0.0, lookY: 0.12, lookZ: 0.0 },
             rot: { x: 0.10, y: -0.24 },
-            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
         },
         {
@@ -38,7 +38,7 @@
             ],
             cam: { x: -0.95, y: 0.72, z: 4.15, lookX: 0.0, lookY: 0.65, lookZ: 0.15 },
             rot: { x: 0.08, y: 0.34 },
-            explode: { antenna: 0.12, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: 0, batteries: 0, grips: 0 },
+            explode: { antenna: 0.14, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0.08, pcb: 0, rear: 0, batteries: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
         },
         {
@@ -57,7 +57,7 @@
             ],
             cam: { x: -0.48, y: 0.08, z: 4.35, lookX: 0.0, lookY: -0.08, lookZ: 0.35 },
             rot: { x: 0.12, y: 0.22 },
-            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0.35, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0.35, gimbals: 0, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
         },
         {
@@ -76,7 +76,7 @@
             ],
             cam: { x: 0.52, y: 0.06, z: 4.10, lookX: 0.0, lookY: -0.02, lookZ: 0.35 },
             rot: { x: 0.16, y: -0.26 },
-            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0.35, pcb: 0, batteries: 0, rear: 0, grips: 0 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0.35, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
         },
         {
@@ -95,7 +95,7 @@
             ],
             cam: { x: -0.95, y: -0.10, z: 3.95, lookX: 0.0, lookY: -0.25, lookZ: 0.0 },
             rot: { x: 0.10, y: 0.38 },
-            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: 0, batteries: 0, grips: 0 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0.22, pcb: 0, rear: 0, batteries: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
         },
         {
@@ -114,15 +114,16 @@
             ],
             cam: { x: 1.65, y: 0.16, z: 4.85, lookX: 0.0, lookY: -0.10, lookZ: -0.65 },
             rot: { x: 0.12, y: -2.65 },
-            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, rear: -0.15, batteries: -0.62, grips: -1.12 },
+            explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0, pcb: 0, rear: -0.15, batteries: -0.62, grips: -1.12 },
             layerAlpha: { batteries: 1 }
         }
     ];
 
     const EXPLODED_ALL_PRESET = {
-        cam: { x: 2.05, y: 0.28, z: 8.55, lookX: 0.0, lookY: 0.04, lookZ: -0.10 },
+        cam: { x: 2.15, y: 0.30, z: 8.65, lookX: 0.0, lookY: 0.04, lookZ: -0.10 },
         rot: { x: 0.13, y: -0.56 },
-        explode: { antenna: 0.36, faceplate: 1.48, upperShell: 1.08, controls: 1.86, gimbals: 1.28, pcb: 0.0, rear: -1.05, batteries: -1.52, grips: -2.02 },
+        // Physical front-to-back assembly order: Faceplate -> Front Shell -> Controls/OLED -> Gimbals -> SL-TX24 RF -> Mainboard PCB -> Rear Shell -> 2S Batteries -> Orange Grips
+        explode: { antenna: 0.42, faceplate: 1.65, upperShell: 1.18, controls: 0.80, gimbals: 0.40, rfBoard: 0.08, pcb: -0.32, rear: -0.95, batteries: -1.45, grips: -1.95 },
         layerAlpha: { batteries: 1 }
     };
 
@@ -282,6 +283,7 @@
             upperShell: new THREE.Group(),
             controls: new THREE.Group(),
             gimbals: new THREE.Group(),
+            rfBoard: new THREE.Group(),
             pcb: new THREE.Group(),
             batteries: new THREE.Group(),
             rear: new THREE.Group(),
@@ -376,11 +378,21 @@
             polygonOffset: true,
             polygonOffsetFactor: -1
         });
-        const pcbRfRealMat = new THREE.MeshStandardMaterial({
-            map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-rf-real.jpg'),
+        const pcbRfFrontMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/rf/top_without_shield.png'),
             color: 0xffffff,
             roughness: 0.34,
-            metalness: 0.22
+            metalness: 0.22,
+            polygonOffset: true,
+            polygonOffsetFactor: -1
+        });
+        const pcbRfBackMat = new THREE.MeshStandardMaterial({
+            map: loadCrispTexture(texLoader, '/assets/tyvor/rf/bottom.png'),
+            color: 0xffffff,
+            roughness: 0.36,
+            metalness: 0.20,
+            polygonOffset: true,
+            polygonOffsetFactor: -1
         });
         const pcbCompMat = new THREE.MeshStandardMaterial({
             color: 0x1b2029,
@@ -483,9 +495,8 @@
                         parts.pcb.add(mesh);
                         registerClickable(mesh, 4, 'pcb');
                     } else if (name.includes('pcb_rf_board')) {
-                        applyPlanarBoundsUVs(mesh.geometry);
-                        mesh.material = pcbRfRealMat;
-                        parts.pcb.add(mesh);
+                        mesh.material = pcbMainRealMat;
+                        parts.rfBoard.add(mesh);
                         registerClickable(mesh, 1, 'rf_board');
                     } else if (name.includes('pcb_subboards')) {
                         mesh.material = pcbGreenMat;
@@ -505,10 +516,10 @@
         }
 
         // ------------------------------------------------------------------
-        // 2. REALISTIC MOLDED 2.4 GHz T-ANTENNA (MATCHING TYVOR V1 STUDIO PHOTO)
+        // 2. REALISTIC MOLDED 2.4 GHz T-ANTENNA (SEATED FLUSH ON BRASS SMA)
         // ------------------------------------------------------------------
-        const topY = cadY(65.0);
-        const antZ = cadZ(-15.5);
+        const topY = cadY(64.2);
+        const antZ = cadZ(-15.6);
         const antCoaxMat = new THREE.MeshStandardMaterial({
             color: 0x06070a,
             roughness: 0.30,
@@ -612,30 +623,52 @@
         }
 
         // ------------------------------------------------------------------
-        // 3. REAL ILLUMINATED OLED DISPLAY OVERLAY FLUSH ON REAL OLED BEZEL
+        // 3. SOLID OLED DISPLAY MODULE (GLASS + BACKING HOUSING FLUSH ON OLED PCB)
         // ------------------------------------------------------------------
+        const oledHousing = new THREE.Mesh(
+            new THREE.BoxGeometry(mm(58.4), mm(35.6), mm(3.75)),
+            darkControlMat
+        );
+        oledHousing.position.set(cadX(0), cadY(-42.5), cadZ(-0.62));
+        parts.controls.add(oledHousing);
+        registerClickable(oledHousing, 2, 'controls');
+
         const lcdTex = loadCrispTexture(texLoader, '/assets/tyvor/thumbs/real-oled-screen.jpg');
         const lcdScreen = new THREE.Mesh(
             new THREE.PlaneGeometry(mm(57.0), mm(34.2)),
             new THREE.MeshBasicMaterial({ map: lcdTex })
         );
-        lcdScreen.position.set(cadX(0), cadY(-42.8), cadZ(1.32));
+        lcdScreen.position.set(cadX(0), cadY(-42.5), cadZ(1.30));
         parts.controls.add(lcdScreen);
         registerClickable(lcdScreen, 2, 'controls');
 
         // ------------------------------------------------------------------
-        // 3B. REAL FRONT & BACK SAOLALINK V1 MAINBOARD ARTWORK FLUSH ON 60x50mm PCB
+        // 3B. REAL FRONT & BACK SAOLALINK V1 MAINBOARD ARTWORK (EXACT 60x50mm ALIGNMENT)
         // ------------------------------------------------------------------
         const mbFrontPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(59.6), mm(49.6)), pcbMainFrontMat);
-        mbFrontPlane.position.set(cadX(3.2), cadY(-40.7), cadZ(-12.22));
+        mbFrontPlane.position.set(cadX(3.1), cadY(-40.7), cadZ(-12.35));
         parts.pcb.add(mbFrontPlane);
         registerClickable(mbFrontPlane, 4, 'pcb');
 
         const mbBackPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(59.6), mm(49.6)), pcbMainBackMat);
-        mbBackPlane.position.set(cadX(3.2), cadY(-40.7), cadZ(-13.98));
+        mbBackPlane.position.set(cadX(3.1), cadY(-40.7), cadZ(-13.85));
         mbBackPlane.rotation.y = Math.PI;
         parts.pcb.add(mbBackPlane);
         registerClickable(mbBackPlane, 4, 'pcb');
+
+        // ------------------------------------------------------------------
+        // 3C. REAL FRONT & BACK SL-TX24 1W RF MODULE ARTWORK (EXACT 40x30mm ALIGNMENT)
+        // ------------------------------------------------------------------
+        const rfFrontPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(39.6), mm(29.6)), pcbRfFrontMat);
+        rfFrontPlane.position.set(cadX(-0.3), cadY(12.8), cadZ(-5.65));
+        parts.rfBoard.add(rfFrontPlane);
+        registerClickable(rfFrontPlane, 1, 'rf_board');
+
+        const rfBackPlane = new THREE.Mesh(new THREE.PlaneGeometry(mm(39.6), mm(29.6)), pcbRfBackMat);
+        rfBackPlane.position.set(cadX(-0.3), cadY(12.8), cadZ(-7.35));
+        rfBackPlane.rotation.y = Math.PI;
+        parts.rfBoard.add(rfBackPlane);
+        registerClickable(rfBackPlane, 1, 'rf_board');
 
         // ------------------------------------------------------------------
         // 4. DUAL 18650 LI-ION BATTERY CELLS (Aligned inside exact left/right rear grip bays!)
@@ -1074,7 +1107,7 @@
             camX: CHAPTERS[0].cam.x, camY: CHAPTERS[0].cam.y, camZ: CHAPTERS[0].cam.z,
             lookX: CHAPTERS[0].cam.lookX, lookY: CHAPTERS[0].cam.lookY, lookZ: CHAPTERS[0].cam.lookZ,
             rotX: CHAPTERS[0].rot.x, rotY: CHAPTERS[0].rot.y,
-            antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, pcb: 0, batteries: 0, rear: 0, grips: 0,
+            antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0,
             aBatt: 0,
             vis: { faceplate: 1, antenna: 1, rf_board: 1, controls: 1, gimbals: 1, pcb: 1, rear: 1 }
         };
@@ -1129,6 +1162,7 @@
             cur.upperShell = lerp(cur.upperShell, ch.explode.upperShell, smooth);
             cur.controls = lerp(cur.controls, ch.explode.controls, smooth);
             cur.gimbals = lerp(cur.gimbals, ch.explode.gimbals, smooth);
+            cur.rfBoard = lerp(cur.rfBoard, ch.explode.rfBoard || 0, smooth);
             cur.pcb = lerp(cur.pcb, ch.explode.pcb, smooth);
             cur.batteries = lerp(cur.batteries, ch.explode.batteries, smooth);
             cur.rear = lerp(cur.rear, ch.explode.rear, smooth);
@@ -1160,6 +1194,7 @@
             model.parts.upperShell.position.z = cur.upperShell;
             model.parts.controls.position.z = cur.controls;
             model.parts.gimbals.position.z = cur.gimbals;
+            model.parts.rfBoard.position.z = cur.rfBoard;
             model.parts.pcb.position.z = cur.pcb;
             model.parts.batteries.position.z = cur.batteries;
             model.parts.rear.position.z = cur.rear;
