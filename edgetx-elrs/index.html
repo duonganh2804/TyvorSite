@@ -199,18 +199,14 @@
             </ol>
         </nav>
     </div>
-        <div class="tyvor-hero-band">
+        <div class="hm-section-head" style="margin:6px 0 20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
             <div>
-                <span class="tyvor-status-pill" data-vi="KIẾN TRÚC PHẦN CỨNG &amp; RF TỰ THIẾT KẾ">IN-HOUSE HARDWARE &amp; RF ARCHITECTURE</span>
-                <h1 style="font-size:38px;margin:10px 0 14px;" data-vi="ExpressLRS 2.4 GHz 1W &amp; Bo Mạch SaolaLink V1 / V2">1W ExpressLRS 2.4 GHz &amp; SaolaLink V1 / V2 PCBs</h1>
-                <p style="font-size:16px;" data-vi="Mọi tay điều khiển TYVOR đều chạy trên kiến trúc bo mạch <strong>SaolaLink</strong> (STM32F407) do Saolatek tự thiết kế kết hợp mô-đun phát sóng <strong>SL-TX24 ExpressLRS 2.4 GHz 1W</strong> và hệ điều hành mã nguồn mở <strong>EdgeTX 3.0.0</strong>.">Every TYVOR controller is powered by Saolatek's in-house <strong>SaolaLink</strong> mainboard architecture (STM32F407) paired with our integrated <strong>SL-TX24 1W (1000 mW) ExpressLRS 2.4 GHz RF module</strong> and open-source <strong>EdgeTX 3.0.0</strong>.</p>
-                <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
-                    <a href="/edgetx-faq/" class="button button--primary" data-vi="Xem Hỏi Đáp EdgeTX &amp; ELRS">Read EdgeTX &amp; 1W ELRS FAQ</a>
-                    <a href="/download/" class="button" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);" data-vi="Tải Firmware &amp; Tài Liệu">Firmware &amp; Downloads</a>
-                </div>
+                <h1 style="font-size:clamp(24px,2.8vw,32px);margin:0;color:#0b2247;" data-vi="ExpressLRS 2.4 GHz 1W &amp; 4 Phiên Bản Bo Mạch SaolaLink">1W ExpressLRS 2.4 GHz &amp; 4 SaolaLink PCB Editions</h1>
+                <p style="margin:6px 0 0;font-size:14.5px;color:#42526e;max-width:720px;" data-vi="Chọn từng thế hệ phần cứng bên dưới để xem bo mạch chính, mô-đun RF SL-TX24 1W và so sánh 4 nền tảng tay cầm TYVOR.">Select a hardware generation below to inspect its mainboard PCB, 1W SL-TX24 RF module, and compare all 4 TYVOR controller platforms.</p>
             </div>
-            <div>
-                <img src="/assets/tyvor/thumbs/banner-5-pcb.jpg" alt="SaolaLink V1 Mainboard PCB Front and Back" style="width:100%;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,0.45);"/>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/download/" class="hm-btn-primary" data-vi="Nạp Firmware (WebDFU)">Flash Firmware (WebDFU)</a>
+                <a href="/edgetx-faq/" class="hm-btn-ghost" data-vi="Hỏi đáp EdgeTX &amp; ELRS">EdgeTX &amp; ELRS FAQ</a>
             </div>
         </div>
 
@@ -274,10 +270,7 @@
             .tyvor-ver-badge--pro  { background: rgba(14, 165, 233, 0.16); color: #0284c7; }
         </style>
 
-        <div class="tyvor-section-card">
-            <h2 style="margin-top:0;" data-vi="Kiến Trúc Bo Mạch &amp; RF Theo Từng Phiên Bản Tay Cầm">PCB &amp; RF Architecture by Controller Edition</h2>
-            <p style="color:#42526e;margin-bottom:18px;" data-vi="Chọn từng thế hệ phần cứng bên dưới để xem chi tiết bo mạch chính, mô-đun phát sóng ExpressLRS 1W và định hướng tối ưu cho từng dòng tay điều khiển TYVOR.">Select a hardware generation below to inspect its mainboard PCB, ExpressLRS 1W RF architecture, and target controller edition.</p>
-
+        <div class="tyvor-section-card" style="padding:20px 22px;">
             <div class="tyvor-ver-tabs" role="tablist">
                 <button type="button" class="tyvor-ver-tab is-active" data-ver-tab="v1" role="tab" aria-selected="true">
                     <span data-vi="1. SaolaLink V1 (Hiện tại)">1. SaolaLink V1 (Flagship)</span>
@@ -297,50 +290,50 @@
                 </button>
             </div>
 
-            <!-- PANEL 1: SAOLALINK V1 -->
+            <!-- PANEL 1: SAOLALINK V1 (Compact 3-Column Row) -->
             <div class="tyvor-ver-panel is-active" data-ver-panel="v1">
-                <div class="tyvor-grid-2">
+                <div class="tyvor-grid-3">
                     <div class="tyvor-download-card">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#0d1628;">
-                            <img src="/assets/tyvor/thumbs/pcb-mainboard-front.jpg" alt="SaolaLink V1 PCB Front (STM32F407 + TYVOR)" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:8px;"/>
-                            <img src="/assets/tyvor/thumbs/pcb-mainboard-back.jpg" alt="SaolaLink V1 PCB Back (JST + USB-C + MicroSD)" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:8px;"/>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:#0d1628;">
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-front.jpg" alt="SaolaLink V1 PCB Front" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:6px;"/>
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-back.jpg" alt="SaolaLink V1 PCB Back" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:6px;"/>
                         </div>
                         <div class="dl-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="ĐANG THƯƠNG MẠI · 2 MẶT 3D">PRODUCTION READY · 3D FRONT &amp; BACK</span>
-                                <h3 style="margin:8px 0;" data-vi="Bo Mạch Chính SaolaLink V1 (60.0 × 50.0 mm)">SaolaLink V1 Mainboard (60.0 &times; 50.0 mm)</h3>
-                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Trang bị MCU <strong>STM32F407VETx</strong> (168 MHz), <strong>EdgeTX 3.0.0</strong> (<code>saolalinkv1</code>), nguồn analog riêng +3.3VA cho 2 gimbal Hall, Buck 5V TPS564252, loa LM4871, khe MicroSD và 2 cổng USB-C độc lập.">Powered by <strong>STM32F407VETx</strong> (168 MHz), <strong>EdgeTX 3.0.0</strong> (<code>saolalinkv1</code>), isolated +3.3VA Hall gimbal rail, TPS564252 5V buck, LM4871 audio amp, MicroSD slot, and dual USB-C ports.</p>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="BO CHÍNH · 60 × 50 MM">MAINBOARD · 60 × 50 MM</span>
+                                <h3 style="margin:8px 0 6px;font-size:16px;" data-vi="Bo Mạch Chính SaolaLink V1">SaolaLink V1 Mainboard</h3>
+                                <p style="font-size:13px;color:#42526e;line-height:1.55;margin:0;" data-vi="STM32F407VETx (168 MHz), EdgeTX 3.0.0, nguồn analog +3.3VA riêng, Dual USB-C &amp; khe MicroSD.">STM32F407VETx (168 MHz), EdgeTX 3.0.0, isolated +3.3VA Hall rail, Dual USB-C &amp; MicroSD.</p>
                             </div>
-                            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                                <a href="/tyvor-v1/" class="button button--primary" style="flex:1;text-align:center;" data-vi="Xem TYVOR V1">TYVOR V1</a>
-                                <a href="/tyvor-edu-diy-kit/" class="button" style="flex:1;text-align:center;" data-vi="Xem Edu DIY Kit">Edu DIY Kit</a>
+                            <div style="display:flex;gap:8px;margin-top:12px;">
+                                <a href="/tyvor-v1/" class="button button--primary" style="flex:1;text-align:center;padding:8px 10px;font-size:12.5px;" data-vi="Xem TYVOR V1">TYVOR V1</a>
+                                <a href="/tyvor-edu-diy-kit/" class="button" style="flex:1;text-align:center;padding:8px 10px;font-size:12.5px;" data-vi="Edu DIY Kit">Edu DIY Kit</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="tyvor-download-card">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:#0d1628;align-items:center;justify-items:center;">
-                            <img src="/assets/tyvor/rf/top_without_shield.png" alt="Saolatek SL-TX24 1W RF PCB 3D Top" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
-                            <img src="/assets/tyvor/rf/bottom.png" alt="Saolatek SL-TX24 1W RF PCB 3D Bottom" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#0d1628;align-items:center;justify-items:center;">
+                            <img src="/assets/tyvor/rf/top_without_shield.png" alt="Saolatek SL-TX24 1W RF Top" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:6px;"/>
+                            <img src="/assets/tyvor/rf/bottom.png" alt="Saolatek SL-TX24 1W RF Bottom" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:6px;"/>
                         </div>
                         <div class="dl-body">
                             <div>
-                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="MÔ-ĐUN RF 1W · 2 MẶT 3D">1W ELRS RF MODULE · 3D TOP &amp; BOTTOM</span>
-                                <h3 style="margin:8px 0;" data-vi="Mô-đun RF Saolatek SL-TX24 (40.0 × 30.0 mm)">Saolatek SL-TX24 RF Module (40.0 &times; 30.0 mm)</h3>
-                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Kiến trúc <strong>ESP Main + ESP Backpack</strong>, công suất phát tối đa <strong>1W (30 dBm)</strong> giao thức CRSF 400 kbaud, chân điều khiển quạt tản nhiệt chủ động (FAN + / − / SIG) và đầu nối U.FL ra anten SMA đồng.">In-house <strong>ESP Main + ESP Backpack</strong> architecture up to <strong>1W (30 dBm)</strong> over CRSF 400 kbaud, active cooling fan header (FAN + / − / SIG), and U.FL to gold SMA feed.</p>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="RF 1W · 40 × 30 MM">1W RF · 40 × 30 MM</span>
+                                <h3 style="margin:8px 0 6px;font-size:16px;" data-vi="Mô-đun RF SL-TX24 (30 dBm)">SL-TX24 1W RF Module</h3>
+                                <p style="font-size:13px;color:#42526e;line-height:1.55;margin:0;" data-vi="ESP Main + ESP Backpack, CRSF 400 kbaud, chân quạt FAN +/-/SIG và đầu nối U.FL ra SMA đồng.">ESP Main + ESP Backpack, CRSF 400 kbaud, active cooling fan header, and U.FL to SMA feed.</p>
                             </div>
-                            <a href="/download/" class="button button--primary" style="text-align:center;margin-top:12px;" data-vi="Tải Firmware saolalinkv1">Download saolalinkv1 Firmware</a>
+                            <a href="/download/" class="button button--primary" style="text-align:center;margin-top:12px;padding:8px 10px;font-size:12.5px;" data-vi="Nạp Firmware saolalinkv1">Flash saolalinkv1</a>
                         </div>
                     </div>
-                </div>
 
-                <div class="tyvor-download-card" style="margin-top:18px;display:grid;grid-template-columns:minmax(260px,1.1fr) 1.4fr;align-items:center;">
-                    <img src="/assets/tyvor/pcb/real-pcb-overhead.jpg" alt="Real Fabricated ENIG Gold SaolaLink V1 and SL-TX24 PCBs" style="width:100%;height:100%;min-height:220px;object-fit:cover;"/>
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="ẢNH CHỤP MẠCH THỰC TẾ · PHỦ VÀNG ENIG">REAL FABRICATED BATCH · ENIG GOLD</span>
-                            <h3 style="margin:8px 0;" data-vi="Lô Mạch Gia Công Thực Tế SaolaLink V1 &amp; SL-TX24">Real Production Batch — SaolaLink V1 &amp; SL-TX24</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Bo mạch đa lớp phủ vàng ENIG chống oxy hóa sản xuất cho dòng <strong>TYVOR V1</strong> &amp; <strong>Edu DIY Kit</strong>: bên trái là bo chính SaolaLink V1 (logo TYVOR), bên phải là panel mô-đun RF SL-TX24 2.4 GHz.">Multi-layer ENIG gold production boards manufactured for <strong>TYVOR V1</strong> &amp; <strong>Edu DIY Kit</strong>: SaolaLink V1 mainboards (left, TYVOR silkscreen) and SL-TX24 2.4 GHz RF panels (right).</p>
+                    <div class="tyvor-download-card">
+                        <img src="/assets/tyvor/pcb/real-pcb-overhead.jpg" alt="Real Fabricated ENIG Gold SaolaLink V1 and SL-TX24 PCBs" style="width:100%;aspect-ratio:12/7;object-fit:cover;"/>
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="PHỦ VÀNG ENIG THỰC TẾ">ENIG PRODUCTION BATCH</span>
+                                <h3 style="margin:8px 0 6px;font-size:16px;" data-vi="Lô Mạch Gia Công Thực Tế">Real Production Boards</h3>
+                                <p style="font-size:13px;color:#42526e;line-height:1.55;margin:0;" data-vi="Mạch đa lớp phủ vàng ENIG chống oxy hóa: bo chính SaolaLink V1 (trái) &amp; panel RF SL-TX24 (phải).">Multi-layer ENIG gold boards for TYVOR V1 &amp; Edu DIY Kit: SaolaLink V1 (left) &amp; SL-TX24 (right).</p>
+                            </div>
                         </div>
                     </div>
                 </div>

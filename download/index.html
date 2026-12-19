@@ -192,14 +192,10 @@
 <div class="body" data-currency-code="USD" id="main-content">
 
     <div class="hm-container" style="padding-top:20px;padding-bottom:56px;">
-        <div class="hm-section-head" style="margin-bottom:24px;padding-bottom:18px;">
+        <div class="hm-section-head" style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
             <div>
-                <h1 class="hm-section-title" style="font-size:clamp(24px,2.8vw,34px);" data-vi="Firmware &amp; Trung tâm tải về TYVOR">TYVOR Firmware &amp; Download Center</h1>
-                <p class="hm-section-lead" data-vi="Nạp trực tiếp firmware EdgeTX 3.0.0 ngay trên trình duyệt (WebDFU) hoặc tải file .bin, bộ Lua thẻ SD và tài liệu hướng dẫn chính thức.">Flash EdgeTX 3.0.0 directly in Chrome/Edge via WebDFU, or download verified .bin binaries, MicroSD Lua tools, and official PDF manuals.</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="hm-btn-primary" data-vi="Tải bản mới nhất (.bin)">Download latest (.bin)</a>
-                <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="hm-btn-ghost" data-vi="Hướng dẫn V1 (PDF)">V1 Manual (PDF)</a>
+                <h1 class="hm-section-title" style="font-size:clamp(24px,2.8vw,32px);" data-vi="Firmware &amp; Trung tâm tải về TYVOR">TYVOR Firmware &amp; Download Center</h1>
+                <p class="hm-section-lead" style="margin-top:4px;font-size:14.5px;" data-vi="Tách gọn 2 bước: <strong>Phần 1</strong> nạp Firmware vào mạch · <strong>Phần 2</strong> chép SD Tools 1 lần vào thẻ nhớ.">Two clean steps: <strong>Part 1</strong> flashes firmware to the mainboard · <strong>Part 2</strong> copies SD Tools once to MicroSD.</p>
             </div>
         </div>
 
@@ -261,16 +257,16 @@
             }
             .dl-console {
                 margin: 0;
-                padding: 10px 12px;
-                min-height: 76px;
-                max-height: 130px;
+                padding: 8px 10px;
+                min-height: 52px;
+                max-height: 110px;
                 overflow-y: auto;
                 background: #080a0d;
                 border: 1px solid var(--hm-obsidian-line);
                 border-radius: var(--hm-radius-sm);
                 font-family: var(--hm-font-mono);
                 font-size: 11.5px;
-                line-height: 1.5;
+                line-height: 1.45;
                 color: #cbd5e1;
                 white-space: pre-wrap;
             }
@@ -361,12 +357,9 @@
                     <span class="dl-mono" id="tyvor-dfu-pct" style="color:var(--hm-obsidian-ink);font-weight:600;">0%</span>
                 </div>
                 <h2 class="dl-panel-title" style="color:var(--hm-obsidian-ink);" data-vi="Nạp Firmware EdgeTX (.bin) vào mạch">Flash EdgeTX Firmware (.bin) to Board</h2>
-                <p class="dl-panel-sub" data-vi="Cập nhật hệ điều hành tay cầm TYVOR V1 trực tiếp trên Chrome/Edge (không cần cài phần mềm).">Update TYVOR V1 operating system directly in Chrome/Edge (no software install).</p>
-
-                <ol style="margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.6;color:#cbd5e1;">
-                    <li data-vi="Tắt nguồn tay cầm <em>(luôn gắn sẵn ăng-ten SMA)</em>.">Power off controller <em>(keep SMA antenna attached)</em>.</li>
-                    <li data-vi="<strong>Giữ nút giữa con lăn (ENTER)</strong> + cắm cáp vào <strong>cổng USB-C bên PHẢI</strong> (~1 giây)."><strong>Hold center wheel (ENTER)</strong> + plug into <strong>RIGHT USB-C port</strong> (~1s).</li>
-                    <li data-vi="Chọn phiên bản bên dưới → bấm <strong>Nạp vào Mạch</strong> → chọn <code>STM32 BOOTLOADER</code>.">Pick a version below → click <strong>Flash to Board</strong> → select <code>STM32 BOOTLOADER</code>.</li>
+                <ol style="margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.55;color:#cbd5e1;">
+                    <li data-vi="Tắt tay cầm (gắn sẵn ăng-ten SMA) → <strong>giữ ENTER</strong> + cắm <strong>USB-C cổng PHẢI</strong>.">Power off (SMA attached) → <strong>hold ENTER</strong> + plug <strong>RIGHT USB-C</strong>.</li>
+                    <li data-vi="Chọn phiên bản → bấm <strong>Nạp vào Mạch</strong> → chọn <code>STM32 BOOTLOADER</code>.">Pick version → click <strong>Flash to Board</strong> → choose <code>STM32 BOOTLOADER</code>.</li>
                 </ol>
 
                 <div id="tyvor-dfu-browser-warn" style="display:none;padding:8px 10px;margin-bottom:10px;border:1px solid rgba(224,83,25,0.5);background:rgba(224,83,25,0.12);border-radius:4px;font-size:12px;color:#fed7aa;" data-vi="Trình duyệt này chưa hỗ trợ WebUSB — hãy mở bằng Chrome/Edge hoặc tải file .bin ở bảng dưới.">
@@ -404,18 +397,12 @@
                         <span class="dl-mono" data-vi="Chỉ làm 1 lần đầu">One-time setup</span>
                     </div>
                     <h2 class="dl-panel-title" data-vi="Chép gói Công cụ Lua (.zip) vào thẻ nhớ">Copy Lua Tools (.zip) to MicroSD</h2>
-                    <p class="dl-panel-sub" data-vi="Thẻ nhớ lưu công cụ chỉnh sóng ELRS (Lua), danh sách máy bay và log bay — không cần chép lại mỗi lần cập nhật firmware.">MicroSD stores ELRS Lua tools, aircraft models, and flight logs — no need to redo on future firmware updates.</p>
-
-                    <ol class="dl-step-list" style="margin-bottom:16px;">
-                        <li data-vi="Dùng thẻ nhớ MicroSD định dạng <strong>FAT32</strong> (khuyên dùng 4 GB – 32 GB).">Use a <strong>FAT32</strong>-formatted MicroSD card (4 GB – 32 GB recommended).</li>
-                        <li data-vi="Bật nguồn tay cầm → cắm cáp vào <strong>cổng USB-C bên PHẢI</strong> → chọn <strong>USB Storage (SD)</strong> trên màn hình OLED để mở thẻ nhớ trên máy tính.">Power on controller → plug into <strong>RIGHT USB-C port</strong> → select <strong>USB Storage (SD)</strong> on OLED to mount the card.</li>
-                        <li data-vi="Tải gói <code>tyvor-v1-sd-tools.zip</code> bên dưới rồi <strong>giải nén vào thư mục gốc thẻ nhớ</strong> (đúng cấu trúc <code>/SCRIPTS/TOOLS/ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).">Download <code>tyvor-v1-sd-tools.zip</code> below and <strong>extract to the MicroSD root</strong> (<code>/SCRIPTS/TOOLS/ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).</li>
-                        <li data-vi="Rút an toàn ổ đĩa → trên tay cầm nhấn giữ <strong>SYS</strong> → vào <strong>TOOLS</strong> để chạy công cụ ELRS.">Safely eject → long-press <strong>SYS</strong> → open <strong>TOOLS</strong> on TYVOR V1.</li>
+                    <ol class="dl-step-list" style="margin:8px 0 12px;">
+                        <li data-vi="Bật tay cầm → cắm <strong>USB-C cổng PHẢI</strong> → chọn <strong>USB Storage (SD)</strong> (thẻ FAT32).">Power on → plug <strong>RIGHT USB-C</strong> → select <strong>USB Storage (SD)</strong> (FAT32).</li>
+                        <li data-vi="Giải nén <code>tyvor-v1-sd-tools.zip</code> vào thư mục gốc thẻ (<code>/SCRIPTS/TOOLS/...</code>).">Extract <code>tyvor-v1-sd-tools.zip</code> to MicroSD root (<code>/SCRIPTS/TOOLS/...</code>).</li>
+                        <li data-vi="Rút an toàn → giữ <strong>SYS</strong> → <strong>TOOLS</strong> để chạy ELRS &amp; FieldNotes.">Safely eject → long-press <strong>SYS</strong> → <strong>TOOLS</strong> to run ELRS &amp; FieldNotes.</li>
                     </ol>
-
-                    <div style="padding:10px 12px;background:var(--hm-paper);border:1px solid var(--hm-line);border-radius:var(--hm-radius-sm);font-size:12.5px;color:var(--hm-ink-secondary);line-height:1.55;" data-vi="<strong>Mẹo nạp Firmware không cần driver Windows:</strong> Bạn cũng có thể chép file <code>.bin</code> (Phần 1) vào thư mục <code>/FIRMWARE/</code> trên thẻ nhớ → tắt máy → giữ 2 phím trim ngang vào trong + bật nguồn → chọn <strong>Write Firmware</strong>.">
-                        <strong>Driver-free firmware tip:</strong> You can also copy the <code>.bin</code> file into <code>/FIRMWARE/</code> on MicroSD → power off → hold both horizontal trims inward while powering on → select <strong>Write Firmware</strong>.
-                    </div>
+                    <p style="margin:0;font-size:12px;color:var(--hm-ink-muted);line-height:1.5;" data-vi="<em>Mẹo không cần driver Windows: chép file <code>.bin</code> vào <code>/FIRMWARE/</code> trên thẻ → giữ 2 trim ngang vào trong + bật nguồn → Write Firmware.</em>"><em>Driver-free tip: copy <code>.bin</code> into <code>/FIRMWARE/</code> on SD → hold both horizontal trims inward + power on → Write Firmware.</em></p>
                 </div>
 
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--hm-line);">
