@@ -191,104 +191,152 @@
 </header>
 <div class="body" data-currency-code="USD" id="main-content">
 
-    <div class="hm-container" style="padding-top:20px;padding-bottom:56px;">
-        <div class="hm-section-head" style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
-            <div>
-                <h1 class="hm-section-title" style="font-size:clamp(24px,2.8vw,32px);" data-vi="Firmware &amp; Trung tâm tải về TYVOR">TYVOR Firmware &amp; Download Center</h1>
-                <p class="hm-section-lead" style="margin-top:4px;font-size:14.5px;" data-vi="Tách gọn 2 bước: <strong>Phần 1</strong> nạp Firmware vào mạch · <strong>Phần 2</strong> chép SD Tools 1 lần vào thẻ nhớ.">Two clean steps: <strong>Part 1</strong> flashes firmware to the mainboard · <strong>Part 2</strong> copies SD Tools once to MicroSD.</p>
-            </div>
+    <div class="container container-1600" style="padding-top:16px;padding-bottom:64px;">
+        <div class="breadcrumb-wrapper" style="margin-bottom:20px;">
+            <nav aria-label="Breadcrumb" class="breadcrumbs-content bg-white b-r-10 pos-relative is-scroll">
+                <ol class="breadcrumbs disable-srollbar">
+                    <li class="breadcrumb"><a class="breadcrumb-label d-inline-block v-a-middle" href="/"><span>Home</span></a></li>
+                    <li class="breadcrumb is-active"><a aria-current="page" class="breadcrumb-label d-inline-block v-a-middle" href="/download/"><span data-vi="Tải về &amp; Firmware">Download &amp; Firmware</span></a></li>
+                </ol>
+            </nav>
         </div>
 
         <style>
-            .dl-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-                gap: 20px;
-                margin-bottom: 24px;
+            .ox-hero-head {
+                text-align: center;
+                padding: 18px 0 32px;
             }
+            .ox-hero-title {
+                margin: 0 0 26px;
+                font-size: clamp(32px, 4vw, 46px);
+                font-weight: 600;
+                color: #0b2247;
+                letter-spacing: -0.02em;
+            }
+            .ox-action-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+            .ox-action-tile {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 56px;
+                padding: 0 28px;
+                background: #e6e8ec;
+                color: #0b2247 !important;
+                font-size: 16px;
+                font-weight: 700;
+                border-radius: 6px;
+                text-decoration: none !important;
+                transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+            }
+            .ox-action-tile:hover {
+                background: #0b2247;
+                color: #ffffff !important;
+                transform: translateY(-1px);
+            }
+            .ox-action-tile--primary {
+                background: #d90429;
+                color: #ffffff !important;
+            }
+            .ox-action-tile--primary:hover {
+                background: #b80322;
+                color: #ffffff !important;
+            }
+
+            .ox-doc-body {
+                max-width: 1040px;
+                margin: 18px auto 38px;
+                color: #1e293b;
+                line-height: 1.72;
+            }
+            .ox-doc-subtitle {
+                text-align: center;
+                font-size: clamp(22px, 2.5vw, 28px);
+                font-weight: 700;
+                color: #0f172a;
+                margin: 0 0 26px;
+            }
+            .ox-doc-h3 {
+                font-size: 19px;
+                font-weight: 700;
+                color: #0f172a;
+                margin: 26px 0 10px;
+            }
+            .ox-doc-h4 {
+                font-size: 15.5px;
+                font-weight: 700;
+                color: #0b2247;
+                margin: 18px 0 6px;
+            }
+            .ox-doc-body p {
+                margin: 0 0 12px;
+                font-size: 15px;
+                color: #334155;
+            }
+            .ox-doc-body ul {
+                margin: 4px 0 12px;
+                padding-left: 20px;
+                font-size: 15px;
+                color: #334155;
+            }
+            .ox-doc-body li { margin-bottom: 5px; }
+
             .dl-panel {
+                max-width: 1040px;
+                margin: 0 auto 24px;
                 background: var(--hm-surface);
                 border: 1px solid var(--hm-line);
                 border-radius: var(--hm-radius-md);
-                padding: 20px 22px;
+                padding: 22px 26px;
                 scroll-margin-top: 90px;
-            }
-            .dl-panel--dark {
-                background: var(--hm-obsidian);
-                border-color: var(--hm-obsidian-line);
-                color: var(--hm-obsidian-ink);
             }
             .dl-panel-title {
                 margin: 0 0 6px;
-                font-size: 18px;
-                font-weight: 600;
+                font-size: 19px;
+                font-weight: 700;
+                color: #0b2247;
                 letter-spacing: -0.015em;
             }
             .dl-panel-sub {
                 margin: 0 0 16px;
-                font-size: 13.5px;
+                font-size: 14px;
                 color: var(--hm-ink-secondary);
             }
-            .dl-panel--dark .dl-panel-sub {
-                color: var(--hm-obsidian-muted);
+            .dl-sd-grid {
+                display: grid;
+                grid-template-columns: 1.3fr 0.7fr;
+                gap: 20px;
+                align-items: center;
             }
-            .dl-select {
-                width: 100%;
-                height: 38px;
-                padding: 0 10px;
-                border-radius: var(--hm-radius-sm);
-                border: 1px solid var(--hm-obsidian-line);
-                background: var(--hm-obsidian-2);
-                color: var(--hm-obsidian-ink);
-                font-family: var(--hm-font-mono);
-                font-size: 12.5px;
-            }
-            .dl-progress-track {
-                height: 6px;
-                background: rgba(255, 255, 255, 0.12);
-                border-radius: 2px;
-                overflow: hidden;
-                margin: 12px 0 8px;
-            }
-            .dl-progress-fill {
-                height: 100%;
-                width: 0%;
-                background: var(--hm-accent);
-                transition: width 0.12s linear;
-            }
-            .dl-console {
+            .dl-step-list {
                 margin: 0;
-                padding: 8px 10px;
-                min-height: 52px;
-                max-height: 110px;
-                overflow-y: auto;
-                background: #080a0d;
-                border: 1px solid var(--hm-obsidian-line);
-                border-radius: var(--hm-radius-sm);
-                font-family: var(--hm-font-mono);
-                font-size: 11.5px;
-                line-height: 1.45;
-                color: #cbd5e1;
-                white-space: pre-wrap;
+                padding-left: 18px;
+                font-size: 14px;
+                line-height: 1.7;
+                color: var(--hm-ink-secondary);
             }
+            .dl-step-list li { margin-bottom: 6px; }
             .dl-tabs {
                 display: flex;
                 gap: 6px;
                 flex-wrap: wrap;
                 margin-bottom: 14px;
-                border-bottom: 1px solid var(--hm-line);
-                padding-bottom: 10px;
             }
             .dl-tab {
-                height: 32px;
-                padding: 0 12px;
+                height: 34px;
+                padding: 0 14px;
                 border-radius: var(--hm-radius-sm);
                 border: 1px solid var(--hm-line);
                 background: var(--hm-paper);
                 color: var(--hm-ink-secondary);
                 font-family: var(--hm-font-mono);
                 font-size: 12px;
-                font-weight: 500;
+                font-weight: 600;
                 cursor: pointer;
                 transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
             }
@@ -336,82 +384,71 @@
                 cursor: pointer;
             }
             .dl-copy-btn:hover { background: var(--hm-surface-alt); }
-            .dl-step-list {
-                margin: 0;
-                padding-left: 18px;
-                font-size: 13.5px;
-                line-height: 1.65;
-                color: var(--hm-ink-secondary);
-            }
-            .dl-step-list li { margin-bottom: 6px; }
-            @media (max-width: 960px) {
-                .dl-grid { grid-template-columns: 1fr; }
+            @media (max-width: 768px) {
+                .dl-sd-grid { grid-template-columns: 1fr; }
+                .ox-action-tile { width: 100%; }
             }
         </style>
 
-        <!-- Row 1: 2 Crystal-Clear Columns — (1) Flash to Mainboard vs (2) Copy to MicroSD -->
-        <div class="dl-grid">
-            <!-- COLUMN 1: FLASH TO MAINBOARD -->
-            <section class="dl-panel dl-panel--dark" id="tyvor-webdfu-app" aria-label="1. Flash Firmware to Mainboard">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
-                    <span class="dl-mono" style="color:var(--hm-accent);font-weight:700;" data-vi="PHẦN 1 · NẠP VÀO MẠCH (CHIP STM32)">PART 1 · FLASH TO MAINBOARD (STM32)</span>
-                    <span class="dl-mono" id="tyvor-dfu-pct" style="color:var(--hm-obsidian-ink);font-weight:600;">0%</span>
-                </div>
-                <h2 class="dl-panel-title" style="color:var(--hm-obsidian-ink);" data-vi="Nạp Firmware EdgeTX (.bin) vào mạch">Flash EdgeTX Firmware (.bin) to Board</h2>
-                <ol style="margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.55;color:#cbd5e1;">
-                    <li data-vi="Tắt tay cầm (gắn sẵn ăng-ten SMA) → <strong>giữ ENTER</strong> + cắm <strong>USB-C cổng PHẢI</strong>.">Power off (SMA attached) → <strong>hold ENTER</strong> + plug <strong>RIGHT USB-C</strong>.</li>
-                    <li data-vi="Chọn phiên bản → bấm <strong>Nạp vào Mạch</strong> → chọn <code>STM32 BOOTLOADER</code>.">Pick version → click <strong>Flash to Board</strong> → choose <code>STM32 BOOTLOADER</code>.</li>
-                </ol>
+        <!-- Oxbot-inspired Clean Header + 3 Quick Action Tiles -->
+        <section class="ox-hero-head">
+            <h1 class="ox-hero-title" data-vi="Firmware TYVOR">TYVOR Firmware</h1>
+            <div class="ox-action-row">
+                <a class="ox-action-tile ox-action-tile--primary" href="/flasher/" data-vi="Công cụ Nạp WebDFU (Trình duyệt)">TYVOR WebDFU Flasher</a>
+                <a class="ox-action-tile" href="/edgetx-faq/" data-vi="Hỏi đáp (FAQ)">FAQ</a>
+                <a class="ox-action-tile" href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" data-vi="Hướng dẫn nhanh (PDF)">Quick Start PDF</a>
+            </div>
+        </section>
 
-                <div id="tyvor-dfu-browser-warn" style="display:none;padding:8px 10px;margin-bottom:10px;border:1px solid rgba(224,83,25,0.5);background:rgba(224,83,25,0.12);border-radius:4px;font-size:12px;color:#fed7aa;" data-vi="Trình duyệt này chưa hỗ trợ WebUSB — hãy mở bằng Chrome/Edge hoặc tải file .bin ở bảng dưới.">
-                    Browser lacks WebUSB — open in Chrome/Edge or download the .bin manually below.
-                </div>
+        <!-- Clean Introduction & 5 Key Features (Oxbot-style readability) -->
+        <article class="ox-doc-body">
+            <h2 class="ox-doc-subtitle" data-vi="Firmware EdgeTX 3.0.0 &amp; ExpressLRS 1W">TYVOR EdgeTX 3.0.0 &amp; 1W ELRS Firmware</h2>
 
-                <select id="tyvor-dfu-source" class="dl-select" aria-label="Firmware version">
-                    <option value="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin">TYVOR V1 Latest (2026-12-18 · 496.3 KB · EdgeTX 3.0.0)</option>
-                    <option value="/assets/tyvor/firmware/tyvor-v1-stable-20261029-firmware.bin">TYVOR V1 Stable (2026-10-29 · 500.5 KB · 53/53 PASS)</option>
-                    <option value="local" data-vi="Chọn file .bin từ máy tính...">Choose local .bin file...</option>
-                </select>
+            <h3 class="ox-doc-h3" data-vi="Giới thiệu">Introduction</h3>
+            <p data-vi="<strong>TYVOR Firmware</strong> được xây dựng trên nền tảng mã nguồn mở <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>) tối ưu riêng cho vi điều khiển <strong>STM32F407VETx (168 MHz)</strong> và mô-đun RF nội bộ <strong>Saolatek SL-TX24 1W ExpressLRS 2.4 GHz</strong>. Được đội ngũ kỹ sư Saolatek phát triển và kiểm chứng thực địa trên các nền tảng UAV, firmware mang lại độ trễ siêu thấp, tín hiệu ổn định và thao tác nạp cập nhật cực kỳ đơn giản cho cả người mới lẫn kỹ sư vận hành."><strong>TYVOR Firmware</strong> is built on open-source <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>), engineered specifically for the <strong>STM32F407VETx (168 MHz)</strong> mainboard and integrated <strong>Saolatek SL-TX24 1W ExpressLRS 2.4 GHz</strong> RF module. Field-validated by Saolatek engineers across UAV platforms, it delivers ultra-low latency, rock-solid RF telemetry, and effortless browser-based firmware updates.</p>
 
-                <div id="tyvor-dfu-file-wrap" style="display:none;margin-top:8px;">
-                    <input type="file" id="tyvor-dfu-file" accept=".bin" style="font-size:12.5px;color:var(--hm-obsidian-ink);"/>
-                </div>
+            <h3 class="ox-doc-h3" data-vi="Tính năng nổi bật">Key Features</h3>
 
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-                    <button type="button" id="tyvor-dfu-flash-btn" class="hm-btn-primary" style="flex:1;" data-vi="Kết nối &amp; Nạp vào Mạch (WebDFU)">Connect &amp; Flash to Board (WebDFU)</button>
-                    <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="hm-btn-ghost" style="background:rgba(255,255,255,0.12);color:#ffffff!important;border-color:rgba(255,255,255,0.28);" data-vi="Tải .bin về máy">Download .bin</a>
-                </div>
+            <h4 class="ox-doc-h4" data-vi="1. Liên kết 1W ExpressLRS 2.4 GHz (CRSF 400 kbaud)">1. Integrated 1W ExpressLRS 2.4 GHz (CRSF 400 kbaud)</h4>
+            <p data-vi="Tích hợp trực tiếp mô-đun RF Saolatek SL-TX24 (ESP Main + ESP Backpack) công suất phát lên tới 30 dBm (1W) qua đầu nối SMA rời, đảm bảo khoảng cách điều khiển xa và chống nhiễu cao cho bay FPV lẫn UAV công nghiệp.">Direct integration with the Saolatek SL-TX24 RF module (ESP Main + ESP Backpack) up to 30 dBm (1W) over SMA output, ensuring long-range control and high interference immunity for FPV and industrial UAV missions.</p>
 
-                <div class="dl-progress-track" aria-hidden="true">
-                    <div class="dl-progress-fill" id="tyvor-dfu-bar"></div>
-                </div>
-                <pre class="dl-console" id="tyvor-dfu-log">Ready · Hold ENTER + RIGHT USB-C → STM32 BOOTLOADER</pre>
+            <h4 class="ox-doc-h4" data-vi="2. Tách rõ 2 phần: Nạp Mạch (WebDFU) &amp; Chép Thẻ Nhớ (1 lần)">2. Clean 2-Part Workflow: Mainboard WebDFU vs. MicroSD Setup</h4>
+            <ul>
+                <li data-vi="<strong>Phần 1 — Nạp vào Mạch (.bin):</strong> Nạp trực tiếp qua trình duyệt Chrome/Edge bằng <a href='/flasher/' style='color:#d90429;font-weight:700;text-decoration:underline;'>TYVOR WebDFU Flasher</a> (đã tích hợp sẵn bootloader 32 KiB tại <code>0x08000000</code>)."><strong>Part 1 — Flash to Mainboard (.bin):</strong> Flash straight from Chrome/Edge via the <a href="/flasher/" style="color:#d90429;font-weight:700;text-decoration:underline;">TYVOR WebDFU Flasher</a> (includes the 32 KiB bootloader at <code>0x08000000</code>).</li>
+                <li data-vi="<strong>Phần 2 — Chép vào Thẻ nhớ MicroSD (.zip):</strong> Chỉ cần giải nén gói <code>tyvor-v1-sd-tools.zip</code> một lần đầu để chạy công cụ Lua (ELRS_Finder, FieldNotes)."><strong>Part 2 — MicroSD Card (.zip):</strong> One-time extraction of <code>tyvor-v1-sd-tools.zip</code> for Lua tools (ELRS_Finder &amp; FieldNotes).</li>
+            </ul>
 
-                <p style="margin:10px 0 0;font-size:12px;color:var(--hm-obsidian-muted);" data-vi="Windows không hiện thiết bị? Chạy 1 lần <a href='https://impulserc.com/pages/downloads' target='_blank' rel='noopener' style='color:#fff;text-decoration:underline;'>ImpulseRC Driver Fixer</a> hoặc dùng <a href='https://buddy.edgetx.org/' target='_blank' rel='noopener' style='color:#fff;text-decoration:underline;'>EdgeTX Buddy</a>.">Not listed on Windows? Run <a href="https://impulserc.com/pages/downloads" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">ImpulseRC Driver Fixer</a> once, or use <a href="https://buddy.edgetx.org/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">EdgeTX Buddy</a>.</p>
-            </section>
+            <h4 class="ox-doc-h4" data-vi="3. Hai cổng USB-C độc lập an toàn tuyệt đối">3. Dedicated Dual USB-C Architecture</h4>
+            <ul>
+                <li data-vi="<strong>Cổng USB-C bên TRÁI:</strong> Chuyên dùng sạc pin 2S Li-ion (6.0 – 8.4V DC)."><strong>LEFT USB-C Port:</strong> Dedicated 2S Li-ion battery charging (6.0 – 8.4V DC).</li>
+                <li data-vi="<strong>Cổng USB-C bên PHẢI:</strong> Kết nối máy tính chơi giả lập (USB HID Joystick), đọc thẻ nhớ MicroSD (USB Storage) và nạp Firmware DFU."><strong>RIGHT USB-C Port:</strong> PC Simulator (USB HID Joystick), MicroSD USB Storage, Serial VCP, and STM32 DFU flashing.</li>
+            </ul>
 
-            <!-- COLUMN 2: COPY TO MICROSD CARD -->
-            <section class="dl-panel" id="tyvor-sd-setup" style="display:flex;flex-direction:column;justify-content:space-between;" aria-label="2. Copy Files to MicroSD Card">
+            <h4 class="ox-doc-h4" data-vi="4. Gimbal Hall 4 bạc đạn &amp; 16–32 kênh linh hoạt">4. 4-Bearing Hall Gimbals &amp; 16–32 Channels</h4>
+            <p data-vi="Cấp nguồn analog +3.3VA tách nhiễu riêng cho cặp gimbal Hall độ chính xác cao, 12 kênh gán sẵn mặc định (ARM, Mode, AUX) cùng màn hình OLED 128×64 SSD1309 sắc nét dưới trời nắng.">Isolated +3.3VA analog power rail for zero-jitter 4-bearing Hall-effect gimbals, 12 pre-mapped channels (ARM, Mode, AUX), and a crisp 128&times;64 SSD1309 OLED display.</p>
+
+            <h4 class="ox-doc-h4" data-vi="5. Kiểm định phần cứng 53/53 PASS &amp; Mở rộng hệ sinh thái">5. 53/53 Hardware Regression Verified &amp; Ecosystem Ready</h4>
+            <p data-vi="Mỗi bản phát hành chính thức đều vượt qua bộ kiểm thử phần cứng 53 hạng mục kèm mã kiểm tra SHA256 minh bạch, sẵn sàng mở rộng cho TYVOR Edu DIY Kit, SaolaLink V2 (Pro Gamepad), Tab 7 và GCS 10.">Every official release passes our 53-point hardware test suite with verified SHA256 checksums, scaling seamlessly across TYVOR V1 Base, Edu DIY Kit, SaolaLink V2 (Pro Gamepad), Tab 7, and GCS 10.</p>
+        </article>
+
+        <!-- Part 2: Compact MicroSD Setup Card -->
+        <section class="dl-panel" id="tyvor-sd-setup" aria-label="MicroSD Card Setup">
+            <div class="dl-sd-grid">
                 <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
-                        <span class="dl-mono" style="color:#059669;font-weight:700;" data-vi="PHẦN 2 · CHÉP VÀO THẺ NHỚ (MICROSD)">PART 2 · COPY TO MICROSD CARD</span>
-                        <span class="dl-mono" data-vi="Chỉ làm 1 lần đầu">One-time setup</span>
-                    </div>
+                    <div class="dl-mono" style="color:#059669;font-weight:700;margin-bottom:6px;" data-vi="PHẦN 2 · CHÉP VÀO THẺ NHỚ MICROSD (CHỈ LÀM 1 LẦN ĐẦU)">PART 2 · MICROSD CARD SETUP (ONE-TIME)</div>
                     <h2 class="dl-panel-title" data-vi="Chép gói Công cụ Lua (.zip) vào thẻ nhớ">Copy Lua Tools (.zip) to MicroSD</h2>
-                    <ol class="dl-step-list" style="margin:8px 0 12px;">
-                        <li data-vi="Bật tay cầm → cắm <strong>USB-C cổng PHẢI</strong> → chọn <strong>USB Storage (SD)</strong> (thẻ FAT32).">Power on → plug <strong>RIGHT USB-C</strong> → select <strong>USB Storage (SD)</strong> (FAT32).</li>
-                        <li data-vi="Giải nén <code>tyvor-v1-sd-tools.zip</code> vào thư mục gốc thẻ (<code>/SCRIPTS/TOOLS/...</code>).">Extract <code>tyvor-v1-sd-tools.zip</code> to MicroSD root (<code>/SCRIPTS/TOOLS/...</code>).</li>
-                        <li data-vi="Rút an toàn → giữ <strong>SYS</strong> → <strong>TOOLS</strong> để chạy ELRS &amp; FieldNotes.">Safely eject → long-press <strong>SYS</strong> → <strong>TOOLS</strong> to run ELRS &amp; FieldNotes.</li>
+                    <ol class="dl-step-list">
+                        <li data-vi="Bật tay cầm → cắm <strong>USB-C cổng PHẢI</strong> → chọn <strong>USB Storage (SD)</strong> (thẻ FAT32).">Power on &rarr; plug <strong>RIGHT USB-C</strong> &rarr; select <strong>USB Storage (SD)</strong> (FAT32).</li>
+                        <li data-vi="Giải nén <code>tyvor-v1-sd-tools.zip</code> vào thư mục gốc thẻ nhớ (<code>/SCRIPTS/TOOLS/...</code>).">Extract <code>tyvor-v1-sd-tools.zip</code> to MicroSD root (<code>/SCRIPTS/TOOLS/...</code>).</li>
+                        <li data-vi="Rút an toàn → giữ phím <strong>SYS</strong> → <strong>TOOLS</strong> để chạy ELRS &amp; FieldNotes.">Safely eject &rarr; long-press <strong>SYS</strong> &rarr; <strong>TOOLS</strong> to launch ELRS &amp; FieldNotes.</li>
                     </ol>
-                    <p style="margin:0;font-size:12px;color:var(--hm-ink-muted);line-height:1.5;" data-vi="<em>Mẹo không cần driver Windows: chép file <code>.bin</code> vào <code>/FIRMWARE/</code> trên thẻ → giữ 2 trim ngang vào trong + bật nguồn → Write Firmware.</em>"><em>Driver-free tip: copy <code>.bin</code> into <code>/FIRMWARE/</code> on SD → hold both horizontal trims inward + power on → Write Firmware.</em></p>
                 </div>
-
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--hm-line);">
-                    <a href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" class="hm-btn-primary" style="flex:1;" data-vi="Tải gói SD Tools (.zip · 3.1 KB)">Download SD Tools (.zip · 3.1 KB)</a>
-                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" class="hm-btn-ghost" data-vi="Xem hướng dẫn PDF">View PDF Guide</a>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <a href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" class="hm-btn-primary" style="width:100%;" data-vi="Tải gói SD Tools (.zip · 3.1 KB)">Download SD Tools (.zip · 3.1 KB)</a>
+                    <a href="/flasher/" class="hm-btn-ghost" style="width:100%;" data-vi="Mở Công cụ Nạp WebDFU →">Open WebDFU Flasher &rarr;</a>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
 
         <!-- Row 2: Unified Hardware & Firmware Datasheet Table -->
         <section class="dl-panel" id="docs">

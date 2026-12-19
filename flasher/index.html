@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>TYVOR WebDFU Flasher | Saolatek</title>
+    <meta name="description" content="Official TYVOR V1 EdgeTX 3.0.0 WebUSB DfuSe browser flasher for STM32F407VETx (SaolaLink V1). Flash firmware directly from Chrome or Edge."/>
+    <link rel="shortcut icon" href="/assets/tyvor/favicon.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --ty-red: #d90429;
+            --ty-red-hover: #b80322;
+            --ty-navy: #0b2247;
+            --ty-ink: #111827;
+            --ty-muted: #64748b;
+            --ty-pill-bg: #f1f3f5;
+            --ty-line: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #ffffff;
+            color: var(--ty-ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .fl-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .fl-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ty-muted);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+        .fl-back:hover { color: var(--ty-navy); }
+        .fl-lang {
+            display: inline-flex;
+            align-items: center;
+            background: var(--ty-pill-bg);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .fl-lang button {
+            border: 0;
+            background: transparent;
+            color: var(--ty-muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .fl-lang button.is-active {
+            background: #ffffff;
+            color: var(--ty-navy);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+
+        .fl-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 40px;
+        }
+        .fl-card {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        .fl-logo {
+            height: 78px;
+            width: auto;
+            display: block;
+            margin: 0 auto 10px;
+            object-fit: contain;
+        }
+        .fl-tagline {
+            margin: 0 0 34px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #475569;
+            letter-spacing: 0.01em;
+        }
+        .fl-tagline span {
+            color: var(--ty-red);
+            font-weight: 700;
+            margin: 0 6px;
+        }
+
+        .fl-connect-btn {
+            width: 100%;
+            height: 56px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--ty-red);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16.5px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(217, 4, 41, 0.22);
+            transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+        }
+        .fl-connect-btn:hover:not(:disabled) {
+            background: var(--ty-red-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(217, 4, 41, 0.28);
+        }
+        .fl-connect-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .fl-pills-row {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .fl-select-pill {
+            width: 100%;
+            height: 48px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: var(--ty-pill-bg);
+            color: var(--ty-ink);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .fl-select-pill:focus {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+        .fl-sd-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            padding: 0 16px;
+            border-radius: 999px;
+            background: var(--ty-pill-bg);
+            color: var(--ty-navy);
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+        .fl-sd-pill:hover {
+            background: #e2e8f0;
+            color: var(--ty-red);
+        }
+
+        .fl-local-wrap {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: var(--ty-pill-bg);
+            text-align: left;
+        }
+        .fl-local-wrap input[type="file"] {
+            width: 100%;
+            font-size: 13px;
+            color: var(--ty-ink);
+        }
+
+        .fl-hint {
+            margin: 22px 0 0;
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--ty-muted);
+        }
+        .fl-hint strong { color: var(--ty-navy); }
+        .fl-hint code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            background: var(--ty-pill-bg);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--ty-navy);
+        }
+
+        .fl-warn {
+            display: none;
+            margin-top: 16px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .fl-status-box {
+            margin-top: 22px;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid var(--ty-line);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .fl-status-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ty-muted);
+            margin-bottom: 8px;
+        }
+        .fl-progress-track {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .fl-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--ty-red);
+            transition: width 0.12s linear;
+        }
+        .fl-console {
+            margin: 0;
+            padding: 8px 10px;
+            min-height: 44px;
+            max-height: 120px;
+            overflow-y: auto;
+            background: #0f172a;
+            color: #cbd5e1;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .fl-driver-note {
+            margin: 12px 0 0;
+            font-size: 12px;
+            color: var(--ty-muted);
+        }
+        .fl-driver-note a {
+            color: var(--ty-navy);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .fl-footer {
+            padding: 20px 24px 26px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ty-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .fl-footer a {
+            color: var(--ty-muted);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+        .fl-footer a:hover { color: var(--ty-navy); }
+
+        @media (max-width: 560px) {
+            .fl-pills-row { grid-template-columns: 1fr; }
+            .fl-logo { height: 64px; }
+            .fl-topbar { padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="fl-topbar">
+        <a class="fl-back" href="/download/" data-vi="← Quay lại Trung tâm Tải về">&larr; Back to Download Center</a>
+        <div class="fl-lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="vi">VI</button>
+        </div>
+    </header>
+
+    <main class="fl-main">
+        <div class="fl-card" id="tyvor-webdfu-app">
+            <img class="fl-logo" src="/assets/tyvor/logo-header.png" alt="TYVOR"/>
+            <p class="fl-tagline"><span>-</span><em style="font-style:normal;" data-vi="Làm chủ điều khiển · Công cụ nạp WebDFU">Aware in Control · WebDFU Flasher</em><span>-</span></p>
+
+            <button type="button" id="tyvor-dfu-flash-btn" class="fl-connect-btn" data-vi="Kết nối &amp; Nạp Firmware (STM32 DFU)">Connect &amp; Flash Device</button>
+
+            <div class="fl-pills-row">
+                <select id="tyvor-dfu-source" class="fl-select-pill" aria-label="Select Firmware">
+                    <option value="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin">TYVOR V1 Latest (2026-12-18 · EdgeTX 3.0.0)</option>
+                    <option value="/assets/tyvor/firmware/tyvor-v1-stable-20261029-firmware.bin">TYVOR V1 Stable (2026-10-29 · 53/53 PASS)</option>
+                    <option value="local" data-vi="Chọn file .bin từ máy tính...">Choose local .bin file...</option>
+                </select>
+                <a class="fl-sd-pill" href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" data-vi="Tải SD Tools (.zip)">SD Tools (.zip)</a>
+            </div>
+
+            <div id="tyvor-dfu-file-wrap" class="fl-local-wrap">
+                <input type="file" id="tyvor-dfu-file" accept=".bin"/>
+            </div>
+
+            <div id="tyvor-dfu-browser-warn" class="fl-warn" data-vi="Trình duyệt chưa hỗ trợ WebUSB — hãy mở bằng Google Chrome / Microsoft Edge hoặc tải file .bin tại Trung tâm Tải về.">
+                Your browser does not support WebUSB. Please open this page in Google Chrome or Microsoft Edge, or download the <code>.bin</code> file from the Download Center.
+            </div>
+
+            <p class="fl-hint" data-vi="<strong>Bước 1:</strong> Tắt tay cầm (gắn sẵn ăng-ten SMA) → <strong>giữ nút giữa con lăn (ENTER)</strong> và cắm <strong>cổng USB-C bên PHẢI</strong>.<br/><strong>Bước 2:</strong> Bấm <strong>Kết nối &amp; Nạp Firmware</strong> → chọn <code>STM32 BOOTLOADER</code>.">
+                <strong>Step 1:</strong> Power off (SMA attached) &rarr; <strong>hold wheel ENTER</strong> + plug <strong>RIGHT USB-C</strong>.<br/>
+                <strong>Step 2:</strong> Click <strong>Connect &amp; Flash Device</strong> &rarr; choose <code>STM32 BOOTLOADER</code>.
+            </p>
+
+            <div class="fl-status-box">
+                <div class="fl-status-head">
+                    <span>STM32F407VETx &middot; 0x08000000 &middot; DfuSe 1.1a</span>
+                    <span id="tyvor-dfu-pct">0%</span>
+                </div>
+                <div class="fl-progress-track" aria-hidden="true">
+                    <div class="fl-progress-fill" id="tyvor-dfu-bar"></div>
+                </div>
+                <pre class="fl-console" id="tyvor-dfu-log">Ready · Hold ENTER + RIGHT USB-C → STM32 BOOTLOADER</pre>
+            </div>
+
+            <p class="fl-driver-note" data-vi="Windows không hiện STM32 BOOTLOADER? Chạy 1 lần <a href='https://impulserc.com/pages/downloads' target='_blank' rel='noopener'>ImpulseRC Driver Fixer</a> hoặc dùng <a href='https://buddy.edgetx.org/' target='_blank' rel='noopener'>EdgeTX Buddy</a>.">
+                Not listed on Windows? Run <a href="https://impulserc.com/pages/downloads" target="_blank" rel="noopener">ImpulseRC Driver Fixer</a> once, or use <a href="https://buddy.edgetx.org/" target="_blank" rel="noopener">EdgeTX Buddy</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer class="fl-footer">
+        <span>&copy; 2026 TYVOR by Saolatek. All rights reserved.</span>
+        <a href="/download/" data-vi="Trung tâm Tải về">Download Center</a>
+        <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" data-vi="Hướng dẫn PDF">Manual (PDF)</a>
+        <a href="/edgetx-faq/" data-vi="Hỏi đáp (FAQ)">FAQ</a>
+        <a href="/contact-us/" data-vi="Liên hệ">Contact Us</a>
+    </footer>
+
+    <script>
+        (function () {
+            const LANG_KEY = 'tyvor_lang';
+            function applyLang(lang) {
+                const l = lang === 'vi' ? 'vi' : 'en';
+                window.TYVOR_LANG = l;
+                try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+                document.documentElement.lang = l;
+                document.querySelectorAll('[data-vi]').forEach(el => {
+                    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+                    el.innerHTML = l === 'vi' ? el.dataset.vi : el.dataset.en;
+                });
+                document.querySelectorAll('.fl-lang button').forEach(b => {
+                    b.classList.toggle('is-active', b.dataset.lang === l);
+                });
+            }
+            document.querySelectorAll('.fl-lang button').forEach(b => {
+                b.addEventListener('click', () => applyLang(b.dataset.lang));
+            });
+            let saved = 'en';
+            try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
+            applyLang(saved);
+        })();
+    </script>
+    <script defer src="/assets/tyvor/tyvor-webdfu.js"></script>
+</body>
+</html>

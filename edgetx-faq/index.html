@@ -199,42 +199,49 @@
             </ol>
         </nav>
     </div>
-        <main class="page">
-            <h1 class="page-heading" data-vi="Hỏi Đáp Kỹ Thuật TYVOR · EdgeTX 3.0 &amp; ExpressLRS 1W">TYVOR · EdgeTX 3.0 &amp; 1W ExpressLRS FAQ</h1>
-            <div class="tyvor-section-card">
-                <p style="color:#42526e;margin-bottom:24px;" data-vi="Giải đáp các câu hỏi thực tế về TYVOR V1 (Base), mô-đun RF SL-TX24 1W, bo mạch SaolaLink V1/V2, cách nạp firmware WebDFU / thẻ nhớ MicroSD và lộ trình 5 dòng sản phẩm.">Answers to key technical questions covering TYVOR V1 Base, the SL-TX24 1W ExpressLRS module, SaolaLink V1/V2 PCBs, WebDFU / MicroSD flashing, and our 5-product hardware lineup.</p>
-                <details class="tyvor-faq-item" open>
-                    <summary data-vi="TYVOR V1 dùng mô-đun RF nào và công suất phát bao nhiêu?">What RF module and transmit power does TYVOR V1 use?</summary>
-                    <div class="faq-answer" data-vi="TYVOR V1 tích hợp mô-đun RF nội bộ <strong>Saolatek SL-TX24</strong> (ESP Main + ESP Backpack) chạy <strong>ExpressLRS 2.4 GHz</strong> giao thức CRSF 400 kbaud, công suất phát lên tới <strong>1W (30 dBm)</strong> trên băng tần 2.400 – 2.480 GHz, hỗ trợ <strong>16–32 kênh</strong> (gán sẵn 12 kênh mặc định).">TYVOR V1 integrates the in-house <strong>Saolatek SL-TX24</strong> RF module (ESP Main + ESP Backpack) running <strong>ExpressLRS 2.4 GHz</strong> over CRSF 400 kbaud, delivering up to <strong>1W (30 dBm)</strong> across 2.400 – 2.480 GHz with <strong>16–32 channels</strong> (12 CH pre-mapped).</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="Nạp firmware cho TYVOR V1 bằng cách nào dễ nhất?">How do I flash firmware onto TYVOR V1?</summary>
-                    <div class="faq-answer" data-vi="Bạn vào trực tiếp trang <a href='/download/' style='text-decoration:underline;font-weight:600;'>Trung tâm Tải về (/download/)</a>: <strong>Phần 1 (Nạp vào mạch)</strong> cho phép nạp file <code>.bin</code> trực tiếp qua trình duyệt Chrome/Edge bằng <strong>WebDFU</strong> (giữ nút giữa con lăn ENTER + cắm cổng USB-C bên PHẢI). <strong>Phần 2 (Thẻ nhớ MicroSD)</strong> chỉ cần giải nén gói <code>SD Tools (.zip)</code> chép 1 lần đầu vào thẻ FAT32.">Open the <a href="/download/" style="text-decoration:underline;font-weight:600;">Download Center (/download/)</a>: <strong>Part 1 (Flash to Mainboard)</strong> lets you flash <code>.bin</code> firmware directly in Chrome/Edge via <strong>WebDFU</strong> (hold center wheel ENTER + plug RIGHT USB-C). <strong>Part 2 (MicroSD)</strong> is a one-time extraction of <code>SD Tools (.zip)</code> to your FAT32 card.</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="Hai cổng USB-C ở cạnh trên TYVOR V1 khác nhau thế nào?">What is the difference between the Left and Right USB-C ports?</summary>
-                    <div class="faq-answer" data-vi="<strong>Cổng USB-C bên TRÁI:</strong> Chuyên dùng sạc pin 2S Li-ion (6.0 – 8.4 V DC).<br/><strong>Cổng USB-C bên PHẢI:</strong> Chuyên dùng dữ liệu — chơi giả lập PC (USB HID Joystick), đọc thẻ nhớ MicroSD (USB Storage), kết nối Serial VCP và nạp Firmware ở chế độ STM32 DFU."><strong>LEFT USB-C port:</strong> Dedicated 2S Li-ion battery charging (6.0 – 8.4 V DC).<br/><strong>RIGHT USB-C port:</strong> Data &amp; flashing — PC Simulator (USB HID Joystick), MicroSD card access (USB Storage), Serial VCP, and STM32 DFU firmware flashing.</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="TYVOR V1 (Base) và TYVOR Edu DIY Kit khác nhau ở điểm nào?">What is the difference between TYVOR V1 (Base) and TYVOR Edu DIY Kit?</summary>
-                    <div class="faq-answer" data-vi="Cả hai dùng chung 100% thông số lõi (bo mạch SaolaLink V1 60×50 mm, STM32F407VETx 168 MHz, RF SL-TX24 1W ELRS, EdgeTX 3.0.0, gimbal Hall 4 bạc đạn, OLED 128×64 SSD1309, nguồn 2S Li-ion &amp; Dual USB-C). TYVOR V1 Base được lắp ráp và kiểm định RF sẵn tại xưởng, còn TYVOR Edu DIY Kit đóng gói dạng bộ tự lắp ráp không cần hàn cho trường học và đào tạo STEM.">Both share 100% identical core specifications (SaolaLink V1 60×50 mm PCB, STM32F407VETx 168 MHz, SL-TX24 1W ELRS RF, EdgeTX 3.0.0, 4-bearing Hall gimbals, OLED 128×64 SSD1309, 2S Li-ion &amp; Dual USB-C). TYVOR V1 Base ships factory-assembled and RF-tested, while TYVOR Edu DIY Kit comes as a solder-free self-assembly kit for schools and STEM training.</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="TYVOR Pro (Gamepad) khác gì so với TYVOR V1 (Base)?">How does TYVOR Pro (Gamepad) differ from TYVOR V1 (Base)?</summary>
-                    <div class="faq-answer" data-vi="TYVOR Pro chuyển sang kiểu dáng tay cầm gamepad công thái học nhỏ gọn, dùng bo mạch thế hệ mới <strong>SaolaLink V2 (56.0 × 57.1 mm)</strong> tích hợp cổng USB-C, khe MicroSD và cáp màn hình FPC gọn hơn trong khi vẫn giữ RF 1W ExpressLRS 2.4 GHz và gimbal Hall CNC.">TYVOR Pro adopts a compact ergonomic gamepad silhouette powered by the next-generation <strong>SaolaLink V2 PCB (56.0 × 57.1 mm)</strong> with integrated USB-C, MicroSD, and FPC display routing while retaining 1W ExpressLRS 2.4 GHz and CNC Hall gimbals.</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="TYVOR Tab 7 và TYVOR GCS 10 được thiết kế cho nhiệm vụ nào?">What are TYVOR Tab 7 and TYVOR GCS 10 designed for?</summary>
-                    <div class="faq-answer" data-vi="<strong>TYVOR Tab 7</strong> tích hợp màn hình cảm ứng Android 7 inch độ sáng cao ngay trên tay cầm (kiến trúc 2 miền độc lập RC + Android) cho QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> là trạm điều khiển mặt đất công nghiệp 10 inch siêu bền với cặp cần cỡ lớn và RF đa băng tần cho đội bay BVLOS và doanh nghiệp."><strong>TYVOR Tab 7</strong> integrates a bright 7-inch Android touchscreen into a dual-domain RC + Android handheld for QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> scales up to a rugged 10-inch industrial Ground Control Station with full-size joysticks and multi-band RF for BVLOS and enterprise fleets.</div>
-                </details>
-                <details class="tyvor-faq-item">
-                    <summary data-vi="Liên hệ đặt hàng thương mại, Edu Kit hoặc dự án ODM/OEM ở đâu?">Where can I inquire about commercial orders, Edu Kits, or ODM/OEM?</summary>
-                    <div class="faq-answer" data-vi="Liên hệ trực tiếp Công ty TNHH Saolatek qua email <a href='mailto:contact@saolatek.vn' style='text-decoration:underline;'>contact@saolatek.vn</a> hoặc hotline <strong>+84 586 721 021</strong> (Trung tâm Ươm tạo Khu Công nghệ cao TP.HCM — SHTP).">Contact Saolatek Co., Ltd. directly at <a href="mailto:contact@saolatek.vn" style="text-decoration:underline;">contact@saolatek.vn</a> or <strong>+84 586 721 021</strong> (Saigon Hi-Tech Park Incubation Center, Ho Chi Minh City, Vietnam).</div>
-                </details>
-                <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                    <a href="/download/" class="hm-btn-primary" data-vi="Mở Trung tâm Firmware &amp; WebDFU">Open Firmware &amp; WebDFU</a>
-                    <a href="/contact-us/" class="hm-btn-ghost" data-vi="Liên hệ kỹ thuật Saolatek">Contact Saolatek Engineering</a>
+        <main class="page" style="max-width:980px;margin:0 auto;padding-bottom:48px;">
+            <h1 style="text-align:center;font-size:clamp(32px,4vw,44px);font-weight:600;color:#0b2247;margin:18px 0 34px;letter-spacing:-0.02em;" data-vi="Hỏi Đáp (FAQ)">FAQ</h1>
+            <style>
+                .ox-faq-list { display: flex; flex-direction: column; gap: 28px; }
+                .ox-faq-q { font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+                .ox-faq-a { font-size: 15px; line-height: 1.72; color: #334155; margin: 0; }
+                .ox-faq-a a { color: #d90429; font-weight: 600; text-decoration: underline; }
+                .ox-faq-a code { font-family: monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13.5px; color: #0b2247; }
+            </style>
+            <div class="ox-faq-list">
+                <div>
+                    <h2 class="ox-faq-q" data-vi="1. TYVOR V1 sử dụng hệ điều hành và mô-đun RF nào?">1. What OS and RF module does TYVOR V1 use?</h2>
+                    <p class="ox-faq-a" data-vi="TYVOR V1 chạy hệ điều hành <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>) trên vi điều khiển <strong>STM32F407VETx (168 MHz)</strong>, tích hợp sẵn mô-đun RF nội bộ <strong>Saolatek SL-TX24</strong> chuẩn <strong>ExpressLRS 2.4 GHz (CRSF 400 kbaud)</strong> công suất lên tới <strong>1W (30 dBm)</strong> với 16–32 kênh (12 kênh gán sẵn mặc định).">TYVOR V1 runs <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>) on an <strong>STM32F407VETx (168 MHz)</strong> MCU with an integrated <strong>Saolatek SL-TX24</strong> <strong>ExpressLRS 2.4 GHz (CRSF 400 kbaud)</strong> RF module up to <strong>1W (30 dBm)</strong> and 16–32 channels (12 pre-mapped).</p>
                 </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="2. Làm sao nạp Firmware cho TYVOR V1 nhanh và dễ nhất?">2. What is the easiest way to flash firmware onto TYVOR V1?</h2>
+                    <p class="ox-faq-a" data-vi="Mở trực tiếp <a href='/flasher/'>TYVOR WebDFU Flasher (/flasher/)</a> trên Chrome hoặc Edge: tắt tay cầm (gắn sẵn ăng-ten SMA) → giữ nút giữa con lăn <strong>ENTER</strong> + cắm <strong>USB-C cổng PHẢI</strong> → bấm <strong>Kết nối &amp; Nạp Firmware</strong> và chọn <code>STM32 BOOTLOADER</code>. Đối với thẻ nhớ MicroSD, bạn chỉ cần giải nén gói <code>SD Tools (.zip)</code> 1 lần đầu.">Open the <a href="/flasher/">TYVOR WebDFU Flasher (/flasher/)</a> in Chrome or Edge: power off (SMA attached) &rarr; hold wheel <strong>ENTER</strong> + plug <strong>RIGHT USB-C</strong> &rarr; click <strong>Connect &amp; Flash Device</strong> and select <code>STM32 BOOTLOADER</code>. For the MicroSD card, simply extract <code>SD Tools (.zip)</code> once.</p>
+                </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="3. Hai cổng USB-C ở cạnh trên TYVOR V1 khác nhau thế nào?">3. What is the difference between the Left and Right USB-C ports?</h2>
+                    <p class="ox-faq-a" data-vi="<strong>Cổng USB-C bên TRÁI:</strong> Chuyên dùng sạc pin 2S Li-ion (6.0 – 8.4 V DC). <strong>Cổng USB-C bên PHẢI:</strong> Chuyên dùng dữ liệu — chơi giả lập PC (USB HID Joystick), đọc thẻ nhớ MicroSD (USB Storage), Serial VCP và nạp Firmware STM32 DFU."><strong>LEFT USB-C port:</strong> Dedicated 2S Li-ion battery charging (6.0 – 8.4 V DC). <strong>RIGHT USB-C port:</strong> Data &amp; flashing — PC Simulator (USB HID Joystick), MicroSD USB Storage, Serial VCP, and STM32 DFU firmware flashing.</p>
+                </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="4. TYVOR V1 (Base) và TYVOR Edu DIY Kit khác nhau ở điểm nào?">4. How do TYVOR V1 (Base) and TYVOR Edu DIY Kit differ?</h2>
+                    <p class="ox-faq-a" data-vi="Cả hai dùng chung 100% thông số lõi (mạch SaolaLink V1 60×50 mm, STM32F407VETx, RF SL-TX24 1W ELRS, EdgeTX 3.0.0, gimbal Hall 4 bạc đạn, OLED 128×64). TYVOR V1 Base được lắp ráp và kiểm định RF sẵn tại xưởng, còn TYVOR Edu DIY Kit là bộ tự lắp ráp không cần hàn cho trường học và đào tạo STEM.">Both share 100% identical core hardware (SaolaLink V1 60&times;50 mm PCB, STM32F407VETx, SL-TX24 1W ELRS RF, EdgeTX 3.0.0, 4-bearing Hall gimbals, 128&times;64 OLED). TYVOR V1 Base ships factory-assembled and RF-tested, while TYVOR Edu DIY Kit is a solder-free self-assembly kit for schools and STEM training.</p>
+                </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="5. TYVOR Pro (Gamepad) có gì nâng cấp?">5. What is new in TYVOR Pro (Gamepad)?</h2>
+                    <p class="ox-faq-a" data-vi="TYVOR Pro chuyển sang thiết kế gamepad công thái học nhỏ gọn, trang bị bo mạch thế hệ mới <strong>SaolaLink V2 (56.0 × 57.1 mm)</strong> tích hợp cổng USB-C, khe MicroSD và kết nối màn hình FPC gọn hơn trong khi vẫn giữ sức mạnh RF 1W ExpressLRS 2.4 GHz và gimbal Hall CNC.">TYVOR Pro adopts an ergonomic gamepad form factor powered by the next-generation <strong>SaolaLink V2 PCB (56.0 &times; 57.1 mm)</strong> with integrated USB-C, MicroSD, and FPC display routing while retaining 1W ExpressLRS 2.4 GHz and CNC Hall gimbals.</p>
+                </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="6. TYVOR Tab 7 và TYVOR GCS 10 phục vụ nhiệm vụ gì?">6. What are TYVOR Tab 7 and TYVOR GCS 10 built for?</h2>
+                    <p class="ox-faq-a" data-vi="<strong>TYVOR Tab 7</strong> tích hợp màn hình cảm ứng Android 7 inch (kiến trúc 2 miền độc lập RC + Android) cho QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> là trạm mặt đất công nghiệp 10 inch siêu bền với cặp cần cỡ lớn và RF đa băng tần cho đội bay doanh nghiệp."><strong>TYVOR Tab 7</strong> integrates a bright 7-inch Android touchscreen (dual-domain RC + Android architecture) for QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> scales up to a rugged 10-inch industrial Ground Control Station with full-size joysticks and multi-band RF for enterprise fleets.</p>
+                </div>
+                <div>
+                    <h2 class="ox-faq-q" data-vi="7. Liên hệ đặt hàng, Edu Kit hoặc dự án ODM/OEM ở đâu?">7. Where can I inquire about commercial orders, Edu Kits, or ODM/OEM?</h2>
+                    <p class="ox-faq-a" data-vi="Liên hệ trực tiếp Công ty TNHH Saolatek qua email <a href='mailto:contact@saolatek.vn'>contact@saolatek.vn</a> hoặc hotline <strong>+84 586 721 021</strong> (Trung tâm Ươm tạo Khu Công nghệ cao TP.HCM — SHTP).">Contact Saolatek Co., Ltd. at <a href="mailto:contact@saolatek.vn">contact@saolatek.vn</a> or <strong>+84 586 721 021</strong> (Saigon Hi-Tech Park Incubation Center, Ho Chi Minh City, Vietnam).</p>
+                </div>
+            </div>
+            <div style="margin-top:36px;padding-top:24px;border-top:1px solid #e2e8f0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <a href="/flasher/" class="hm-btn-primary" data-vi="Mở Công cụ Nạp WebDFU">Open WebDFU Flasher</a>
+                <a href="/download/" class="hm-btn-ghost" data-vi="Trung tâm Tải về &amp; Firmware">Firmware &amp; Download Center</a>
+                <a href="/contact-us/" class="hm-btn-ghost" data-vi="Liên hệ Saolatek">Contact Saolatek</a>
             </div>
         </main>
     </div>

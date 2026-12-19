@@ -653,8 +653,8 @@
             subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
             subDiv.innerHTML =
                 '<div class="container"><ul class="navPage-subMenu-list">' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/download/#tyvor-webdfu-app"><span>Flash Firmware (WebDFU)</span></a></li>' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/#tyvor-sd-setup"><span>MicroSD Card Setup (SD Tools)</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/flasher/"><span>Flash Firmware (WebDFU)</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/"><span>TYVOR Firmware &amp; Files</span></a></li>' +
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/#docs"><span>Manuals &amp; PDF Guides</span></a></li>' +
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>Knowledge Base &amp; FAQ</span></a></li>' +
                 '</ul></div>';
@@ -778,8 +778,8 @@
         'TYVOR V1': 'TYVOR V1',
         'View TYVOR V1': 'Xem sản phẩm TYVOR V1',
         'FAQ': 'Hỏi đáp (FAQ)',
-        'Flash Firmware (WebDFU)': 'Nạp Firmware vào Mạch (WebDFU)',
-        'MicroSD Card Setup (SD Tools)': 'Chép Thẻ Nhớ MicroSD (SD Tools)',
+        'Flash Firmware (WebDFU)': 'Nạp Firmware (WebDFU)',
+        'TYVOR Firmware & Files': 'Firmware TYVOR & Kho Tải',
         'Manuals & PDF Guides': 'Tài Liệu & Hướng Dẫn PDF',
         'Knowledge Base & FAQ': 'Kiến Thức & Hỏi Đáp (FAQ)',
         'ELRS 1W & PCB': 'ELRS 1W & Mạch PCB',
