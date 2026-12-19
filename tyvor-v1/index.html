@@ -211,7 +211,7 @@
                 </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:center;">
-                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-real.jpg" alt="TYVOR V1 Titanium Silver" style="max-height:420px;width:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.45);"/>
+                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 Titanium Silver" style="max-height:380px;width:auto;background:transparent;box-shadow:none;filter:drop-shadow(0 20px 36px rgba(0,0,0,0.55));"/>
             </div>
         </div>
 
@@ -345,15 +345,14 @@
                     width: 100%;
                     max-width: 390px;
                     margin: 0 auto;
-                    border-radius: var(--hm-radius-md);
-                    overflow: hidden;
-                    background: #000000;
+                    overflow: visible;
+                    background: transparent;
                 }
                 .v1-photo-wrap img {
                     width: 100%;
                     height: auto;
                     display: block;
-                    mix-blend-mode: lighten;
+                    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.58));
                 }
                 .v1-pin {
                     position: absolute;
@@ -446,7 +445,7 @@
                 <!-- Center Column: Real TYVOR V1 Photo + 19 Interactive Pins -->
                 <div class="v1-photo-col">
                     <div class="v1-photo-wrap">
-                        <img src="/assets/tyvor/thumbs/tyvor-v1-hero-real.jpg" alt="TYVOR V1 19-Point Control Diagram"/>
+                        <img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 19-Point Control Diagram"/>
                         <button type="button" class="v1-pin" data-pin="1" style="left:10%;top:43.2%;" aria-label="01 SA">1</button>
                         <button type="button" class="v1-pin" data-pin="2" style="left:16.5%;top:38.8%;" aria-label="02 SE">2</button>
                         <button type="button" class="v1-pin is-usb" data-pin="3" style="left:38.2%;top:39.5%;" aria-label="03 Left USB-C">3</button>
