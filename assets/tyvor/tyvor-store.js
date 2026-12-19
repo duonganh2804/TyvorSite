@@ -611,11 +611,37 @@
             });
         }
 
-        // Make 'Products' dropdown toggle cleanly on click instead of navigating away immediately
+        // Turn 'TYVOR V1' nav item into a clean dropdown (Overview, Product & Quote, Firmware/PDF, FAQ) across all 26 pages
+        const v1Link = bottomNav.querySelector('a.navPages-action[href="/tyvor-v1/"]');
+        if (v1Link && !v1Link.closest('.navPages-item').classList.contains('has-dropdown')) {
+            const v1Li = v1Link.closest('.navPages-item');
+            v1Li.classList.add('has-dropdown');
+            v1Link.classList.remove('no-subMenu');
+            v1Link.classList.add('has-subMenu');
+            if (!v1Link.querySelector('.navPages-action-moreIcon')) {
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'icon navPages-action-moreIcon';
+                iconSpan.setAttribute('aria-hidden', 'true');
+                iconSpan.innerHTML = '<svg><use xlink:href="#icon-chevron-down"></use></svg>';
+                v1Link.appendChild(iconSpan);
+            }
+            const subDiv = document.createElement('div');
+            subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
+            subDiv.innerHTML =
+                '<div class="container"><ul class="navPage-subMenu-list">' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/tyvor-v1/"><span>TYVOR V1 Overview</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/tyvor-v1-base/"><span>TYVOR V1 Product &amp; Quote</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/"><span>Firmware (WebDFU) &amp; PDF</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>FAQ</span></a></li>' +
+                '</ul></div>';
+            v1Li.appendChild(subDiv);
+        }
+
+        // Make dropdowns ('Products' & 'TYVOR V1') toggle cleanly on click instead of navigating away immediately
         bottomNav.querySelectorAll('.navPages-item.has-dropdown').forEach(ddItem => {
             const trigger = ddItem.querySelector(':scope > .navPages-action');
             const subList = ddItem.querySelector('.navPage-subMenu-list');
-            if (subList && trigger && trigger.getAttribute('href') && !subList.querySelector('.tyvor-all-products')) {
+            if (subList && trigger && trigger.getAttribute('href') === '/shop/' && !subList.querySelector('.tyvor-all-products')) {
                 const allLi = document.createElement('li');
                 allLi.className = 'navPage-subMenu-item-child';
                 allLi.innerHTML = `<a class="navPage-subMenu-action navPages-action tyvor-all-products" href="${trigger.getAttribute('href')}"><span>All Products</span></a>`;
@@ -624,7 +650,9 @@
             if (trigger) {
                 trigger.addEventListener('click', e => {
                     e.preventDefault();
-                    ddItem.classList.toggle('is-open');
+                    const willOpen = !ddItem.classList.contains('is-open');
+                    bottomNav.querySelectorAll('.navPages-item.has-dropdown.is-open').forEach(el => el.classList.remove('is-open'));
+                    if (willOpen) ddItem.classList.add('is-open');
                 });
             }
         });
@@ -719,6 +747,10 @@
         'Products': 'Sản phẩm',
         'All Products': 'Tất cả sản phẩm',
         'TYVOR V1': 'TYVOR V1',
+        'TYVOR V1 Overview': 'Tổng quan TYVOR V1 (19 điểm)',
+        'TYVOR V1 Product & Quote': 'Sản phẩm & Báo giá V1',
+        'Firmware (WebDFU) & PDF': 'Nạp Firmware (WebDFU) & PDF',
+        'FAQ': 'Hỏi đáp (FAQ)',
         'ELRS 1W & PCB': 'ELRS 1W & Mạch PCB',
         'Download': 'Tải về',
         'Support': 'Hỗ trợ',
