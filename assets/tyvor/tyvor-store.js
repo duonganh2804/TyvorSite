@@ -391,18 +391,80 @@
     function initProductGalleryAndTabs() {
         const mainImg = document.getElementById('tyvor-main-gallery-img');
         const mainLink = document.getElementById('tyvor-main-gallery-link');
-        if (mainImg) {
-            document.querySelectorAll('.tyvor-thumb-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const src = btn.getAttribute('data-full-src');
-                    if (src) {
-                        mainImg.src = src;
-                        if (mainLink) mainLink.href = src;
-                    }
-                    document.querySelectorAll('.tyvor-thumb-btn').forEach(b => b.classList.remove('is-active'));
-                    btn.classList.add('is-active');
-                });
+        const thumbs = Array.from(document.querySelectorAll('.tyvor-thumb-btn'));
+        if (mainImg && thumbs.length) {
+            let currentIdx = Math.max(0, thumbs.findIndex(b => b.classList.contains('is-active')));
+            const wrap = mainImg.closest('.productView-image-main-wrap');
+            let counterEl = null;
+
+            function showPhoto(idx) {
+                const n = thumbs.length;
+                currentIdx = ((idx % n) + n) % n;
+                const btn = thumbs[currentIdx];
+                const src = btn.getAttribute('data-full-src');
+                if (src) {
+                    mainImg.src = src;
+                    if (mainLink) mainLink.href = src;
+                }
+                thumbs.forEach((b, i) => b.classList.toggle('is-active', i === currentIdx));
+                if (counterEl) counterEl.textContent = (currentIdx + 1) + ' / ' + n;
+            }
+
+            thumbs.forEach((btn, i) => {
+                btn.addEventListener('click', () => showPhoto(i));
             });
+
+            if (wrap && thumbs.length > 1 && !wrap.querySelector('.tyvor-gallery-nav')) {
+                const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'tyvor-gallery-nav tyvor-gallery-prev';
+                prevBtn.setAttribute('aria-label', 'Previous image');
+                prevBtn.innerHTML = '&#8249;';
+                prevBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showPhoto(currentIdx - 1);
+                });
+
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'tyvor-gallery-nav tyvor-gallery-next';
+                nextBtn.setAttribute('aria-label', 'Next image');
+                nextBtn.innerHTML = '&#8250;';
+                nextBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showPhoto(currentIdx + 1);
+                });
+
+                counterEl = document.createElement('span');
+                counterEl.className = 'tyvor-gallery-counter';
+                counterEl.textContent = (currentIdx + 1) + ' / ' + thumbs.length;
+
+                wrap.appendChild(prevBtn);
+                wrap.appendChild(nextBtn);
+                wrap.appendChild(counterEl);
+
+                // Keyboard arrow support
+                document.addEventListener('keydown', e => {
+                    const tag = (document.activeElement && document.activeElement.tagName) || '';
+                    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                    if (e.key === 'ArrowLeft') showPhoto(currentIdx - 1);
+                    else if (e.key === 'ArrowRight') showPhoto(currentIdx + 1);
+                });
+
+                // Touch swipe support on mobile
+                let touchStartX = 0;
+                wrap.addEventListener('touchstart', e => {
+                    if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+                }, { passive: true });
+                wrap.addEventListener('touchend', e => {
+                    if (!touchStartX || !e.changedTouches || !e.changedTouches[0]) return;
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    touchStartX = 0;
+                    if (Math.abs(dx) > 40) showPhoto(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+                }, { passive: true });
+            }
         }
 
         document.querySelectorAll('.productView-description .tabs .tab-title').forEach(link => {
