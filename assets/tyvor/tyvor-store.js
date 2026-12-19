@@ -611,30 +611,6 @@
             });
         }
 
-        // Turn 'TYVOR V1' nav item into a clean dropdown (Overview, Product & Quote, Firmware/PDF, FAQ) across all 26 pages
-        const v1Link = bottomNav.querySelector('a.navPages-action[href="/tyvor-v1/"]');
-        if (v1Link && !v1Link.closest('.navPages-item').classList.contains('has-dropdown')) {
-            const v1Li = v1Link.closest('.navPages-item');
-            v1Li.classList.add('has-dropdown');
-            v1Link.classList.remove('no-subMenu');
-            v1Link.classList.add('has-subMenu');
-            if (!v1Link.querySelector('.navPages-action-moreIcon')) {
-                const iconSpan = document.createElement('span');
-                iconSpan.className = 'icon navPages-action-moreIcon';
-                iconSpan.setAttribute('aria-hidden', 'true');
-                iconSpan.innerHTML = '<svg><use xlink:href="#icon-chevron-down"></use></svg>';
-                v1Link.appendChild(iconSpan);
-            }
-            const subDiv = document.createElement('div');
-            subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
-            subDiv.innerHTML =
-                '<div class="container"><ul class="navPage-subMenu-list">' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/tyvor-v1/"><span>View TYVOR V1</span></a></li>' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>FAQ</span></a></li>' +
-                '</ul></div>';
-            v1Li.appendChild(subDiv);
-        }
-
         // Turn 'ELRS 1W & PCB' nav item into a clean dropdown (Overview + FAQ) across all 26 pages
         const elrsLink = bottomNav.querySelector('a.navPages-action[href="/edgetx-elrs/"]');
         if (elrsLink && !elrsLink.closest('.navPages-item').classList.contains('has-dropdown')) {
