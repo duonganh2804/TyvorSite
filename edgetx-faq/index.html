@@ -199,14 +199,23 @@
             </ol>
         </nav>
     </div>
-        <main class="page" style="max-width:980px;margin:0 auto;padding-bottom:48px;">
-            <h1 style="text-align:center;font-size:clamp(32px,4vw,44px);font-weight:600;color:#0b2247;margin:18px 0 34px;letter-spacing:-0.02em;" data-vi="Hỏi Đáp (FAQ)">FAQ</h1>
+        <main class="page" style="width:100%;margin:0 auto;padding-bottom:48px;">
+            <h1 style="text-align:center;font-size:clamp(30px,3.8vw,42px);font-weight:700;color:#0b2247;margin:14px 0 28px;letter-spacing:-0.02em;" data-vi="Hỏi Đáp (FAQ)">FAQ</h1>
             <style>
-                .ox-faq-list { display: flex; flex-direction: column; gap: 28px; }
-                .ox-faq-q { font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+                .ox-faq-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 24px;
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 14px;
+                    padding: 28px 34px;
+                }
+                .ox-faq-q { font-size: 16.5px; font-weight: 700; color: #0b2247; margin: 0 0 8px; }
                 .ox-faq-a { font-size: 15px; line-height: 1.72; color: #334155; margin: 0; }
                 .ox-faq-a a { color: #d90429; font-weight: 600; text-decoration: underline; }
                 .ox-faq-a code { font-family: monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13.5px; color: #0b2247; }
+                @media (max-width: 640px) { .ox-faq-list { padding: 20px 18px; } }
             </style>
             <div class="ox-faq-list">
                 <div>

@@ -201,7 +201,7 @@
         </div>
 
         <style>
-            .pcb-wrap { max-width: 1120px; margin: 0 auto; }
+            .pcb-wrap { width: 100%; max-width: 100%; margin: 0 auto; }
             .pcb-hero { text-align: center; padding: 10px 0 26px; }
             .pcb-hero h1 {
                 margin: 0 0 10px;
@@ -410,9 +410,16 @@
                 font-size: 13.5px;
             }
             .pcb-table th, .pcb-table td {
-                padding: 13px 14px;
+                padding: 14px 16px;
                 border-bottom: 1px solid #eef2f6;
                 text-align: left;
+                vertical-align: middle;
+            }
+            .pcb-table th {
+                white-space: nowrap;
+            }
+            .pcb-table td:first-child,
+            .pcb-table td:last-child {
                 white-space: nowrap;
             }
             .pcb-table tbody tr:last-child td { border-bottom: 0; }
