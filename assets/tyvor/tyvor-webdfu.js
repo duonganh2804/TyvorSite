@@ -20,6 +20,7 @@
     ];
 
     const DFU_DNLOAD = 1;
+    const DFU_UPLOAD = 2;
     const DFU_GETSTATUS = 3;
     const DFU_CLRSTATUS = 4;
     const DFU_ABORT = 6;
@@ -87,6 +88,30 @@
         if (res.status !== 'ok') {
             throw new Error('DFU_DNLOAD failed at block ' + blockNum);
         }
+    }
+
+    async function dfuUpload(device, iface, blockNum, length) {
+        const res = await device.controlTransferIn({
+            requestType: 'class',
+            recipient: 'interface',
+            request: DFU_UPLOAD,
+            value: blockNum,
+            index: iface
+        }, length);
+        if (res.status !== 'ok' || !res.data) {
+            throw new Error('DFU_UPLOAD failed at block ' + blockNum);
+        }
+        return new Uint8Array(res.data.buffer, res.data.byteOffset, res.data.byteLength);
+    }
+
+    function isValidStm32F407Binary(buf) {
+        if (!buf || buf.byteLength < 1024 || buf.byteLength > 512 * 1024) return false;
+        const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+        const sp = dv.getUint32(0, true);
+        const rv = dv.getUint32(4, true);
+        const spOk = (sp >= 0x10000000 && sp <= 0x10010000) || (sp >= 0x20000000 && sp <= 0x20030000);
+        const rvOk = rv >= 0x08000000 && rv < 0x08080000 && (rv & 1) === 1;
+        return spOk && rvOk;
     }
 
     async function dfuPollUntil(device, iface, targetStates) {
@@ -181,42 +206,51 @@
 
                 let firmwareBuf = null;
                 let firmwareLabel = '';
+                let device = null;
                 flashBtn.disabled = true;
                 if (logEl) logEl.textContent = '';
                 setProgress(0);
 
                 try {
-                    if (sourceSelect.value === 'local') {
-                        const f = fileInput && fileInput.files && fileInput.files[0];
-                        if (!f) {
-                            throw new Error(msg('Please choose a local .bin firmware file first.', 'Vui lòng chọn file firmware .bin từ máy tính trước.'));
-                        }
-                        firmwareLabel = f.name;
-                        firmwareBuf = new Uint8Array(await f.arrayBuffer());
+                    const isLocal = sourceSelect.value === 'local';
+                    const localFile = isLocal ? (fileInput && fileInput.files && fileInput.files[0]) : null;
+                    if (isLocal && !localFile) {
+                        throw new Error(msg('Please choose a local .bin firmware file first.', 'Vui lòng chọn file firmware .bin từ máy tính trước.'));
+                    }
+
+                    // Request USB device FIRST inside the direct user-click gesture (prevents Chrome SecurityError on slow networks)
+                    log(msg(
+                        'Select "STM32 BOOTLOADER" in the browser popup...',
+                        'Hãy chọn "STM32 BOOTLOADER" trên cửa sổ trình duyệt...'
+                    ));
+                    device = await navigator.usb.requestDevice({
+                        filters: [{ vendorId: STM32_VID, productId: STM32_DFU_PID }]
+                    });
+
+                    // Now load & validate firmware binary
+                    if (isLocal) {
+                        firmwareLabel = localFile.name;
+                        firmwareBuf = new Uint8Array(await localFile.arrayBuffer());
                     } else {
                         const url = sourceSelect.value;
                         firmwareLabel = url.split('/').pop();
-                        log(msg('Fetching ' + firmwareLabel + '...', 'Đang tải ' + firmwareLabel + '...'));
+                        log(msg('Downloading ' + firmwareLabel + '...', 'Đang tải ' + firmwareLabel + '...'));
                         const resp = await fetch(url);
                         if (!resp.ok) throw new Error('HTTP ' + resp.status + ' while loading ' + firmwareLabel);
                         firmwareBuf = new Uint8Array(await resp.arrayBuffer());
                     }
 
-                    if (firmwareBuf.byteLength < 1024 || firmwareBuf.byteLength > 512 * 1024) {
+                    if (!isValidStm32F407Binary(firmwareBuf)) {
                         throw new Error(msg(
-                            'Invalid firmware size (' + firmwareBuf.byteLength + ' B). Expected 1 KB – 512 KB for STM32F407VETx.',
-                            'Dung lượng firmware không hợp lệ (' + firmwareBuf.byteLength + ' B). STM32F407VETx hỗ trợ tối đa 512 KB.'
+                            'Invalid STM32F407 firmware image (' + firmwareBuf.byteLength + ' B). Please select an official TYVOR V1 .bin file.',
+                            'File firmware không đúng chuẩn STM32F407 (' + firmwareBuf.byteLength + ' B). Vui lòng chọn đúng file .bin của TYVOR V1.'
                         ));
                     }
 
                     log(msg(
-                        'Ready: ' + firmwareLabel + ' (' + firmwareBuf.byteLength.toLocaleString() + ' bytes). Select "STM32 BOOTLOADER" in the browser popup...',
-                        'Đã sẵn sàng: ' + firmwareLabel + ' (' + firmwareBuf.byteLength.toLocaleString() + ' bytes). Hãy chọn "STM32 BOOTLOADER" trên cửa sổ trình duyệt...'
+                        'Verified STM32F407 binary: ' + firmwareLabel + ' (' + firmwareBuf.byteLength.toLocaleString() + ' bytes).',
+                        'Đã xác thực file STM32F407: ' + firmwareLabel + ' (' + firmwareBuf.byteLength.toLocaleString() + ' bytes).'
                     ));
-
-                    const device = await navigator.usb.requestDevice({
-                        filters: [{ vendorId: STM32_VID, productId: STM32_DFU_PID }]
-                    });
 
                     await device.open();
                     if (!device.configuration) await device.selectConfiguration(1);
@@ -253,11 +287,26 @@
                         await dfuseCommand(device, ifaceNum, 0x21, BASE_ADDR + offset);
                         await dfuDownload(device, ifaceNum, 2, chunk);
                         await dfuPollUntil(device, ifaceNum, [STATE_DFU_DNLOAD_IDLE, STATE_DFU_IDLE]);
-                        setProgress(20 + ((idx + 1) / totalBlocks) * 76);
+                        setProgress(20 + ((idx + 1) / totalBlocks) * 72);
                     }
 
-                    // Leave DFU and boot firmware
-                    log(msg('Finalizing & rebooting TYVOR V1...', 'Đang hoàn tất & khởi động lại TYVOR V1...'));
+                    // Read-back verify first 2 KiB (vector table & bootloader header)
+                    log(msg('Verifying Flash read-back at 0x08000000...', 'Đang đọc kiểm tra xác thực Flash tại 0x08000000...'));
+                    await dfuAbort(device, ifaceNum);
+                    await dfuseCommand(device, ifaceNum, 0x21, BASE_ADDR);
+                    await dfuAbort(device, ifaceNum);
+                    const verifyLen = Math.min(XFER_SIZE, firmwareBuf.byteLength);
+                    const readBack = await dfuUpload(device, ifaceNum, 2, verifyLen);
+                    for (let i = 0; i < verifyLen; i++) {
+                        if (readBack[i] !== firmwareBuf[i]) {
+                            throw new Error('Flash verify mismatch at byte ' + i);
+                        }
+                    }
+                    setProgress(96);
+
+                    // Leave DFU and boot firmware (ST AN3156)
+                    log(msg('Verify OK! Rebooting TYVOR V1...', 'Xác thực khớp 100%! Đang khởi động lại TYVOR V1...'));
+                    await dfuAbort(device, ifaceNum);
                     await dfuseCommand(device, ifaceNum, 0x21, BASE_ADDR);
                     try {
                         await dfuDownload(device, ifaceNum, 0, new Uint8Array(0));
@@ -266,13 +315,17 @@
                         // Device immediately resets & disconnects USB on leave — expected
                     }
                     try { await device.close(); } catch (_) { }
+                    device = null;
 
                     setProgress(100);
                     log(msg(
-                        'DONE! Firmware flashed successfully. Unplug USB-C and power on your TYVOR V1.',
-                        'HOÀN TẤT! Đã nạp firmware thành công. Hãy rút cáp USB-C và bật nguồn TYVOR V1.'
+                        'DONE! Firmware flashed & verified. Unplug USB-C and power on your TYVOR V1.',
+                        'HOÀN TẤT! Đã nạp & xác thực thành công. Hãy rút cáp USB-C và bật nguồn TYVOR V1.'
                     ));
                 } catch (err) {
+                    if (device && device.opened) {
+                        try { await device.close(); } catch (_) { }
+                    }
                     const errText = err && err.message ? err.message : String(err);
                     if (err && err.name === 'NotFoundError') {
                         log(msg('Cancelled — no STM32 BOOTLOADER device selected.', 'Đã hủy — chưa chọn thiết bị STM32 BOOTLOADER.'));
