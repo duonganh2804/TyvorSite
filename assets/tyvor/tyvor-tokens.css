@@ -1,0 +1,62 @@
+/* hallmark: industrial-technical | target: sitewide (26 pages) | mode: redesign */
+/* critique: Replaces rounded shadow cards, tracked-caps eyebrows, and decorative status dots with a unified 1px hairline technical datasheet system on warm paper + obsidian 3D stage. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --hm-obsidian: #0e1014;
+    --hm-obsidian-2: #15181f;
+    --hm-obsidian-line: rgba(255, 255, 255, 0.11);
+    --hm-obsidian-ink: #f4f5f7;
+    --hm-obsidian-muted: #9aa3b2;
+
+    --hm-paper: #f6f5f0;
+    --hm-surface: #ffffff;
+    --hm-surface-alt: #efede6;
+    --hm-line: #dddad0;
+    --hm-line-strong: #bdb9ac;
+
+    --hm-ink: #111317;
+    --hm-ink-secondary: #4a505c;
+    --hm-ink-muted: #6c7380;
+
+    --hm-accent: #d61529;
+    --hm-accent-hover: #b31021;
+    --hm-accent-ink: #ffffff;
+    --hm-signal: #e05319;
+    --hm-focus: #2563eb;
+
+    --hm-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --hm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --hm-max-w: 1380px;
+    --hm-pad-x: clamp(16px, 3vw, 40px);
+    --hm-radius-sm: 4px;
+    --hm-radius-md: 6px;
+}
+
+html,
+body {
+    overflow-x: clip !important;
+    background-color: var(--hm-paper) !important;
+    color: var(--hm-ink) !important;
+    font-family: var(--hm-font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--hm-focus) !important;
+    outline-offset: 2px !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

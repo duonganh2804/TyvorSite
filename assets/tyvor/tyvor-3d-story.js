@@ -1055,11 +1055,12 @@
             const h = canvasWrap.clientHeight || 480;
             const aspect = w / h;
             camera.aspect = aspect;
-            // Auto-fit 3D camera FOV to viewport so full controller + antenna never clip on compact laptops
+            // Auto-fit 3D camera FOV across wide desktops, compact laptops, and all smartphones (320px-430px)
             const baseFov = 34;
             const aspectBoost = aspect < 1.38 ? (1.38 - aspect) * 14 : 0;
             const heightBoost = h < 560 ? (560 - h) * 0.016 : 0;
-            camera.fov = Math.min(44, baseFov + aspectBoost + heightBoost);
+            const phoneBoost = w < 480 ? (480 - w) * 0.022 : 0;
+            camera.fov = Math.min(48, baseFov + aspectBoost + heightBoost + phoneBoost);
             camera.updateProjectionMatrix();
             renderer.setSize(w, h, false);
         }

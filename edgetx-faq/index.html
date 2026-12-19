@@ -200,118 +200,88 @@
         </nav>
     </div>
         <main class="page">
-            <h1 class="page-heading">TYVOR · EdgeTX &amp; 1W ExpressLRS FAQ</h1>
+            <h1 class="page-heading" data-vi="Hỏi Đáp Kỹ Thuật TYVOR · EdgeTX 3.0 &amp; ExpressLRS 1W">TYVOR · EdgeTX 3.0 &amp; 1W ExpressLRS FAQ</h1>
             <div class="tyvor-section-card">
-                <p style="color:#42526e;margin-bottom:24px;">Answers to key questions covering TYVOR V1 Base, our 1W ExpressLRS 2.4 GHz RF module, SaolaLink V1/V2 PCBs, and our 5-product hardware roadmap.</p>
-                <details class="tyvor-faq-item" open><summary>What RF module and transmit power does TYVOR V1 use?</summary><div class="faq-answer">TYVOR V1 integrates a high-power ExpressLRS 2.4 GHz RF module capable of up to 1W (1000 mW) transmit output across 2.400 – 2.480 GHz, supporting up to 16 channels plus an external Nano module bay.</div></details>
-<details class="tyvor-faq-item"><summary>What is the difference between TYVOR V1 (Base) and TYVOR Edu DIY Kit?</summary><div class="faq-answer">Both share the exact same core specifications (SaolaLink V1 60×50 mm PCB, 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 backlit LCD, 2×18650 USB-C QC3). TYVOR V1 Base comes factory-assembled and tested, while TYVOR Edu DIY Kit is packaged as a modular self-assembly kit for education and hands-on training.</div></details>
-<details class="tyvor-faq-item"><summary>How does TYVOR Pro (Gamepad) differ from TYVOR V1 (Base)?</summary><div class="faq-answer">TYVOR Pro adopts a compact ergonomic gamepad-style silhouette powered by our next-generation SaolaLink V2 PCB (56.0 × 57.1 mm) with top-edge USB-C and MicroSD integration while retaining 1W ExpressLRS 2.4 GHz and CNC Hall-effect gimbals.</div></details>
-<details class="tyvor-faq-item"><summary>What are TYVOR Tab 7 and TYVOR GCS 10 designed for?</summary><div class="faq-answer">TYVOR Tab 7 integrates a bright 7-inch Android touchscreen directly into a handheld controller for QGroundControl / Mission Planner & FPV telemetry. TYVOR GCS 10 scales up to a rugged 10-inch tactical Ground Control Station with dual full-size joysticks and dual-antenna RF for BVLOS and enterprise UAV fleets.</div></details>
-<details class="tyvor-faq-item"><summary>What batteries does TYVOR V1 (Base) require?</summary><div class="faq-answer">TYVOR V1 uses 2 × 18650 removable Li-ion cells (6.6 – 8.4 V DC, cells not included) with integrated USB-C QC3 fast charging.</div></details>
-<details class="tyvor-faq-item"><summary>Where can I inquire about commercial orders, Edu Kits, or roadmap early access?</summary><div class="faq-answer">Contact Saolatek Co., Ltd. directly at contact@saolatek.vn or +84 586 721 021 (Saigon Hi-Tech Park, Ho Chi Minh City, Vietnam).</div></details>
-                <div style="margin-top:28px;text-align:center;">
-                    <a href="/contact-us/" class="button button--primary">Contact Saolatek Engineering</a>
+                <p style="color:#42526e;margin-bottom:24px;" data-vi="Giải đáp các câu hỏi thực tế về TYVOR V1 (Base), mô-đun RF SL-TX24 1W, bo mạch SaolaLink V1/V2, cách nạp firmware WebDFU / thẻ nhớ MicroSD và lộ trình 5 dòng sản phẩm.">Answers to key technical questions covering TYVOR V1 Base, the SL-TX24 1W ExpressLRS module, SaolaLink V1/V2 PCBs, WebDFU / MicroSD flashing, and our 5-product hardware lineup.</p>
+                <details class="tyvor-faq-item" open>
+                    <summary data-vi="TYVOR V1 dùng mô-đun RF nào và công suất phát bao nhiêu?">What RF module and transmit power does TYVOR V1 use?</summary>
+                    <div class="faq-answer" data-vi="TYVOR V1 tích hợp mô-đun RF nội bộ <strong>Saolatek SL-TX24</strong> (ESP Main + ESP Backpack) chạy <strong>ExpressLRS 2.4 GHz</strong> giao thức CRSF 400 kbaud, công suất phát lên tới <strong>1W (30 dBm)</strong> trên băng tần 2.400 – 2.480 GHz, hỗ trợ <strong>16–32 kênh</strong> (gán sẵn 12 kênh mặc định).">TYVOR V1 integrates the in-house <strong>Saolatek SL-TX24</strong> RF module (ESP Main + ESP Backpack) running <strong>ExpressLRS 2.4 GHz</strong> over CRSF 400 kbaud, delivering up to <strong>1W (30 dBm)</strong> across 2.400 – 2.480 GHz with <strong>16–32 channels</strong> (12 CH pre-mapped).</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="Nạp firmware cho TYVOR V1 bằng cách nào dễ nhất?">How do I flash firmware onto TYVOR V1?</summary>
+                    <div class="faq-answer" data-vi="Bạn vào trực tiếp trang <a href='/download/' style='text-decoration:underline;font-weight:600;'>Trung tâm Tải về (/download/)</a>: <strong>Phần 1 (Nạp vào mạch)</strong> cho phép nạp file <code>.bin</code> trực tiếp qua trình duyệt Chrome/Edge bằng <strong>WebDFU</strong> (giữ nút giữa con lăn ENTER + cắm cổng USB-C bên PHẢI). <strong>Phần 2 (Thẻ nhớ MicroSD)</strong> chỉ cần giải nén gói <code>SD Tools (.zip)</code> chép 1 lần đầu vào thẻ FAT32.">Open the <a href="/download/" style="text-decoration:underline;font-weight:600;">Download Center (/download/)</a>: <strong>Part 1 (Flash to Mainboard)</strong> lets you flash <code>.bin</code> firmware directly in Chrome/Edge via <strong>WebDFU</strong> (hold center wheel ENTER + plug RIGHT USB-C). <strong>Part 2 (MicroSD)</strong> is a one-time extraction of <code>SD Tools (.zip)</code> to your FAT32 card.</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="Hai cổng USB-C ở cạnh trên TYVOR V1 khác nhau thế nào?">What is the difference between the Left and Right USB-C ports?</summary>
+                    <div class="faq-answer" data-vi="<strong>Cổng USB-C bên TRÁI:</strong> Chuyên dùng sạc pin 2S Li-ion (6.0 – 8.4 V DC).<br/><strong>Cổng USB-C bên PHẢI:</strong> Chuyên dùng dữ liệu — chơi giả lập PC (USB HID Joystick), đọc thẻ nhớ MicroSD (USB Storage), kết nối Serial VCP và nạp Firmware ở chế độ STM32 DFU."><strong>LEFT USB-C port:</strong> Dedicated 2S Li-ion battery charging (6.0 – 8.4 V DC).<br/><strong>RIGHT USB-C port:</strong> Data &amp; flashing — PC Simulator (USB HID Joystick), MicroSD card access (USB Storage), Serial VCP, and STM32 DFU firmware flashing.</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="TYVOR V1 (Base) và TYVOR Edu DIY Kit khác nhau ở điểm nào?">What is the difference between TYVOR V1 (Base) and TYVOR Edu DIY Kit?</summary>
+                    <div class="faq-answer" data-vi="Cả hai dùng chung 100% thông số lõi (bo mạch SaolaLink V1 60×50 mm, STM32F407VETx 168 MHz, RF SL-TX24 1W ELRS, EdgeTX 3.0.0, gimbal Hall 4 bạc đạn, OLED 128×64 SSD1309, nguồn 2S Li-ion &amp; Dual USB-C). TYVOR V1 Base được lắp ráp và kiểm định RF sẵn tại xưởng, còn TYVOR Edu DIY Kit đóng gói dạng bộ tự lắp ráp không cần hàn cho trường học và đào tạo STEM.">Both share 100% identical core specifications (SaolaLink V1 60×50 mm PCB, STM32F407VETx 168 MHz, SL-TX24 1W ELRS RF, EdgeTX 3.0.0, 4-bearing Hall gimbals, OLED 128×64 SSD1309, 2S Li-ion &amp; Dual USB-C). TYVOR V1 Base ships factory-assembled and RF-tested, while TYVOR Edu DIY Kit comes as a solder-free self-assembly kit for schools and STEM training.</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="TYVOR Pro (Gamepad) khác gì so với TYVOR V1 (Base)?">How does TYVOR Pro (Gamepad) differ from TYVOR V1 (Base)?</summary>
+                    <div class="faq-answer" data-vi="TYVOR Pro chuyển sang kiểu dáng tay cầm gamepad công thái học nhỏ gọn, dùng bo mạch thế hệ mới <strong>SaolaLink V2 (56.0 × 57.1 mm)</strong> tích hợp cổng USB-C, khe MicroSD và cáp màn hình FPC gọn hơn trong khi vẫn giữ RF 1W ExpressLRS 2.4 GHz và gimbal Hall CNC.">TYVOR Pro adopts a compact ergonomic gamepad silhouette powered by the next-generation <strong>SaolaLink V2 PCB (56.0 × 57.1 mm)</strong> with integrated USB-C, MicroSD, and FPC display routing while retaining 1W ExpressLRS 2.4 GHz and CNC Hall gimbals.</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="TYVOR Tab 7 và TYVOR GCS 10 được thiết kế cho nhiệm vụ nào?">What are TYVOR Tab 7 and TYVOR GCS 10 designed for?</summary>
+                    <div class="faq-answer" data-vi="<strong>TYVOR Tab 7</strong> tích hợp màn hình cảm ứng Android 7 inch độ sáng cao ngay trên tay cầm (kiến trúc 2 miền độc lập RC + Android) cho QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> là trạm điều khiển mặt đất công nghiệp 10 inch siêu bền với cặp cần cỡ lớn và RF đa băng tần cho đội bay BVLOS và doanh nghiệp."><strong>TYVOR Tab 7</strong> integrates a bright 7-inch Android touchscreen into a dual-domain RC + Android handheld for QGroundControl / Mission Planner &amp; telemetry. <strong>TYVOR GCS 10</strong> scales up to a rugged 10-inch industrial Ground Control Station with full-size joysticks and multi-band RF for BVLOS and enterprise fleets.</div>
+                </details>
+                <details class="tyvor-faq-item">
+                    <summary data-vi="Liên hệ đặt hàng thương mại, Edu Kit hoặc dự án ODM/OEM ở đâu?">Where can I inquire about commercial orders, Edu Kits, or ODM/OEM?</summary>
+                    <div class="faq-answer" data-vi="Liên hệ trực tiếp Công ty TNHH Saolatek qua email <a href='mailto:contact@saolatek.vn' style='text-decoration:underline;'>contact@saolatek.vn</a> hoặc hotline <strong>+84 586 721 021</strong> (Trung tâm Ươm tạo Khu Công nghệ cao TP.HCM — SHTP).">Contact Saolatek Co., Ltd. directly at <a href="mailto:contact@saolatek.vn" style="text-decoration:underline;">contact@saolatek.vn</a> or <strong>+84 586 721 021</strong> (Saigon Hi-Tech Park Incubation Center, Ho Chi Minh City, Vietnam).</div>
+                </details>
+                <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <a href="/download/" class="hm-btn-primary" data-vi="Mở Trung tâm Firmware &amp; WebDFU">Open Firmware &amp; WebDFU</a>
+                    <a href="/contact-us/" class="hm-btn-ghost" data-vi="Liên hệ kỹ thuật Saolatek">Contact Saolatek Engineering</a>
                 </div>
             </div>
         </main>
     </div>
 </div>
 
-<div class="halo-block subscribe" data-halo-load="animation">
-    <div class="container container-1600">
-        <div class="content d-block-mb d-flex a-i-center j-c-between b-r-20 p-60 p-40-20-tb p-30-10-mb bg-global">
-            <div class="content-left">
-                <h3 class="m-t-0 m-b-16 m-b-12-tb m-b-8-mb o-h">
-                    <span class="title color-custom-white d-inline-block halo-fadeInUp">Be the first to know</span>
-                </h3>
-                <p class="desc-small color-custom-white l-h-b l-h-larger-tb l-h-large-mb m-0 o-h">
-                    <span class="d-inline-block halo-fadeInUp">Get launch notifications for TYVOR Edu DIY Kit, TYVOR Pro Gamepad, TYVOR Tab 7, and TYVOR GCS 10.</span>
-                </p>
+<!-- Minimal Industrial Footer -->
+<footer class="hm-footer" role="contentinfo">
+    <div class="hm-container">
+        <div class="hm-footer-grid">
+            <div>
+                <img src="/assets/tyvor/logo-header-white.png" alt="TYVOR by Saolatek" style="height:28px;width:auto;margin-bottom:14px;"/>
+                <p style="margin:0 0 10px;font-size:13.5px;max-width:340px;" data-vi="Thương hiệu tay điều khiển UAV &amp; trạm mặt đất phát triển tại Khu Công nghệ cao TP.HCM bởi Công ty TNHH Saolatek.">UAV remote controllers and Ground Control Stations engineered at Saigon Hi-Tech Park by Saolatek Co., Ltd.</p>
+                <p style="margin:0;font-family:var(--hm-font-mono);font-size:12px;">+84 586 721 021 · contact@saolatek.vn</p>
             </div>
-            <div class="content-right m-t-20-mb o-h">
-                <form action="/subscribe.php" class="form form-newsletter m-0 halo-fadeInUp" data-halo-animate="2" method="post">
-                    <fieldset class="form-fieldset">
-                        <div class="form-field m-0">
-                            <label class="form-label is-srOnly" for="nl_email">Email Address</label>
-                            <div class="wrap pos-relative">
-                                <input autocomplete="email" class="form-input input-newsletter b-r-40" id="nl_email" name="nl_email" placeholder="Your email address" required="" type="email" value=""/>
-                                <input class="button button--secondary button-newsletter f-bold b-none b-r-40 pos-absolute" type="submit" value="Subscribe"/>
-                            </div>
-                        </div>
-                    </fieldset>
-                </form>
+            <div class="hm-footer-col">
+                <h4 data-vi="Sản phẩm">Lineup</h4>
+                <ul>
+                    <li><a href="/tyvor-v1-base/">TYVOR V1 (Base)</a></li>
+                    <li><a href="/tyvor-edu-diy-kit/">TYVOR Edu DIY Kit</a></li>
+                    <li><a href="/tyvor-pro-gamepad/">TYVOR Pro Gamepad</a></li>
+                    <li><a href="/tyvor-tab-7/">TYVOR Tab 7</a></li>
+                    <li><a href="/tyvor-gcs-10/">TYVOR GCS 10</a></li>
+                </ul>
+            </div>
+            <div class="hm-footer-col">
+                <h4 data-vi="Kỹ thuật">Engineering</h4>
+                <ul>
+                    <li><a href="/tyvor-v1/" data-vi="Chi tiết TYVOR V1">TYVOR V1 Deep Dive</a></li>
+                    <li><a href="/edgetx-elrs/" data-vi="1W ELRS &amp; Mạch SaolaLink">1W ELRS &amp; SaolaLink PCBs</a></li>
+                    <li><a href="/download/" data-vi="Trung tâm tải về">Download Center</a></li>
+                    <li><a href="/edgetx-faq/" data-vi="Hỏi đáp EdgeTX &amp; ELRS">EdgeTX &amp; ELRS FAQ</a></li>
+                </ul>
+            </div>
+            <div class="hm-footer-col">
+                <h4 data-vi="Công ty">Company</h4>
+                <ul>
+                    <li><a href="/about-us/" data-vi="Về Saolatek">About Saolatek</a></li>
+                    <li><a href="/support/" data-vi="Hỗ trợ &amp; ODM/OEM">Support &amp; ODM/OEM</a></li>
+                    <li><a href="/warranty-policy/" data-vi="Chính sách bảo hành">Warranty Policy</a></li>
+                    <li><a href="/privacy-policy/" data-vi="Chính sách bảo mật">Privacy Policy</a></li>
+                    <li><a href="/contact-us/" data-vi="Liên hệ">Contact Us</a></li>
+                </ul>
             </div>
         </div>
-    </div>
-</div>
-
-<footer class="footer" data-halo-load="animation" role="contentinfo">
-    <h2 class="footer-title-sr-only">Footer Start</h2>
-    <div class="container container-1600">
-        <section class="footer-info">
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-categories">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">TYVOR LINEUP</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-v1-base/"><span>TYVOR V1 (Base)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-edu-diy-kit/"><span>TYVOR Edu DIY Kit</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-pro-gamepad/"><span>TYVOR Pro (Gamepad)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-tab-7/"><span>TYVOR Tab 7 (Android)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-gcs-10/"><span>TYVOR GCS 10 (10" GCS)</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-webPages">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">TECHNOLOGY</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-v1/"><span>TYVOR V1 Deep Dive</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/edgetx-elrs/"><span>1W ELRS &amp; SaolaLink PCBs</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/download/"><span>Download Center</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/support/"><span>Support &amp; ODM/OEM</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/about-us/"><span>About Saolatek</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-webPages">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">SUPPORT</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/contact-us/"><span>Contact Us</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/warranty-policy/"><span>Warranty Policy</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/privacy-policy/"><span>Privacy Policy</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/edgetx-faq/"><span>EdgeTX &amp; 1W ELRS FAQ</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/sitemap.php"><span>Sitemap</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-social">
-                <p class="footer-info-heading p-0 f-bold m-b-16 f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">OFFICIAL BROCHURES</span>
-                </p>
-                <div class="footer-doc-links">
-                    <a class="footer-doc-btn" href="/assets/tyvor/downloads/TYVOR-V1-Brochure-Saolatek.pdf" download>
-                        <span>&#128196; TYVOR V1 Brochure (PDF)</span>
-                    </a>
-                    <a class="footer-doc-btn" href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" download>
-                        <span>&#128216; TYVOR V1 Catalogue V3 (PDF)</span>
-                    </a>
-                </div>
-                <div class="footer-saolatek-badge">
-                    <strong>Saolatek Co., Ltd.</strong> · Saigon Hi-Tech Park (SHTP)<br/>
-                    +84 586 721 021 · <a href="mailto:contact@saolatek.vn" style="text-decoration:underline;">contact@saolatek.vn</a>
-                </div>
-            </article>
-        </section>
-        <div class="footer-copyright d-flex d-block-mb j-c-between a-i-center c-gap-20">
-            <p class="powered-by d-flex a-i-center center-mb">
-                <span class="d-inline-block v-a-middle">
-                    Copyright &copy; 2026 TYVOR by Saolatek Co., Ltd. (Công ty TNHH Saolatek). Made in Vietnam &middot; Saigon Hi-Tech Park. All rights reserved.
-                </span>
-            </p>
-            <div style="display:flex;align-items:center;gap:14px;">
-                <a href="https://saolatek.vn" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;opacity:0.9;">saolatek.vn</a>
-            </div>
+        <div class="hm-footer-bottom">
+            <span>© 2026 TYVOR by Saolatek Co., Ltd.</span>
+            <span>Saigon Hi-Tech Park (SHTP), Ho Chi Minh City, Vietnam</span>
         </div>
     </div>
 </footer>

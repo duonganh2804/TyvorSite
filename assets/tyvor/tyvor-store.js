@@ -582,21 +582,31 @@
         syncNavMount();
         window.addEventListener('resize', syncNavMount);
 
-        // Mobile menu drawer toggle (<1025px)
+        // Single clean mobile menu drawer toggle (<1025px) — capture phase prevents duplicate Halo sidebar from opening
         const mobileToggle = header.querySelector('[data-mobile-menu-toggle="menu"]');
         const bottomHeader = header.querySelector('.halo-bottomHeader');
         if (mobileToggle && bottomHeader) {
+            const setMobileMenu = open => {
+                bottomHeader.classList.toggle('is-mobile-open', open);
+                mobileToggle.classList.toggle('is-open', open);
+                mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                document.body.classList.remove('openMobileMenu');
+                const oldSidebar = document.getElementById('halo-menu-sidebar');
+                if (oldSidebar) oldSidebar.classList.remove('is-open');
+            };
             mobileToggle.addEventListener('click', e => {
                 e.preventDefault();
-                const isOpen = bottomHeader.classList.toggle('is-mobile-open');
-                mobileToggle.classList.toggle('is-open', isOpen);
-                mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                e.stopImmediatePropagation();
+                setMobileMenu(!bottomHeader.classList.contains('is-mobile-open'));
+            }, true);
+            document.addEventListener('click', e => {
+                if (bottomHeader.classList.contains('is-mobile-open') && !header.contains(e.target)) {
+                    setMobileMenu(false);
+                }
             });
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape' && bottomHeader.classList.contains('is-mobile-open')) {
-                    bottomHeader.classList.remove('is-mobile-open');
-                    mobileToggle.classList.remove('is-open');
-                    mobileToggle.setAttribute('aria-expanded', 'false');
+                    setMobileMenu(false);
                 }
             });
         }

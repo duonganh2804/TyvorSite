@@ -23,6 +23,7 @@
     <link data-stencil-stylesheet="" href="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/css/theme-b71ac2a0-c91f-013f-0e44-6ac23dbe5adc.css" rel="stylesheet"/>
     <link href="/assets/tyvor/tyvor-custom.css" rel="stylesheet"/>
     <script defer src="/assets/tyvor/tyvor-store.js"></script>
+    <script defer src="/assets/tyvor/tyvor-webdfu.js"></script>
 </head>
 <body class="page-type-page" data-page-type="page" style="--swiper-pagination-bullet-inactive-color: transparent;--swiper-pagination-color: #001B44; --scroll: 0">
 <svg class="icons-svg-sprite" data-src="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/img/icon-sprite.svg"></svg>
@@ -190,213 +191,472 @@
 </header>
 <div class="body" data-currency-code="USD" id="main-content">
 
-    <div class="container container-1600">
-        
-    <div class="breadcrumb-wrapper">
-        <nav aria-label="Breadcrumb" class="breadcrumbs-content bg-white b-r-10 pos-relative is-scroll">
-            <ol class="breadcrumbs disable-srollbar">
-                <li class="breadcrumb"><a class="breadcrumb-label d-inline-block v-a-middle" href="/"><span>Home</span></a></li><li class="breadcrumb is-active"><a aria-current="page" class="breadcrumb-label d-inline-block v-a-middle" href="/download/"><span>Download Center</span></a></li>
-            </ol>
-        </nav>
-    </div>
-        <div class="tyvor-hero-band">
+    <div class="hm-container" style="padding-top:20px;padding-bottom:56px;">
+        <div class="hm-section-head" style="margin-bottom:24px;padding-bottom:18px;">
             <div>
-                <span class="tyvor-status-pill" data-vi="FIRMWARE &amp; TÀI LIỆU CHÍNH THỨC">OFFICIAL FIRMWARE &amp; RESOURCES</span>
-                <h1 style="font-size:36px;margin:10px 0 12px;" data-vi="Trung Tâm Tải Firmware &amp; Tài Liệu TYVOR">TYVOR Firmware &amp; Download Center</h1>
-                <p style="font-size:15.5px;" data-vi="Tải trực tiếp bản firmware <strong>EdgeTX 3.0.0</strong> chính thức cho tay điều khiển <strong>TYVOR V1 (target <code>saolalinkv1</code>)</strong>, bộ công cụ Lua thẻ nhớ SD và tài liệu hướng dẫn sử dụng PDF mới nhất.">Download official <strong>EdgeTX 3.0.0</strong> firmware binaries for <strong>TYVOR V1 (target <code>saolalinkv1</code>)</strong>, MicroSD Lua tool packs, and official product manuals.</p>
-                <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
-                    <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download class="button button--primary" data-vi="Tải Firmware Mới Nhất (.bin)">Download Latest Firmware (.bin)</a>
-                </div>
+                <h1 class="hm-section-title" style="font-size:clamp(24px,2.8vw,34px);" data-vi="Firmware &amp; Trung tâm tải về TYVOR">TYVOR Firmware &amp; Download Center</h1>
+                <p class="hm-section-lead" data-vi="Nạp trực tiếp firmware EdgeTX 3.0.0 ngay trên trình duyệt (WebDFU) hoặc tải file .bin, bộ Lua thẻ SD và tài liệu hướng dẫn chính thức.">Flash EdgeTX 3.0.0 directly in Chrome/Edge via WebDFU, or download verified .bin binaries, MicroSD Lua tools, and official PDF manuals.</p>
             </div>
-            <div style="display:flex;align-items:center;justify-content:center;">
-                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-real.jpg" alt="TYVOR V1 Firmware Download" style="max-height:360px;width:auto;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,0.45);"/>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="hm-btn-primary" data-vi="Tải bản mới nhất (.bin)">Download latest (.bin)</a>
+                <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="hm-btn-ghost" data-vi="Hướng dẫn V1 (PDF)">V1 Manual (PDF)</a>
             </div>
         </div>
 
-        <div class="tyvor-section-card">
-            <h2 style="margin-top:0;" data-vi="Firmware TYVOR V1 (EdgeTX 3.0.0 · Bo mạch SaolaLink V1 · STM32F407)">TYVOR V1 Firmware (EdgeTX 3.0.0 · SaolaLink V1 · STM32F407)</h2>
-            <p style="color:#42526e;margin-bottom:20px;" data-vi="Các bản biên dịch chính thức (kèm sẵn bootloader 32 KiB tại địa chỉ <code>0x08000000</code>), tương thích 100% bo mạch SaolaLink V1, màn hình OLED SSD1309 128×64 và mô-đun RF ExpressLRS 2.4 GHz.">Official compiled binaries (full image including 32 KiB bootloader at <code>0x08000000</code>), built for SaolaLink V1 PCB, SSD1309 128×64 OLED, and internal 2.4 GHz ExpressLRS RF.</p>
+        <style>
+            .dl-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                gap: 20px;
+                margin-bottom: 24px;
+            }
+            .dl-panel {
+                background: var(--hm-surface);
+                border: 1px solid var(--hm-line);
+                border-radius: var(--hm-radius-md);
+                padding: 20px 22px;
+            }
+            .dl-panel--dark {
+                background: var(--hm-obsidian);
+                border-color: var(--hm-obsidian-line);
+                color: var(--hm-obsidian-ink);
+            }
+            .dl-panel-title {
+                margin: 0 0 6px;
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.015em;
+            }
+            .dl-panel-sub {
+                margin: 0 0 16px;
+                font-size: 13.5px;
+                color: var(--hm-ink-secondary);
+            }
+            .dl-panel--dark .dl-panel-sub {
+                color: var(--hm-obsidian-muted);
+            }
+            .dl-select {
+                width: 100%;
+                height: 38px;
+                padding: 0 10px;
+                border-radius: var(--hm-radius-sm);
+                border: 1px solid var(--hm-obsidian-line);
+                background: var(--hm-obsidian-2);
+                color: var(--hm-obsidian-ink);
+                font-family: var(--hm-font-mono);
+                font-size: 12.5px;
+            }
+            .dl-progress-track {
+                height: 6px;
+                background: rgba(255, 255, 255, 0.12);
+                border-radius: 2px;
+                overflow: hidden;
+                margin: 12px 0 8px;
+            }
+            .dl-progress-fill {
+                height: 100%;
+                width: 0%;
+                background: var(--hm-accent);
+                transition: width 0.12s linear;
+            }
+            .dl-console {
+                margin: 0;
+                padding: 10px 12px;
+                min-height: 76px;
+                max-height: 130px;
+                overflow-y: auto;
+                background: #080a0d;
+                border: 1px solid var(--hm-obsidian-line);
+                border-radius: var(--hm-radius-sm);
+                font-family: var(--hm-font-mono);
+                font-size: 11.5px;
+                line-height: 1.5;
+                color: #cbd5e1;
+                white-space: pre-wrap;
+            }
+            .dl-tabs {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                margin-bottom: 14px;
+                border-bottom: 1px solid var(--hm-line);
+                padding-bottom: 10px;
+            }
+            .dl-tab {
+                height: 32px;
+                padding: 0 12px;
+                border-radius: var(--hm-radius-sm);
+                border: 1px solid var(--hm-line);
+                background: var(--hm-paper);
+                color: var(--hm-ink-secondary);
+                font-family: var(--hm-font-mono);
+                font-size: 12px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            }
+            .dl-tab.is-active {
+                background: var(--hm-obsidian);
+                border-color: var(--hm-obsidian);
+                color: var(--hm-obsidian-ink);
+            }
+            .dl-tab-pane { display: none; }
+            .dl-tab-pane.is-active { display: block; }
+            .dl-table-wrap { overflow-x: auto; }
+            .dl-table {
+                width: 100%;
+                border-collapse: collapse;
+                border-top: 1px solid var(--hm-ink);
+                font-size: 13.5px;
+            }
+            .dl-table th, .dl-table td {
+                padding: 12px 10px;
+                border-bottom: 1px solid var(--hm-line);
+                text-align: left;
+                vertical-align: middle;
+            }
+            .dl-table th {
+                font-family: var(--hm-font-mono);
+                font-size: 11.5px;
+                font-weight: 600;
+                color: var(--hm-ink-muted);
+                background: var(--hm-paper);
+                white-space: nowrap;
+            }
+            .dl-mono {
+                font-family: var(--hm-font-mono);
+                font-size: 12px;
+                color: var(--hm-ink-secondary);
+            }
+            .dl-copy-btn {
+                padding: 3px 8px;
+                border: 1px solid var(--hm-line-strong);
+                border-radius: 3px;
+                background: var(--hm-paper);
+                color: var(--hm-ink);
+                font-family: var(--hm-font-mono);
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .dl-copy-btn:hover { background: var(--hm-surface-alt); }
+            .dl-step-list {
+                margin: 0;
+                padding-left: 18px;
+                font-size: 13.5px;
+                line-height: 1.65;
+                color: var(--hm-ink-secondary);
+            }
+            .dl-step-list li { margin-bottom: 6px; }
+            @media (max-width: 960px) {
+                .dl-grid { grid-template-columns: 1fr; }
+            }
+        </style>
 
-            <div class="tyvor-grid-2">
-                <div class="tyvor-download-card">
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill" style="background:rgba(16,185,129,0.16);color:#059669;" data-vi="BẢN MỚI NHẤT · 2026-12-18 · 496.3 KB">LATEST BUILD · 2026-12-18 · 496.3 KB</span>
-                            <h3 style="margin:10px 0 8px;" data-vi="TYVOR V1 Firmware — Bản Mới Nhất (saolalinkv1)">TYVOR V1 Firmware — Latest Release (saolalinkv1)</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Bản firmware EdgeTX 3.0.0 mới nhất cho bo mạch <strong>SaolaLink V1 PCB</strong>: đầy đủ giao diện TYVOR HOME (DRONE FPV / SATS / ALT / ARM STATE), CRSF 400 kbaud, USB HID Simulator, Serial VCP &amp; DFU.">Latest EdgeTX 3.0.0 firmware for <strong>SaolaLink V1 PCB</strong>: full TYVOR HOME UI (DRONE FPV / SATS / ALT / ARM STATE), CRSF 400 kbaud, USB HID Simulator, Serial VCP &amp; DFU.</p>
-                            <div style="font-size:12px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-family:monospace;margin-top:10px;">
-                                File: tyvor-v1-saolalinkv1-latest.bin (508,252 B)<br/>
-                                Addr: 0x08000000 &nbsp;|&nbsp; SHA256: 5ec6077f5f1d5314...
-                            </div>
-                        </div>
-                        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-                            <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="button button--primary" style="flex:1;text-align:center;" data-vi="Tải Firmware (.bin)">Download Firmware (.bin)</a>
-                            <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-bootloader.bin" download="tyvor-v1-saolalinkv1-bootloader.bin" class="button" style="text-align:center;" data-vi="Tải Bootloader (31.5 KB)">Bootloader (.bin)</a>
-                        </div>
-                    </div>
+        <!-- Row 1: 2 Crystal-Clear Columns — (1) Flash to Mainboard vs (2) Copy to MicroSD -->
+        <div class="dl-grid">
+            <!-- COLUMN 1: FLASH TO MAINBOARD -->
+            <section class="dl-panel dl-panel--dark" id="tyvor-webdfu-app" aria-label="1. Flash Firmware to Mainboard">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                    <span class="dl-mono" style="color:var(--hm-accent);font-weight:700;" data-vi="PHẦN 1 · NẠP VÀO MẠCH (CHIP STM32)">PART 1 · FLASH TO MAINBOARD (STM32)</span>
+                    <span class="dl-mono" id="tyvor-dfu-pct" style="color:var(--hm-obsidian-ink);font-weight:600;">0%</span>
                 </div>
+                <h2 class="dl-panel-title" style="color:var(--hm-obsidian-ink);" data-vi="Nạp Firmware EdgeTX (.bin) vào mạch">Flash EdgeTX Firmware (.bin) to Board</h2>
+                <p class="dl-panel-sub" data-vi="Cập nhật hệ điều hành tay cầm TYVOR V1 trực tiếp trên Chrome/Edge (không cần cài phần mềm).">Update TYVOR V1 operating system directly in Chrome/Edge (no software install).</p>
 
-                <div class="tyvor-download-card">
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill tyvor-status-pill--orange" data-vi="BẢN ỔN ĐỊNH ĐÃ KIỂM THỬ · 53/53 PASS · 500.5 KB">VERIFIED STABLE · 53/53 PASS · 500.5 KB</span>
-                            <h3 style="margin:10px 0 8px;" data-vi="TYVOR V1 Stable (2026-10-29) &amp; Công Cụ Thẻ SD">TYVOR V1 Stable (2026-10-29) &amp; SD Card Tools</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Bản firmware ổn định đã xác nhận chạy thực tế trên tay TYVOR V1 (đạt 53/53 bài kiểm thử hồi quy). Kèm gói script Lua thẻ nhớ SD (<code>ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).">Field-verified stable release confirmed on real TYVOR V1 hardware (53/53 regression tests passed), paired with MicroSD Lua tools (<code>ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).</p>
-                            <div style="font-size:12px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-family:monospace;margin-top:10px;">
-                                File: tyvor-v1-stable-20261029-firmware.bin (512,504 B)<br/>
-                                Addr: 0x08000000 &nbsp;|&nbsp; SHA256: a5c828f886c1fbea...
-                            </div>
-                        </div>
-                        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-                            <a href="/assets/tyvor/firmware/tyvor-v1-stable-20261029-firmware.bin" download="tyvor-v1-stable-20261029-firmware.bin" class="button button--primary" style="flex:1;text-align:center;" data-vi="Tải Bản Ổn Định (.bin)">Download Stable (.bin)</a>
-                            <a href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" class="button" style="text-align:center;" data-vi="Tải SD Tools (.zip)">SD Tools (.zip)</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top:22px;padding:18px 20px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-                <h3 style="margin:0 0 10px;font-size:16px;color:#0b2247;" data-vi="Hướng Dẫn Nạp Firmware TYVOR V1 Qua Cổng USB-C Phải (Chế Độ DFU)">How to Flash TYVOR V1 Firmware via Right USB-C (DFU Mode)</h3>
-                <ol style="margin:0;padding-left:20px;color:#42526e;font-size:14px;line-height:1.7;">
-                    <li data-vi="Tắt nguồn tay điều khiển TYVOR V1 (luôn gắn sẵn ăng-ten SMA trước khi thao tác).">Power off your TYVOR V1 controller (keep the SMA antenna attached).</li>
-                    <li data-vi="<strong>Nhấn giữ nút giữa con lăn (ENTER)</strong> rồi cắm cáp USB-C vào <strong>cổng bên PHẢI</strong> nối với máy tính (~1 giây) để vào chế độ <strong>STM32 Bootloader (DFU)</strong>."><strong>Hold the center scroll-wheel button (ENTER)</strong> while plugging USB-C into the <strong>RIGHT top port</strong> (~1s) to enter <strong>STM32 Bootloader (DFU)</strong> mode.</li>
-                    <li data-vi="Mở <strong>EdgeTX Buddy</strong> hoặc <strong>STM32CubeProgrammer</strong>, chọn file <code>.bin</code> vừa tải về và nạp vào địa chỉ <code>0x08000000</code> (hoặc chép vào thư mục <code>/FIRMWARE/</code> trên thẻ MicroSD để nạp qua Bootloader).">Open <strong>EdgeTX Buddy</strong> or <strong>STM32CubeProgrammer</strong>, select the downloaded <code>.bin</code> file, and flash to <code>0x08000000</code> (or copy to <code>/FIRMWARE/</code> on MicroSD to flash via Bootloader).</li>
+                <ol style="margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.6;color:#cbd5e1;">
+                    <li data-vi="Tắt nguồn tay cầm <em>(luôn gắn sẵn ăng-ten SMA)</em>.">Power off controller <em>(keep SMA antenna attached)</em>.</li>
+                    <li data-vi="<strong>Giữ nút giữa con lăn (ENTER)</strong> + cắm cáp vào <strong>cổng USB-C bên PHẢI</strong> (~1 giây)."><strong>Hold center wheel (ENTER)</strong> + plug into <strong>RIGHT USB-C port</strong> (~1s).</li>
+                    <li data-vi="Chọn phiên bản bên dưới → bấm <strong>Nạp vào Mạch</strong> → chọn <code>STM32 BOOTLOADER</code>.">Pick a version below → click <strong>Flash to Board</strong> → select <code>STM32 BOOTLOADER</code>.</li>
                 </ol>
-            </div>
-        </div>
 
-        <div class="tyvor-section-card">
-            <h2 style="margin-top:0;" data-vi="Tài Liệu Hướng Dẫn &amp; Brochure Chính Thức (PDF)">Official Manuals &amp; Product PDFs (Direct Download)</h2>
-            <div class="tyvor-grid-2">
-                <div class="tyvor-download-card">
-                    <img src="/assets/tyvor/thumbs/tyvor-v1-19point-diagram.jpg" alt="TYVOR V1 Quick Start Guide" style="aspect-ratio:16/10;object-fit:cover;background:#000;"/>
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill" style="background:rgba(14,165,233,0.16);color:#0284c7;" data-vi="PDF MỚI NHẤT · 6 TRANG · REV 1.0">LATEST PDF · 6 PAGES · REV 1.0</span>
-                            <h3 style="margin:8px 0;" data-vi="Hướng Dẫn Sử Dụng &amp; Thông Số Kỹ Thuật TYVOR V1">TYVOR V1 Quick Start Guide &amp; Specifications</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Tài liệu chính thức mới nhất gồm sơ đồ 19 điểm điều khiển, thông số phần cứng SaolaLink V1, ánh xạ 12 kênh, hướng dẫn Bind ELRS, Calibrate Gimbal và chơi Simulator PC.">Official Rev 1.0 guide covering the 19-point control layout, SaolaLink V1 specs, 12-channel default map, ELRS binding, gimbal calibration, and PC simulator setup.</p>
-                        </div>
-                        <div style="display:flex;gap:10px;margin-top:16px;">
-                            <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="button button--primary" style="flex:1;text-align:center;" data-vi="Tải Hướng Dẫn (PDF)">Download PDF</a>
-                            <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" class="button" style="text-align:center;" data-vi="Xem Trực Tiếp">Open in Tab</a>
-                        </div>
+                <div id="tyvor-dfu-browser-warn" style="display:none;padding:8px 10px;margin-bottom:10px;border:1px solid rgba(224,83,25,0.5);background:rgba(224,83,25,0.12);border-radius:4px;font-size:12px;color:#fed7aa;" data-vi="Trình duyệt này chưa hỗ trợ WebUSB — hãy mở bằng Chrome/Edge hoặc tải file .bin ở bảng dưới.">
+                    Browser lacks WebUSB — open in Chrome/Edge or download the .bin manually below.
+                </div>
+
+                <select id="tyvor-dfu-source" class="dl-select" aria-label="Firmware version">
+                    <option value="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin">TYVOR V1 Latest (2026-12-18 · 496.3 KB · EdgeTX 3.0.0)</option>
+                    <option value="/assets/tyvor/firmware/tyvor-v1-stable-20261029-firmware.bin">TYVOR V1 Stable (2026-10-29 · 500.5 KB · 53/53 PASS)</option>
+                    <option value="local" data-vi="Chọn file .bin từ máy tính...">Choose local .bin file...</option>
+                </select>
+
+                <div id="tyvor-dfu-file-wrap" style="display:none;margin-top:8px;">
+                    <input type="file" id="tyvor-dfu-file" accept=".bin" style="font-size:12.5px;color:var(--hm-obsidian-ink);"/>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" id="tyvor-dfu-flash-btn" class="hm-btn-primary" style="flex:1;" data-vi="Kết nối &amp; Nạp vào Mạch (WebDFU)">Connect &amp; Flash to Board (WebDFU)</button>
+                    <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="hm-btn-ghost" style="color:var(--hm-obsidian-ink)!important;border-color:var(--hm-obsidian-line);" data-vi="Tải .bin về máy">Download .bin</a>
+                </div>
+
+                <div class="dl-progress-track" aria-hidden="true">
+                    <div class="dl-progress-fill" id="tyvor-dfu-bar"></div>
+                </div>
+                <pre class="dl-console" id="tyvor-dfu-log">Ready · Hold ENTER + RIGHT USB-C → STM32 BOOTLOADER</pre>
+
+                <p style="margin:10px 0 0;font-size:12px;color:var(--hm-obsidian-muted);" data-vi="Windows không hiện thiết bị? Chạy 1 lần <a href='https://impulserc.com/pages/downloads' target='_blank' rel='noopener' style='color:#fff;text-decoration:underline;'>ImpulseRC Driver Fixer</a> hoặc dùng <a href='https://buddy.edgetx.org/' target='_blank' rel='noopener' style='color:#fff;text-decoration:underline;'>EdgeTX Buddy</a>.">Not listed on Windows? Run <a href="https://impulserc.com/pages/downloads" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">ImpulseRC Driver Fixer</a> once, or use <a href="https://buddy.edgetx.org/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">EdgeTX Buddy</a>.</p>
+            </section>
+
+            <!-- COLUMN 2: COPY TO MICROSD CARD -->
+            <section class="dl-panel" style="display:flex;flex-direction:column;justify-content:space-between;" aria-label="2. Copy Files to MicroSD Card">
+                <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                        <span class="dl-mono" style="color:#059669;font-weight:700;" data-vi="PHẦN 2 · CHÉP VÀO THẺ NHỚ (MICROSD)">PART 2 · COPY TO MICROSD CARD</span>
+                        <span class="dl-mono" data-vi="Chỉ làm 1 lần đầu">One-time setup</span>
+                    </div>
+                    <h2 class="dl-panel-title" data-vi="Chép gói Công cụ Lua (.zip) vào thẻ nhớ">Copy Lua Tools (.zip) to MicroSD</h2>
+                    <p class="dl-panel-sub" data-vi="Thẻ nhớ lưu công cụ chỉnh sóng ELRS (Lua), danh sách máy bay và log bay — không cần chép lại mỗi lần cập nhật firmware.">MicroSD stores ELRS Lua tools, aircraft models, and flight logs — no need to redo on future firmware updates.</p>
+
+                    <ol class="dl-step-list" style="margin-bottom:16px;">
+                        <li data-vi="Dùng thẻ nhớ MicroSD định dạng <strong>FAT32</strong> (khuyên dùng 4 GB – 32 GB).">Use a <strong>FAT32</strong>-formatted MicroSD card (4 GB – 32 GB recommended).</li>
+                        <li data-vi="Bật nguồn tay cầm → cắm cáp vào <strong>cổng USB-C bên PHẢI</strong> → chọn <strong>USB Storage (SD)</strong> trên màn hình OLED để mở thẻ nhớ trên máy tính.">Power on controller → plug into <strong>RIGHT USB-C port</strong> → select <strong>USB Storage (SD)</strong> on OLED to mount the card.</li>
+                        <li data-vi="Tải gói <code>tyvor-v1-sd-tools.zip</code> bên dưới rồi <strong>giải nén vào thư mục gốc thẻ nhớ</strong> (đúng cấu trúc <code>/SCRIPTS/TOOLS/ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).">Download <code>tyvor-v1-sd-tools.zip</code> below and <strong>extract to the MicroSD root</strong> (<code>/SCRIPTS/TOOLS/ELRS_Finder.lua</code> &amp; <code>FieldNotes.lua</code>).</li>
+                        <li data-vi="Rút an toàn ổ đĩa → trên tay cầm nhấn giữ <strong>SYS</strong> → vào <strong>TOOLS</strong> để chạy công cụ ELRS.">Safely eject → long-press <strong>SYS</strong> → open <strong>TOOLS</strong> on TYVOR V1.</li>
+                    </ol>
+
+                    <div style="padding:10px 12px;background:var(--hm-paper);border:1px solid var(--hm-line);border-radius:var(--hm-radius-sm);font-size:12.5px;color:var(--hm-ink-secondary);line-height:1.55;" data-vi="<strong>Mẹo nạp Firmware không cần driver Windows:</strong> Bạn cũng có thể chép file <code>.bin</code> (Phần 1) vào thư mục <code>/FIRMWARE/</code> trên thẻ nhớ → tắt máy → giữ 2 phím trim ngang vào trong + bật nguồn → chọn <strong>Write Firmware</strong>.">
+                        <strong>Driver-free firmware tip:</strong> You can also copy the <code>.bin</code> file into <code>/FIRMWARE/</code> on MicroSD → power off → hold both horizontal trims inward while powering on → select <strong>Write Firmware</strong>.
                     </div>
                 </div>
 
-                <div class="tyvor-download-card">
-                    <img src="/assets/tyvor/brochure/catalogue-p1.jpg" alt="TYVOR V1 Product Catalogue V3" style="aspect-ratio:16/10;object-fit:cover;"/>
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill tyvor-status-pill--orange" data-vi="PDF · 8 TRANG · 7.0 MB">PDF · 8 PAGES · 7.0 MB</span>
-                            <h3 style="margin:8px 0;" data-vi="Catalogue Thiết Kế Sản Phẩm TYVOR V1 V3">TYVOR V1 Product Catalogue V3</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Catalogue giới thiệu thiết kế công nghiệp vỏ nhôm xước Titanium Silver, thân graphite nhám, góc nhìn sản phẩm và hệ sinh thái UAV Saolatek.">Industrial design catalogue showcasing Titanium Silver brushed aluminum finish, matte graphite housing, three-angle product views, and UI layout.</p>
-                        </div>
-                        <div style="display:flex;gap:10px;margin-top:16px;">
-                            <a href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" download class="button button--primary" style="flex:1;text-align:center;" data-vi="Tải Catalogue (PDF)">Download PDF</a>
-                            <a href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" target="_blank" rel="noopener" class="button" style="text-align:center;" data-vi="Xem Trực Tiếp">Open in Tab</a>
-                        </div>
-                    </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--hm-line);">
+                    <a href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" class="hm-btn-primary" style="flex:1;" data-vi="Tải gói SD Tools (.zip · 3.1 KB)">Download SD Tools (.zip · 3.1 KB)</a>
+                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" class="hm-btn-ghost" data-vi="Xem hướng dẫn PDF">View PDF Guide</a>
                 </div>
-            </div>
+            </section>
         </div>
-    </div>
-</div>
 
-<div class="halo-block subscribe" data-halo-load="animation">
-    <div class="container container-1600">
-        <div class="content d-block-mb d-flex a-i-center j-c-between b-r-20 p-60 p-40-20-tb p-30-10-mb bg-global">
-            <div class="content-left">
-                <h3 class="m-t-0 m-b-16 m-b-12-tb m-b-8-mb o-h">
-                    <span class="title color-custom-white d-inline-block halo-fadeInUp">Be the first to know</span>
-                </h3>
-                <p class="desc-small color-custom-white l-h-b l-h-larger-tb l-h-large-mb m-0 o-h">
-                    <span class="d-inline-block halo-fadeInUp">Get launch notifications for TYVOR Edu DIY Kit, TYVOR Pro Gamepad, TYVOR Tab 7, and TYVOR GCS 10.</span>
-                </p>
+        <!-- Row 2: Unified Hardware & Firmware Datasheet Table -->
+        <section class="dl-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+                <div>
+                    <h2 class="dl-panel-title" data-vi="Kho tải Firmware, Công cụ SD &amp; Tài liệu PDF">Firmware binaries, SD tools &amp; PDF manuals</h2>
+                    <p class="dl-panel-sub" style="margin-bottom:0;" data-vi="Tất cả bản dựng chính thức đều kèm sẵn bootloader 32 KiB tại địa chỉ 0x08000000 và mã kiểm tra SHA256.">All official builds include the 32 KiB bootloader at 0x08000000 with verified SHA256 checksums.</p>
+                </div>
+                <div class="dl-tabs" style="margin-bottom:0;border-bottom:0;padding-bottom:0;" role="tablist">
+                    <button type="button" class="dl-tab is-active" data-fw-tab="v1" data-vi="TYVOR V1 &amp; Edu Kit">TYVOR V1 &amp; Edu Kit</button>
+                    <button type="button" class="dl-tab" data-fw-tab="docs" data-vi="Tài liệu PDF (2)">PDF Manuals (2)</button>
+                    <button type="button" class="dl-tab" data-fw-tab="next" data-vi="SaolaLink V2 / Roadmap">SaolaLink V2 / Roadmap</button>
+                </div>
             </div>
-            <div class="content-right m-t-20-mb o-h">
-                <form action="/subscribe.php" class="form form-newsletter m-0 halo-fadeInUp" data-halo-animate="2" method="post">
-                    <fieldset class="form-fieldset">
-                        <div class="form-field m-0">
-                            <label class="form-label is-srOnly" for="nl_email">Email Address</label>
-                            <div class="wrap pos-relative">
-                                <input autocomplete="email" class="form-input input-newsletter b-r-40" id="nl_email" name="nl_email" placeholder="Your email address" required="" type="email" value=""/>
-                                <input class="button button--secondary button-newsletter f-bold b-none b-r-40 pos-absolute" type="submit" value="Subscribe"/>
-                            </div>
-                        </div>
-                    </fieldset>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
 
-<footer class="footer" data-halo-load="animation" role="contentinfo">
-    <h2 class="footer-title-sr-only">Footer Start</h2>
-    <div class="container container-1600">
-        <section class="footer-info">
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-categories">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">TYVOR LINEUP</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-v1-base/"><span>TYVOR V1 (Base)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-edu-diy-kit/"><span>TYVOR Edu DIY Kit</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-pro-gamepad/"><span>TYVOR Pro (Gamepad)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-tab-7/"><span>TYVOR Tab 7 (Android)</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-gcs-10/"><span>TYVOR GCS 10 (10" GCS)</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-webPages">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">TECHNOLOGY</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/tyvor-v1/"><span>TYVOR V1 Deep Dive</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/edgetx-elrs/"><span>1W ELRS &amp; SaolaLink PCBs</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/download/"><span>Download Center</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/support/"><span>Support &amp; ODM/OEM</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/about-us/"><span>About Saolatek</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-webPages">
-                <p class="footer-info-heading footer-info-heading--toggle f-bold f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">SUPPORT</span>
-                </p>
-                <ul class="footer-info-list">
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/contact-us/"><span>Contact Us</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/warranty-policy/"><span>Warranty Policy</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/privacy-policy/"><span>Privacy Policy</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/edgetx-faq/"><span>EdgeTX &amp; 1W ELRS FAQ</span></a></li>
-                    <li class="o-h"><a class="link-line d-inline-block halo-fadeInUp" href="/sitemap.php"><span>Sitemap</span></a></li>
-                </ul>
-            </article>
-            <article class="footer-info-col footer-info-col--small" data-section-type="footer-social">
-                <p class="footer-info-heading p-0 f-bold m-b-16 f-size-small-mb o-h">
-                    <span class="d-inline-block halo-fadeInUp">OFFICIAL BROCHURES</span>
-                </p>
-                <div class="footer-doc-links">
-                    <a class="footer-doc-btn" href="/assets/tyvor/downloads/TYVOR-V1-Brochure-Saolatek.pdf" download>
-                        <span>&#128196; TYVOR V1 Brochure (PDF)</span>
-                    </a>
-                    <a class="footer-doc-btn" href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" download>
-                        <span>&#128216; TYVOR V1 Catalogue V3 (PDF)</span>
-                    </a>
+            <!-- Tab: TYVOR V1 Firmware & SD Tools -->
+            <div class="dl-tab-pane is-active" data-fw-pane="v1">
+                <div class="dl-table-wrap">
+                    <table class="dl-table">
+                        <thead>
+                            <tr>
+                                <th data-vi="Gói phần mềm">Package</th>
+                                <th data-vi="Phiên bản / Trạng thái">Version / Status</th>
+                                <th data-vi="Dung lượng">Size</th>
+                                <th>SHA256</th>
+                                <th data-vi="Tải về">Download</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong data-vi="TYVOR V1 Firmware — Bản Mới Nhất">TYVOR V1 Firmware — Latest Release</strong>
+                                    <div class="dl-mono">tyvor-v1-saolalinkv1-latest.bin · EdgeTX 3.0.0 · 0x08000000</div>
+                                </td>
+                                <td><span class="dl-mono" style="color:#059669;font-weight:600;" data-vi="Mới nhất · 2026-12-18">Latest · 2026-12-18</span></td>
+                                <td class="dl-mono">496.3 KB</td>
+                                <td>
+                                    <button type="button" class="dl-copy-btn" data-copy="5ec6077f5f1d5314" title="Copy SHA256">5ec6077f... Copy</button>
+                                </td>
+                                <td>
+                                    <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin" download="tyvor-v1-saolalinkv1-latest.bin" class="hm-btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải .bin">Download .bin</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong data-vi="TYVOR V1 Firmware — Bản Ổn Định (53/53 PASS)">TYVOR V1 Firmware — Verified Stable (53/53 PASS)</strong>
+                                    <div class="dl-mono">tyvor-v1-stable-20261029-firmware.bin · 0x08000000</div>
+                                </td>
+                                <td><span class="dl-mono" style="color:var(--hm-signal);font-weight:600;" data-vi="Ổn định · 2026-10-29">Stable · 2026-10-29</span></td>
+                                <td class="dl-mono">500.5 KB</td>
+                                <td>
+                                    <button type="button" class="dl-copy-btn" data-copy="a5c828f886c1fbea" title="Copy SHA256">a5c828f8... Copy</button>
+                                </td>
+                                <td>
+                                    <a href="/assets/tyvor/firmware/tyvor-v1-stable-20261029-firmware.bin" download="tyvor-v1-stable-20261029-firmware.bin" class="hm-btn-ghost" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải .bin">Download .bin</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong data-vi="TYVOR V1 Bootloader riêng (saolalinkv1)">TYVOR V1 Standalone Bootloader (saolalinkv1)</strong>
+                                    <div class="dl-mono">tyvor-v1-saolalinkv1-bootloader.bin · 32 KiB · 0x08000000</div>
+                                </td>
+                                <td class="dl-mono" data-vi="Khôi phục DFU">DFU Recovery</td>
+                                <td class="dl-mono">31.5 KB</td>
+                                <td>
+                                    <button type="button" class="dl-copy-btn" data-copy="5c4241442ba70be9" title="Copy SHA256">5c424144... Copy</button>
+                                </td>
+                                <td>
+                                    <a href="/assets/tyvor/firmware/tyvor-v1-saolalinkv1-bootloader.bin" download="tyvor-v1-saolalinkv1-bootloader.bin" class="hm-btn-ghost" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải .bin">Download .bin</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong data-vi="Gói công cụ Lua cho thẻ nhớ MicroSD">MicroSD Lua Tool Pack (ELRS_Finder &amp; FieldNotes)</strong>
+                                    <div class="dl-mono">tyvor-v1-sd-tools.zip · SCRIPTS/TOOLS/</div>
+                                </td>
+                                <td class="dl-mono" data-vi="Thẻ MicroSD FAT32">MicroSD FAT32</td>
+                                <td class="dl-mono">3.1 KB</td>
+                                <td class="dl-mono">ZIP</td>
+                                <td>
+                                    <a href="/assets/tyvor/firmware/tyvor-v1-sd-tools.zip" download="tyvor-v1-sd-tools.zip" class="hm-btn-ghost" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải .zip">Download .zip</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="footer-saolatek-badge">
-                    <strong>Saolatek Co., Ltd.</strong> · Saigon Hi-Tech Park (SHTP)<br/>
-                    +84 586 721 021 · <a href="mailto:contact@saolatek.vn" style="text-decoration:underline;">contact@saolatek.vn</a>
+            </div>
+
+            <!-- Tab: Official PDF Manuals -->
+            <div class="dl-tab-pane" data-fw-pane="docs">
+                <div class="dl-table-wrap">
+                    <table class="dl-table">
+                        <thead>
+                            <tr>
+                                <th data-vi="Tài liệu chính thức">Document</th>
+                                <th data-vi="Nội dung chính">Scope</th>
+                                <th data-vi="Định dạng">Format</th>
+                                <th data-vi="Thao tác">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong data-vi="Hướng dẫn nhanh &amp; Thông số kỹ thuật TYVOR V1 (Rev 1.0)">TYVOR V1 Quick Start Guide &amp; Specifications (Rev 1.0)</strong>
+                                    <div class="dl-mono">TYVOR_V1_Quick_Start_Guide.pdf</div>
+                                </td>
+                                <td style="font-size:13px;color:var(--hm-ink-secondary);" data-vi="Sơ đồ 19 điểm điều khiển, bảng 12 kênh mặc định, Bind ELRS, Calibrate Gimbal &amp; Simulator.">19-point control layout, 12-channel map, ELRS binding, gimbal calibration, and PC simulator.</td>
+                                <td class="dl-mono">PDF · 6 pages</td>
+                                <td style="white-space:nowrap;">
+                                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="hm-btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải PDF">Download</a>
+                                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" target="_blank" rel="noopener" class="hm-btn-ghost" style="height:32px;padding:0 10px;font-size:12.5px;" data-vi="Xem">View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong data-vi="Catalogue thiết kế công nghiệp TYVOR V1 V3">TYVOR V1 Product Catalogue V3</strong>
+                                    <div class="dl-mono">TYVOR-V1-Product-Catalogue-V3.pdf</div>
+                                </td>
+                                <td style="font-size:13px;color:var(--hm-ink-secondary);" data-vi="Hoàn thiện vỏ nhôm phay Bạc Titan, thân graphite nhám, góc nhìn sản phẩm &amp; hệ sinh thái Saolatek.">Titanium Silver brushed aluminum finish, three-angle product views, and Saolatek UAV ecosystem.</td>
+                                <td class="dl-mono">PDF · 8 pages · 7.0 MB</td>
+                                <td style="white-space:nowrap;">
+                                    <a href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" download class="hm-btn-ghost" style="height:32px;padding:0 12px;font-size:12.5px;" data-vi="Tải PDF">Download</a>
+                                    <a href="/assets/tyvor/downloads/TYVOR-V1-Product-Catalogue-V3.pdf" target="_blank" rel="noopener" class="hm-btn-ghost" style="height:32px;padding:0 10px;font-size:12.5px;" data-vi="Xem">View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </article>
+            </div>
+
+            <!-- Tab: Next-Gen Hardware Roadmap -->
+            <div class="dl-tab-pane" data-fw-pane="next">
+                <div class="dl-table-wrap">
+                    <table class="dl-table">
+                        <thead>
+                            <tr>
+                                <th data-vi="Dòng phần cứng">Hardware Line</th>
+                                <th data-vi="Nền tảng mạch">Core PCB</th>
+                                <th data-vi="Trạng thái Firmware">Firmware Status</th>
+                                <th data-vi="Liên kết">Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TYVOR Pro (Gamepad)</strong></td>
+                                <td class="dl-mono">SaolaLink V2 (56.0 × 57.1 mm)</td>
+                                <td class="dl-mono" data-vi="Đang kiểm thử nội bộ (EdgeTX 3.x)">Internal R&amp;D validation (EdgeTX 3.x)</td>
+                                <td><a href="/edgetx-elrs/" class="hm-btn-ghost" style="height:30px;padding:0 10px;font-size:12px;" data-vi="Xem kiến trúc">Inspect PCB</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TYVOR Tab 7 / GCS 10</strong></td>
+                                <td class="dl-mono">Dual-Domain RC + Android/Linux</td>
+                                <td class="dl-mono" data-vi="Cấp theo dự án doanh nghiệp / OEM">Enterprise / OEM release channel</td>
+                                <td><a href="/contact-us/" class="hm-btn-ghost" style="height:30px;padding:0 10px;font-size:12px;" data-vi="Liên hệ kỹ thuật">Contact team</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </section>
-        <div class="footer-copyright d-flex d-block-mb j-c-between a-i-center c-gap-20">
-            <p class="powered-by d-flex a-i-center center-mb">
-                <span class="d-inline-block v-a-middle">
-                    Copyright &copy; 2026 TYVOR by Saolatek Co., Ltd. (Công ty TNHH Saolatek). Made in Vietnam &middot; Saigon Hi-Tech Park. All rights reserved.
-                </span>
-            </p>
-            <div style="display:flex;align-items:center;gap:14px;">
-                <a href="https://saolatek.vn" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;opacity:0.9;">saolatek.vn</a>
+    </div>
+
+    <script>
+        (function () {
+            function bindTabs(btnAttr, paneAttr) {
+                const btns = document.querySelectorAll('[' + btnAttr + ']');
+                const panes = document.querySelectorAll('[' + paneAttr + ']');
+                btns.forEach(b => {
+                    b.addEventListener('click', () => {
+                        const key = b.getAttribute(btnAttr);
+                        btns.forEach(x => x.classList.toggle('is-active', x === b));
+                        panes.forEach(p => p.classList.toggle('is-active', p.getAttribute(paneAttr) === key));
+                    });
+                });
+            }
+            bindTabs('data-guide-tab', 'data-guide-pane');
+            bindTabs('data-fw-tab', 'data-fw-pane');
+
+            document.querySelectorAll('[data-copy]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.getAttribute('data-copy');
+                    if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+                    const old = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => { btn.textContent = old; }, 1400);
+                });
+            });
+        })();
+    </script>
+</div>
+
+<!-- Minimal Industrial Footer -->
+<footer class="hm-footer" role="contentinfo">
+    <div class="hm-container">
+        <div class="hm-footer-grid">
+            <div>
+                <img src="/assets/tyvor/logo-header-white.png" alt="TYVOR by Saolatek" style="height:28px;width:auto;margin-bottom:14px;"/>
+                <p style="margin:0 0 10px;font-size:13.5px;max-width:340px;" data-vi="Thương hiệu tay điều khiển UAV &amp; trạm mặt đất phát triển tại Khu Công nghệ cao TP.HCM bởi Công ty TNHH Saolatek.">UAV remote controllers and Ground Control Stations engineered at Saigon Hi-Tech Park by Saolatek Co., Ltd.</p>
+                <p style="margin:0;font-family:var(--hm-font-mono);font-size:12px;">+84 586 721 021 · contact@saolatek.vn</p>
             </div>
+            <div class="hm-footer-col">
+                <h4 data-vi="Sản phẩm">Lineup</h4>
+                <ul>
+                    <li><a href="/tyvor-v1-base/">TYVOR V1 (Base)</a></li>
+                    <li><a href="/tyvor-edu-diy-kit/">TYVOR Edu DIY Kit</a></li>
+                    <li><a href="/tyvor-pro-gamepad/">TYVOR Pro Gamepad</a></li>
+                    <li><a href="/tyvor-tab-7/">TYVOR Tab 7</a></li>
+                    <li><a href="/tyvor-gcs-10/">TYVOR GCS 10</a></li>
+                </ul>
+            </div>
+            <div class="hm-footer-col">
+                <h4 data-vi="Kỹ thuật">Engineering</h4>
+                <ul>
+                    <li><a href="/tyvor-v1/" data-vi="Chi tiết TYVOR V1">TYVOR V1 Deep Dive</a></li>
+                    <li><a href="/edgetx-elrs/" data-vi="1W ELRS &amp; Mạch SaolaLink">1W ELRS &amp; SaolaLink PCBs</a></li>
+                    <li><a href="/download/" data-vi="Trung tâm tải về">Download Center</a></li>
+                    <li><a href="/edgetx-faq/" data-vi="Hỏi đáp EdgeTX &amp; ELRS">EdgeTX &amp; ELRS FAQ</a></li>
+                </ul>
+            </div>
+            <div class="hm-footer-col">
+                <h4 data-vi="Công ty">Company</h4>
+                <ul>
+                    <li><a href="/about-us/" data-vi="Về Saolatek">About Saolatek</a></li>
+                    <li><a href="/support/" data-vi="Hỗ trợ &amp; ODM/OEM">Support &amp; ODM/OEM</a></li>
+                    <li><a href="/warranty-policy/" data-vi="Chính sách bảo hành">Warranty Policy</a></li>
+                    <li><a href="/privacy-policy/" data-vi="Chính sách bảo mật">Privacy Policy</a></li>
+                    <li><a href="/contact-us/" data-vi="Liên hệ">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="hm-footer-bottom">
+            <span>© 2026 TYVOR by Saolatek Co., Ltd.</span>
+            <span>Saigon Hi-Tech Park (SHTP), Ho Chi Minh City, Vietnam</span>
         </div>
     </div>
 </footer>

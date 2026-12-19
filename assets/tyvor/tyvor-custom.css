@@ -1,3 +1,6 @@
+/* hallmark: industrial-technical | target: sitewide | mode: redesign */
+@import url('./tyvor-tokens.css');
+
 /* TYVOR by Saolatek — Custom Polish Layer on top of Halo Theme */
 
 /* CRITICAL: Ensure Halo animation classes never stay stuck at opacity: 0 */
@@ -644,11 +647,47 @@ header.header {
 
     header.header .halo-bottomHeader.is-mobile-open {
         display: block !important;
-        background: #16181d !important;
+        position: relative !important;
+        z-index: 950 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        background: var(--hm-obsidian) !important;
         border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-        padding: 10px 16px 16px !important;
+        padding: 10px 14px 16px !important;
         max-height: 75vh;
         overflow-y: auto;
+    }
+
+    header.header .halo-bottomHeader.is-mobile-open > .container {
+        display: block !important;
+        padding: 0 !important;
+    }
+
+    header.header .halo-bottomHeader.is-mobile-open .navPages-container {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        background: transparent !important;
+    }
+
+    header.header .halo-bottomHeader.is-mobile-open .navPages {
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+
+    header.header .halo-bottomHeader.is-mobile-open .bottomHeader-right {
+        display: none !important;
+    }
+
+    header.header .halo-bottomHeader.is-mobile-open .navPages-action svg {
+        fill: #ffffff !important;
+        stroke: #ffffff !important;
     }
 
     header.header .halo-bottomHeader.is-mobile-open .navPages-list {
@@ -1939,5 +1978,998 @@ header.header {
 @media (max-width: 720px) {
     .tyvor-qv-card {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   HALLMARK INDUSTRIAL TECHNICAL SYSTEM — SITEWIDE (ALL 26 PAGES)
+   ========================================================================== */
+
+/* Header & Footer Obsidian Alignment */
+header.header,
+header.header .halo-topHeader,
+header.header .halo-middleHeader {
+    background: var(--hm-obsidian) !important;
+    border-bottom: 1px solid var(--hm-obsidian-line) !important;
+}
+
+header.header .tyvor-unified-nav .navPages-action {
+    font-family: var(--hm-font-sans) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 500 !important;
+    border-radius: var(--hm-radius-sm) !important;
+}
+
+header.header .tyvor-unified-nav .navPages-action.activePage::after {
+    border-radius: 0 !important;
+    height: 2px !important;
+}
+
+header.header .topHeader-item.right .navUser-item--cart .navUser-action {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-accent) !important;
+}
+
+header.header .topHeader-item.right .navUser-item--cart .navUser-action:hover {
+    background: var(--hm-accent-hover) !important;
+}
+
+.tyvor-lang-switch,
+.tyvor-lang-switch--mobile {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-obsidian-2) !important;
+    border-color: var(--hm-obsidian-line) !important;
+}
+
+.tyvor-lang-btn {
+    border-radius: 3px !important;
+    font-family: var(--hm-font-mono) !important;
+}
+
+/* 3D Hero Stage — Industrial Technical Obsidian Reskin */
+.tyvor-3d-story {
+    background: var(--hm-obsidian) !important;
+    border-bottom: 1px solid var(--hm-obsidian-line) !important;
+}
+
+.tyvor-3d-sticky::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) !important;
+    background-size: 48px 48px !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+}
+
+.tyvor-3d-eyebrow {
+    font-family: var(--hm-font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--hm-obsidian-muted) !important;
+}
+
+.tyvor-3d-eyebrow::before {
+    display: none !important;
+}
+
+.tyvor-3d-drag-hint {
+    font-family: var(--hm-font-mono) !important;
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-obsidian-2) !important;
+    border-color: var(--hm-obsidian-line) !important;
+    color: var(--hm-obsidian-muted) !important;
+}
+
+.tyvor-3d-btn {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-obsidian-2) !important;
+    border-color: var(--hm-obsidian-line) !important;
+    color: var(--hm-obsidian-ink) !important;
+    letter-spacing: 0 !important;
+    font-weight: 500 !important;
+}
+
+.tyvor-3d-btn:hover,
+.tyvor-3d-btn.is-active {
+    background: var(--hm-accent) !important;
+    border-color: var(--hm-accent) !important;
+}
+
+.tyvor-3d-hud {
+    background: var(--hm-obsidian-2) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--hm-obsidian-line) !important;
+    border-radius: var(--hm-radius-md) !important;
+    box-shadow: none !important;
+}
+
+.tyvor-3d-tag {
+    font-family: var(--hm-font-mono) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--hm-obsidian-muted) !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+.tyvor-3d-media-banner {
+    border-radius: var(--hm-radius-sm) !important;
+    border: 1px solid var(--hm-obsidian-line) !important;
+    box-shadow: none !important;
+    background: var(--hm-obsidian) !important;
+}
+
+.tyvor-3d-title {
+    font-family: var(--hm-font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--hm-obsidian-ink) !important;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.tyvor-3d-desc {
+    color: var(--hm-obsidian-muted) !important;
+}
+
+.tyvor-3d-specs {
+    border-top-color: var(--hm-obsidian-line) !important;
+}
+
+.tyvor-3d-spec {
+    border-left: 1px solid var(--hm-obsidian-line) !important;
+}
+
+.tyvor-3d-spec span {
+    font-family: var(--hm-font-mono) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--hm-obsidian-muted) !important;
+}
+
+.tyvor-3d-spec strong {
+    font-family: var(--hm-font-mono) !important;
+    color: var(--hm-obsidian-ink) !important;
+}
+
+.tyvor-3d-cta {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-accent) !important;
+}
+
+.tyvor-3d-cta:hover {
+    background: var(--hm-accent-hover) !important;
+}
+
+.tyvor-3d-pill {
+    border-radius: var(--hm-radius-sm) !important;
+    font-family: var(--hm-font-mono) !important;
+    letter-spacing: 0 !important;
+    font-weight: 500 !important;
+    background: var(--hm-obsidian-2) !important;
+    border: 1px solid var(--hm-obsidian-line) !important;
+    color: var(--hm-obsidian-muted) !important;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.tyvor-3d-pill:hover {
+    color: var(--hm-obsidian-ink) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.tyvor-3d-pill.is-active {
+    background: var(--hm-obsidian-ink) !important;
+    border-color: var(--hm-obsidian-ink) !important;
+    color: var(--hm-obsidian) !important;
+}
+
+.tyvor-3d-zoom-bar {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-obsidian-2) !important;
+    border: 1px solid var(--hm-obsidian-line) !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+/* Sitewide Subpage Harmonization (Paper Canvas + 1px Hairline Datasheet Cards) */
+.body,
+.page,
+.tyvor-page-wrap {
+    background: var(--hm-paper) !important;
+}
+
+.tyvor-hero-banner,
+.tyvor-hero-band {
+    background: var(--hm-obsidian) !important;
+    border-radius: var(--hm-radius-md) !important;
+    border: 1px solid var(--hm-obsidian-line) !important;
+    box-shadow: none !important;
+    padding: clamp(20px, 2.6vw, 32px) clamp(20px, 3vw, 36px) !important;
+    margin-bottom: 24px !important;
+}
+
+.tyvor-hero-band img {
+    max-height: 240px !important;
+    border-radius: var(--hm-radius-sm) !important;
+}
+
+.tyvor-section-card {
+    background: var(--hm-surface) !important;
+    border: 1px solid var(--hm-line) !important;
+    border-radius: var(--hm-radius-md) !important;
+    box-shadow: none !important;
+}
+
+.tyvor-download-card {
+    background: var(--hm-surface) !important;
+    border: 1px solid var(--hm-line) !important;
+    border-radius: var(--hm-radius-md) !important;
+    box-shadow: none !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+.tyvor-download-card:hover {
+    border-color: var(--hm-line-strong) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.tyvor-status-pill {
+    font-family: var(--hm-font-mono) !important;
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-surface-alt) !important;
+    color: var(--hm-ink) !important;
+    border: 1px solid var(--hm-line) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.tyvor-spec-table {
+    border-top: 1px solid var(--hm-ink) !important;
+}
+
+.tyvor-spec-table th {
+    font-family: var(--hm-font-mono) !important;
+    font-size: 12.5px !important;
+    color: var(--hm-ink-muted) !important;
+    background: var(--hm-paper) !important;
+    border-bottom: 1px solid var(--hm-line) !important;
+}
+
+.tyvor-spec-table td {
+    border-bottom: 1px solid var(--hm-line) !important;
+    color: var(--hm-ink) !important;
+}
+
+.button--primary {
+    border-radius: var(--hm-radius-sm) !important;
+    background: var(--hm-accent) !important;
+    border-color: var(--hm-accent) !important;
+}
+
+.button--primary:hover {
+    background: var(--hm-accent-hover) !important;
+    border-color: var(--hm-accent-hover) !important;
+}
+
+/* Hallmark Architectural Homepage Modules (.hm-*) */
+.hm-container {
+    width: 100%;
+    max-width: var(--hm-max-w);
+    margin: 0 auto;
+    padding-inline: var(--hm-pad-x);
+}
+
+.hm-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid var(--hm-accent);
+    border-radius: var(--hm-radius-sm);
+    background: var(--hm-accent);
+    color: var(--hm-accent-ink) !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.hm-btn-primary:hover {
+    background: var(--hm-accent-hover);
+    border-color: var(--hm-accent-hover);
+}
+
+.hm-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--hm-line-strong);
+    border-radius: var(--hm-radius-sm);
+    background: transparent;
+    color: var(--hm-ink) !important;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.hm-btn-ghost:hover {
+    background: var(--hm-surface-alt);
+    border-color: var(--hm-ink);
+}
+
+.hm-section {
+    padding-block: clamp(48px, 6vw, 84px);
+    border-bottom: 1px solid var(--hm-line);
+    background: var(--hm-paper);
+}
+
+.hm-section--white {
+    background: var(--hm-surface);
+}
+
+.hm-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--hm-line);
+    flex-wrap: wrap;
+}
+
+.hm-section-title {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--hm-ink);
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.hm-section-lead {
+    margin: 8px 0 0;
+    max-width: 620px;
+    font-size: 15px;
+    color: var(--hm-ink-secondary);
+}
+
+.hm-lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hm-line);
+    border-left: 1px solid var(--hm-line);
+    background: var(--hm-surface);
+}
+
+.hm-prod-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--hm-line);
+    border-bottom: 1px solid var(--hm-line);
+    padding: 22px;
+    background: var(--hm-surface);
+    transition: background-color 0.16s ease;
+}
+
+.hm-prod-cell:hover {
+    background: var(--hm-paper);
+}
+
+.hm-prod-cell--featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.hm-prod-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--hm-paper);
+    border: 1px solid var(--hm-line);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.hm-prod-cell--featured .hm-prod-media {
+    margin-bottom: 0;
+    aspect-ratio: 16 / 11;
+}
+
+.hm-prod-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+}
+
+.hm-prod-cell:hover .hm-prod-media img {
+    transform: scale(1.025);
+}
+
+.hm-prod-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+    color: var(--hm-ink-muted);
+    margin-bottom: 8px;
+}
+
+.hm-prod-status {
+    color: var(--hm-accent);
+    font-weight: 600;
+}
+
+.hm-prod-status--muted {
+    color: var(--hm-ink-muted);
+    font-weight: 500;
+}
+
+.hm-prod-name {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--hm-ink);
+}
+
+.hm-prod-cell--featured .hm-prod-name {
+    font-size: clamp(22px, 2.2vw, 28px);
+}
+
+.hm-prod-desc {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--hm-ink-secondary);
+}
+
+.hm-prod-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    padding: 12px 0;
+    margin: 0 0 16px;
+    border-top: 1px solid var(--hm-line);
+    border-bottom: 1px solid var(--hm-line);
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+}
+
+.hm-prod-specs dt {
+    color: var(--hm-ink-muted);
+    font-size: 11px;
+}
+
+.hm-prod-specs dd {
+    margin: 2px 0 0;
+    color: var(--hm-ink);
+    font-weight: 600;
+}
+
+.hm-prod-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hm-eng-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.hm-pcb-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--hm-line);
+    border: 1px solid var(--hm-line);
+}
+
+.hm-pcb-frame {
+    background: var(--hm-obsidian);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.hm-pcb-frame--wide {
+    grid-column: span 2;
+}
+
+.hm-pcb-frame img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.hm-pcb-frame--wide img {
+    aspect-ratio: 22 / 10;
+}
+
+.hm-pcb-cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+    color: var(--hm-obsidian-muted);
+}
+
+.hm-datasheet {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--hm-ink);
+    background: var(--hm-surface);
+}
+
+.hm-datasheet th,
+.hm-datasheet td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--hm-line);
+    text-align: left;
+    vertical-align: top;
+    font-size: 13.5px;
+}
+
+.hm-datasheet th {
+    width: 42%;
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--hm-ink-muted);
+}
+
+.hm-datasheet td {
+    font-family: var(--hm-font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--hm-ink);
+}
+
+.hm-eng-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.hm-action-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--hm-line);
+    background: var(--hm-surface);
+}
+
+.hm-action-col {
+    padding: 26px 24px;
+    border-right: 1px solid var(--hm-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hm-action-col:last-child {
+    border-right: 0;
+}
+
+.hm-action-num {
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+    color: var(--hm-ink-muted);
+}
+
+.hm-action-col h3 {
+    margin: 6px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--hm-ink);
+}
+
+.hm-action-col p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--hm-ink-secondary);
+}
+
+.hm-footer {
+    background: var(--hm-obsidian);
+    color: var(--hm-obsidian-muted);
+    padding: 56px 0 32px;
+}
+
+.hm-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--hm-obsidian-line);
+}
+
+.hm-footer-col h4 {
+    margin: 0 0 12px;
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--hm-obsidian-ink);
+}
+
+.hm-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hm-footer-col a {
+    font-size: 13.5px;
+    color: var(--hm-obsidian-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.hm-footer-col a:hover {
+    color: var(--hm-obsidian-ink);
+}
+
+.hm-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 22px;
+    font-family: var(--hm-font-mono);
+    font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+    .hm-lineup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hm-prod-cell--featured {
+        grid-column: span 2;
+        grid-template-columns: 1fr;
+    }
+
+    .hm-eng-grid,
+    .hm-action-strip,
+    .hm-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hm-action-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--hm-line);
+    }
+
+    .hm-action-col:last-child {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .hm-lineup-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hm-prod-cell--featured {
+        grid-column: span 1;
+    }
+
+    .hm-pcb-board {
+        grid-template-columns: 1fr;
+    }
+
+    .hm-pcb-frame--wide {
+        grid-column: span 1;
+    }
+}
+
+/* ==========================================================================
+   ALL-PHONE AUTO-SCALING MOBILE OPTIMIZATION (320px – 768px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    header.header .halo-middleHeader > .container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding-inline: 12px !important;
+        min-height: 52px !important;
+    }
+
+    header.header .halo-middleHeader .middleHeader-item--left {
+        min-width: 0 !important;
+        gap: 6px !important;
+    }
+
+    header.header .halo-middleHeader .header-logo__link {
+        margin-left: 4px !important;
+    }
+
+    header.header .halo-middleHeader .header-logo__link img {
+        height: clamp(22px, 6vw, 30px) !important;
+        width: auto !important;
+    }
+
+    header.header .halo-middleHeader .middleHeader-item--right {
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+    }
+
+    header.header .halo-middleHeader .navUser-action {
+        padding: 6px !important;
+        color: #ffffff !important;
+    }
+
+    header.header .halo-middleHeader .navUser-action .icon {
+        width: 18px !important;
+        height: 18px !important;
+        fill: #ffffff !important;
+        color: #ffffff !important;
+    }
+
+    header.header .mobileMenu-toggle {
+        width: 34px !important;
+        height: 34px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Fluid 3D Hero auto-fit for all smartphones */
+    .tyvor-3d-story {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .tyvor-3d-topbar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        padding: 10px 14px 4px !important;
+    }
+
+    .tyvor-3d-eyebrow {
+        font-size: 11px !important;
+        white-space: normal !important;
+        line-height: 1.3 !important;
+    }
+
+    .tyvor-3d-topbar-actions {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+    }
+
+    .tyvor-3d-stage {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto !important;
+        padding: 4px 14px 10px !important;
+        gap: 12px !important;
+        overflow: visible !important;
+    }
+
+    .tyvor-3d-canvas-wrap {
+        order: -1 !important;
+        height: clamp(270px, 42vh, 360px) !important;
+        min-height: 270px !important;
+    }
+
+    .tyvor-3d-zoom-bar {
+        right: 8px !important;
+        bottom: 8px !important;
+        padding: 2px !important;
+    }
+
+    .tyvor-3d-zoom-btn {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 14px !important;
+    }
+
+    .tyvor-3d-zoom-pct {
+        min-width: 38px !important;
+        font-size: 10.5px !important;
+    }
+
+    .tyvor-3d-hud {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 14px !important;
+        gap: 10px !important;
+    }
+
+    .tyvor-3d-media-banner {
+        height: clamp(92px, 24vw, 130px) !important;
+    }
+
+    .tyvor-3d-title {
+        font-size: clamp(17px, 5vw, 21px) !important;
+    }
+
+    .tyvor-3d-desc {
+        font-size: 13px !important;
+    }
+
+    .tyvor-3d-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px 10px !important;
+    }
+
+    .tyvor-3d-hud-foot {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .tyvor-3d-cta {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+    }
+
+    /* Swipeable single-row hardware tabs on mobile */
+    .tyvor-3d-bottombar {
+        padding: 0 14px 14px !important;
+    }
+
+    .tyvor-3d-chapters {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding-bottom: 2px !important;
+    }
+
+    .tyvor-3d-chapters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tyvor-3d-pill {
+        flex: 0 0 auto !important;
+        font-size: 11px !important;
+        padding: 6px 11px !important;
+    }
+
+    /* Subpage containers, headings & cards auto-scale to phone width */
+    .container,
+    .container-1600 {
+        padding-inline: 14px !important;
+    }
+
+    .tyvor-section-card {
+        padding: 16px 14px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .tyvor-hero-band {
+        padding: 18px 16px !important;
+        gap: 16px !important;
+    }
+
+    .tyvor-hero-band h1,
+    .page-heading {
+        font-size: clamp(22px, 6.2vw, 28px) !important;
+        line-height: 1.2 !important;
+    }
+
+    .tyvor-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .tyvor-kpi-card {
+        padding: 12px !important;
+    }
+
+    .tyvor-kpi-card .kpi-val {
+        font-size: clamp(16px, 4.5vw, 20px) !important;
+    }
+
+    .hm-prod-cell,
+    .hm-action-col,
+    .dl-panel {
+        padding: 16px 14px !important;
+    }
+
+    .hm-section-head {
+        margin-bottom: 20px !important;
+        padding-bottom: 16px !important;
+    }
+}
+
+@media (max-width: 540px) {
+    /* Stack datasheet & spec tables cleanly so long technical specs never clip on 320px-430px phones */
+    .tyvor-spec-table,
+    .tyvor-spec-table tbody,
+    .tyvor-spec-table tr,
+    .hm-datasheet,
+    .hm-datasheet tbody,
+    .hm-datasheet tr {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .tyvor-spec-table thead {
+        display: none !important;
+    }
+
+    .tyvor-spec-table tr,
+    .hm-datasheet tr {
+        padding: 8px 0 !important;
+        border-bottom: 1px solid var(--hm-line) !important;
+    }
+
+    .tyvor-spec-table th,
+    .tyvor-spec-table td,
+    .hm-datasheet th,
+    .hm-datasheet td {
+        display: block !important;
+        width: 100% !important;
+        padding: 3px 6px !important;
+        border-bottom: 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .tyvor-spec-table th,
+    .hm-datasheet th {
+        background: transparent !important;
+        font-size: 11px !important;
+        padding-bottom: 1px !important;
+    }
+
+    .hm-prod-specs {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hm-prod-foot > *,
+    .hm-eng-actions > * {
+        flex: 1 1 100% !important;
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .tyvor-kpi-grid,
+    .tyvor-3d-specs {
+        grid-template-columns: 1fr !important;
     }
 }
