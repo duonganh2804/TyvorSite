@@ -635,7 +635,31 @@
             v1Li.appendChild(subDiv);
         }
 
-        // Turn 'Download' nav item into a clean dropdown (WebDFU, MicroSD Tools, PDF Manuals, Knowledge Base) across all 26 pages
+        // Turn 'ELRS 1W & PCB' nav item into a clean dropdown (Overview + FAQ) across all 26 pages
+        const elrsLink = bottomNav.querySelector('a.navPages-action[href="/edgetx-elrs/"]');
+        if (elrsLink && !elrsLink.closest('.navPages-item').classList.contains('has-dropdown')) {
+            const elrsLi = elrsLink.closest('.navPages-item');
+            elrsLi.classList.add('has-dropdown');
+            elrsLink.classList.remove('no-subMenu');
+            elrsLink.classList.add('has-subMenu');
+            if (!elrsLink.querySelector('.navPages-action-moreIcon')) {
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'icon navPages-action-moreIcon';
+                iconSpan.setAttribute('aria-hidden', 'true');
+                iconSpan.innerHTML = '<svg><use xlink:href="#icon-chevron-down"></use></svg>';
+                elrsLink.appendChild(iconSpan);
+            }
+            const subDiv = document.createElement('div');
+            subDiv.className = 'navPage-subMenu navPage-subMenu-horizontal';
+            subDiv.innerHTML =
+                '<div class="container"><ul class="navPage-subMenu-list">' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/edgetx-elrs/"><span>1W ELRS &amp; SaolaLink PCBs</span></a></li>' +
+                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>FAQ</span></a></li>' +
+                '</ul></div>';
+            elrsLi.appendChild(subDiv);
+        }
+
+        // Turn 'Download' nav item into a clean dropdown (WebDFU, Firmware Files, PDF Manuals) across all 26 pages
         const dlLink = bottomNav.querySelector('a.navPages-action[href="/download/"]');
         if (dlLink && !dlLink.closest('.navPages-item').classList.contains('has-dropdown')) {
             const dlLi = dlLink.closest('.navPages-item');
@@ -656,7 +680,6 @@
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action tyvor-all-products" href="/flasher/"><span>Flash Firmware (WebDFU)</span></a></li>' +
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/"><span>TYVOR Firmware &amp; Files</span></a></li>' +
                 '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/download/#docs"><span>Manuals &amp; PDF Guides</span></a></li>' +
-                '<li class="navPage-subMenu-item-child"><a class="navPage-subMenu-action navPages-action" href="/edgetx-faq/"><span>Knowledge Base &amp; FAQ</span></a></li>' +
                 '</ul></div>';
             dlLi.appendChild(subDiv);
         }
