@@ -7,75 +7,95 @@
             id: 'tyvor-v1-base',
             sku: 'TVR-V1-BASE',
             name: 'TYVOR V1 (Base Edition) — 1W ExpressLRS 2.4 GHz Controller',
+            nameVi: 'TYVOR V1 (Bản Tiêu Chuẩn) — Tay Điều Khiển ExpressLRS 2.4 GHz 1W',
             shortName: 'TYVOR V1 (Base)',
             url: '/tyvor-v1-base/',
             category: 'Base Controller',
+            categoryVi: 'Tay cầm tiêu chuẩn',
             categoryUrl: '/base-controller/',
             status: 'Current Flagship · Request Quote',
+            statusVi: 'Chủ lực hiện tại · Yêu cầu báo giá',
             badge: 'Flagship · 1W ELRS',
             img: '/assets/tyvor/products/tyvor-v1-ti-1.jpg',
             hoverImg: '/assets/tyvor/products/tyvor-v1-ti-2.jpg',
-            summary: 'Our flagship palm-sized remote controller powered by the custom SaolaLink V1 PCB (60×50 mm) and integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 backlit LCD, Nano module bay, and dual 18650 USB-C QC3 charging.',
+            summary: 'Our flagship palm-sized remote controller powered by the custom SaolaLink V1 PCB (60×50 mm) and integrated 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 OLED (SSD1309), Nano module bay, and dual 18650 USB-C charging.',
+            summaryVi: 'Tay điều khiển cầm tay chủ lực trang bị bo mạch SaolaLink V1 (60×50 mm) tự chủ và mô-đun RF ExpressLRS 2.4 GHz 1W tích hợp, hệ điều hành EdgeTX, gimbal Hall 4 bạc đạn, màn hình OLED 128×64 (SSD1309), khay mô-đun Nano và sạc USB-C 2×18650.',
             keywords: 'tyvor v1 base flagship 1w 1000mw elrs expresslrs 2.4ghz edgetx hall gimbal titanium silver saolalink v1 pcb saolatek'
         },
         {
             id: 'tyvor-edu-diy-kit',
             sku: 'TVR-EDU-KIT',
             name: 'TYVOR Edu DIY Kit — Self-Assembly UAV Controller Kit',
+            nameVi: 'TYVOR Edu DIY Kit — Bộ Kit Tự Lắp Ráp Tay Điều Khiển UAV',
             shortName: 'TYVOR Edu DIY Kit',
             url: '/tyvor-edu-diy-kit/',
             category: 'Education DIY Kit',
+            categoryVi: 'Bộ kit giáo dục DIY',
             categoryUrl: '/education-kit/',
             status: 'Coming Soon · Pre-Order Inquiry',
+            statusVi: 'Sắp ra mắt · Đăng ký đặt trước',
             badge: 'Education DIY',
             img: '/assets/tyvor/products/tyvor-edu-kit-1.jpg',
             hoverImg: '/assets/tyvor/pcb/saolalink-v1-top.jpg',
             summary: 'Hands-on self-assembly educational RC kit with full TYVOR V1 Base specifications: SaolaLink V1 mainboard PCB, 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 LCD, Titanium Silver faceplate, orange grips, and assembly tools.',
+            summaryVi: 'Bộ kit giáo dục tự lắp ráp giữ nguyên cấu hình TYVOR V1 Base: bo mạch SaolaLink V1, mô-đun RF ExpressLRS 2.4 GHz 1W, EdgeTX OS, gimbal Hall 4 bạc đạn, màn hình 128×64, mặt Bạc Titan, đệm cam và đủ dụng cụ lắp ráp.',
             keywords: 'tyvor edu diy kit education self assembly stem university lab saolalink v1 1w elrs edgetx hall gimbal'
         },
         {
             id: 'tyvor-pro-gamepad',
             sku: 'TVR-PRO-GP',
             name: 'TYVOR Pro (Gamepad Edition) — Ergonomic 1W ELRS Controller',
+            nameVi: 'TYVOR Pro (Bản Gamepad) — Tay Điều Khiển 1W ELRS Công Thái Học',
             shortName: 'TYVOR Pro Gamepad',
             url: '/tyvor-pro-gamepad/',
             category: 'Pro Gamepad',
+            categoryVi: 'Tay cầm Pro Gamepad',
             categoryUrl: '/pro-gamepad/',
             status: 'In Development · Reserve Interest',
+            statusVi: 'Đang phát triển · Đăng ký sớm',
             badge: 'Pro · Gamepad',
             img: '/assets/tyvor/products/tyvor-pro-gamepad-1.jpg',
             hoverImg: '/assets/tyvor/pcb/saolalink-v2-top.jpg',
             summary: 'Compact gamepad-style pro controller built on the next-gen SaolaLink V2 PCB (56×57.1 mm) with integrated 1W ExpressLRS 2.4 GHz RF module, contoured ergonomic grips, brushed Titanium Silver trim, CNC Hall-effect gimbals, OLED telemetry, and EdgeTX.',
+            summaryVi: 'Tay điều khiển chuyên nghiệp dáng gamepad nhỏ gọn dùng bo mạch SaolaLink V2 (56×57.1 mm), tích hợp ExpressLRS 2.4 GHz 1W, tay cầm công thái học, mặt nhôm phay Bạc Titan, gimbal Hall CNC, màn OLED và EdgeTX.',
             keywords: 'tyvor pro gamepad ergonomic compact saolalink v2 pcb 1w elrs expresslrs edgetx hall gimbal fpv uav'
         },
         {
             id: 'tyvor-tab-7',
             sku: 'TVR-TAB-7',
             name: 'TYVOR Tab 7 — 7-Inch Android Integrated Smart Controller',
+            nameVi: 'TYVOR Tab 7 — Tay Điều Khiển Thông Minh Tích Hợp Android 7 Inch',
             shortName: 'TYVOR Tab 7 (Android 7")',
             url: '/tyvor-tab-7/',
             category: '7" Android Smart RC',
+            categoryVi: 'Tay cầm Android 7"',
             categoryUrl: '/android-controller/',
             status: 'Roadmap · Enterprise Inquiry',
+            statusVi: 'Lộ trình · Tư vấn doanh nghiệp',
             badge: 'Android 7"',
             img: '/assets/tyvor/products/tyvor-tab-7-1.jpg',
             hoverImg: '/assets/tyvor/products/tyvor-tab-7-1.jpg',
             summary: 'All-in-one 7-inch sunlight-readable Android touchscreen UAV controller combining dual CNC Hall-effect gimbals, integrated 1W ExpressLRS 2.4 GHz RF control, digital telemetry/video readiness, and native QGroundControl / Mission Planner support.',
+            summaryVi: 'Tay điều khiển UAV tất-cả-trong-một tích hợp màn hình cảm ứng Android 7-inch chống chói, cặp gimbal Hall CNC, RF ExpressLRS 2.4 GHz 1W, sẵn sàng truyền hình ảnh/telemetry số và hỗ trợ trực tiếp QGroundControl / Mission Planner.',
             keywords: 'tyvor tab 7 android 7 inch touchscreen smart controller qgroundcontrol mission planner 1w elrs uav telemetry'
         },
         {
             id: 'tyvor-gcs-10',
             sku: 'TVR-GCS-10',
             name: 'TYVOR GCS 10 — 10-Inch Industrial Ground Control Station',
+            nameVi: 'TYVOR GCS 10 — Trạm Điều Khiển Mặt Đất Công Nghiệp 10 Inch',
             shortName: 'TYVOR GCS 10 (10" GCS)',
             url: '/tyvor-gcs-10/',
             category: '10" Ground Control Station',
+            categoryVi: 'Trạm mặt đất GCS 10"',
             categoryUrl: '/ground-control-station/',
             status: 'Roadmap · Enterprise Inquiry',
+            statusVi: 'Lộ trình · Tư vấn doanh nghiệp',
             badge: 'GCS 10"',
             img: '/assets/tyvor/products/tyvor-gcs-10-1.jpg',
             hoverImg: '/assets/tyvor/products/tyvor-gcs-10-1.jpg',
             summary: 'Ruggedized 10-inch tactical Ground Control Station built for BVLOS, industrial inspection, and multi-UAV missions — featuring a high-brightness 10" display, dual full-size Hall-effect joysticks, physical mission switches, rotary gimbal wheels, and dual-antenna 1W RF/datalink.',
+            summaryVi: 'Trạm điều khiển mặt đất chiến thuật 10-inch siêu bền cho bay BVLOS, kiểm tra công nghiệp và đa UAV — trang bị màn hình 10" độ sáng cao, cặp cần Hall cỡ lớn, công tắc nhiệm vụ vật lý, bánh xe gimbal và RF/datalink 1W ăng-ten kép.',
             keywords: 'tyvor gcs 10 10 inch ground control station rugged industrial bvlos waypoint map joystick dual antenna saolatek'
         }
     ];
@@ -121,6 +141,16 @@
         renderCartPage(cart);
     }
 
+    function isVi() {
+        return window.TYVOR_LANG === 'vi';
+    }
+    function t(en, vi) {
+        return isVi() ? vi : en;
+    }
+    function pField(p, field) {
+        return isVi() && p[field + 'Vi'] ? p[field + 'Vi'] : p[field];
+    }
+
     function addToCart(productId, qty) {
         const q = Math.max(1, parseInt(qty, 10) || 1);
         const cart = loadList(CART_KEY);
@@ -130,7 +160,7 @@
         saveList(CART_KEY, cart);
         updateCartBadges();
         const prod = findProduct(productId);
-        showToast('Added "' + prod.shortName + '" to Quote Cart');
+        showToast(t('Added "' + prod.shortName + '" to Quote Cart', 'Đã thêm "' + prod.shortName + '" vào Giỏ báo giá'));
     }
 
     function removeFromCart(productId) {
@@ -145,10 +175,10 @@
         const prod = findProduct(productId);
         if (idx >= 0) {
             wish.splice(idx, 1);
-            showToast('Removed "' + prod.shortName + '" from Wish List');
+            showToast(t('Removed "' + prod.shortName + '" from Wish List', 'Đã xóa "' + prod.shortName + '" khỏi Yêu thích'));
         } else {
             wish.push(productId);
-            showToast('Saved "' + prod.shortName + '" to Wish List');
+            showToast(t('Saved "' + prod.shortName + '" to Wish List', 'Đã lưu "' + prod.shortName + '" vào Yêu thích'));
         }
         saveList(WISH_KEY, wish);
         renderWishlistPage();
@@ -160,8 +190,8 @@
         if (!cart.length) {
             drawer.innerHTML =
                 '<div style="padding:36px 20px;text-align:center;">' +
-                '<p style="font-size:15px;color:#53627c;margin-bottom:18px;">Your inquiry cart is currently empty.</p>' +
-                '<a href="/shop/" class="button button--primary">Explore TYVOR Lineup</a></div>';
+                '<p style="font-size:15px;color:#53627c;margin-bottom:18px;">' + t('Your inquiry cart is currently empty.', 'Giỏ báo giá của bạn đang trống.') + '</p>' +
+                '<a href="/shop/" class="button button--primary">' + t('Explore TYVOR Lineup', 'Khám phá sản phẩm TYVOR') + '</a></div>';
             return;
         }
         let html = '<div style="padding:16px;">';
@@ -171,14 +201,14 @@
                 '<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2f7;">' +
                 '<img src="' + p.img + '" alt="' + p.shortName + '" style="width:60px;height:60px;border-radius:8px;object-fit:cover;">' +
                 '<div style="flex:1;"><a href="' + p.url + '" style="font-weight:600;font-size:13px;color:#0b2247;display:block;margin-bottom:4px;">' + p.shortName + '</a>' +
-                '<span style="font-size:12px;color:#5b6b84;">SKU: ' + p.sku + ' · Qty: ' + item.qty + '</span></div>' +
-                '<button type="button" data-tyvor-remove-cart="' + p.id + '" style="border:none;background:none;color:#d93025;cursor:pointer;font-size:18px;" title="Remove">&times;</button>' +
+                '<span style="font-size:12px;color:#5b6b84;">SKU: ' + p.sku + ' · ' + t('Qty:', 'SL:') + ' ' + item.qty + '</span></div>' +
+                '<button type="button" data-tyvor-remove-cart="' + p.id + '" style="border:none;background:none;color:#d93025;cursor:pointer;font-size:18px;" title="' + t('Remove', 'Xóa') + '">&times;</button>' +
                 '</div>';
         });
         html +=
             '<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">' +
-            '<a href="/cart.php" class="button button--primary" style="width:100%;text-align:center;">View Quote Cart</a>' +
-            '<a href="/contact-us/" class="button" style="width:100%;text-align:center;">Request Official Quote</a>' +
+            '<a href="/cart.php" class="button button--primary" style="width:100%;text-align:center;">' + t('View Quote Cart', 'Xem Giỏ Báo Giá') + '</a>' +
+            '<a href="/contact-us/" class="button" style="width:100%;text-align:center;">' + t('Request Official Quote', 'Yêu Cầu Báo Giá Chính Thức') + '</a>' +
             '</div></div>';
         drawer.innerHTML = html;
     }
@@ -189,9 +219,9 @@
         if (!cart.length) {
             box.innerHTML =
                 '<div class="tyvor-section-card" style="text-align:center;padding:48px 24px;">' +
-                '<h2 style="margin-top:0;">Your Quote & Inquiry Cart is Empty</h2>' +
-                '<p style="color:#53627c;margin-bottom:24px;">Explore the 5-product TYVOR lineup — from TYVOR V1 Base and Edu DIY Kit to Pro Gamepad, Tab 7, and GCS 10.</p>' +
-                '<a href="/shop/" class="button button--primary">Browse All 5 Products</a></div>';
+                '<h2 style="margin-top:0;">' + t('Your Quote & Inquiry Cart is Empty', 'Giỏ Báo Giá & Tư Vấn Đang Trống') + '</h2>' +
+                '<p style="color:#53627c;margin-bottom:24px;">' + t('Explore the 5-product TYVOR lineup — from TYVOR V1 Base and Edu DIY Kit to Pro Gamepad, Tab 7, and GCS 10.', 'Khám phá hệ sinh thái 5 sản phẩm TYVOR — từ TYVOR V1 Base, Edu DIY Kit đến Pro Gamepad, Tab 7 và GCS 10.') + '</p>' +
+                '<a href="/shop/" class="button button--primary">' + t('Browse All 5 Products', 'Xem Cả 5 Dòng Sản Phẩm') + '</a></div>';
             return;
         }
         let rows = '';
@@ -200,18 +230,18 @@
             rows +=
                 '<tr>' +
                 '<td style="display:flex;align-items:center;gap:14px;"><img src="' + p.img + '" style="width:68px;height:68px;border-radius:10px;object-fit:cover;">' +
-                '<div><a href="' + p.url + '" style="font-weight:700;color:#0b2247;">' + p.name + '</a><div style="font-size:12px;color:#5b6b84;">SKU: ' + p.sku + '</div></div></td>' +
-                '<td>' + p.status + '</td>' +
+                '<div><a href="' + p.url + '" style="font-weight:700;color:#0b2247;">' + pField(p, 'name') + '</a><div style="font-size:12px;color:#5b6b84;">SKU: ' + p.sku + '</div></div></td>' +
+                '<td>' + pField(p, 'status') + '</td>' +
                 '<td><strong>' + item.qty + '</strong></td>' +
-                '<td><button type="button" class="button" data-tyvor-remove-cart="' + p.id + '" style="padding:6px 12px;font-size:12px;">Remove</button></td>' +
+                '<td><button type="button" class="button" data-tyvor-remove-cart="' + p.id + '" style="padding:6px 12px;font-size:12px;">' + t('Remove', 'Xóa') + '</button></td>' +
                 '</tr>';
         });
         box.innerHTML =
             '<div class="tyvor-section-card">' +
-            '<table class="tyvor-spec-table"><thead><tr><th>Product</th><th>Status</th><th>Quantity</th><th>Action</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+            '<table class="tyvor-spec-table"><thead><tr><th>' + t('Product', 'Sản phẩm') + '</th><th>' + t('Status', 'Trạng thái') + '</th><th>' + t('Quantity', 'Số lượng') + '</th><th>' + t('Action', 'Thao tác') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:24px;">' +
-            '<a href="/shop/" class="button">Continue Browsing</a>' +
-            '<a href="/contact-us/?inquiry=cart" class="button button--primary">Proceed to Quote Request (Saolatek Sales)</a>' +
+            '<a href="/shop/" class="button">' + t('Continue Browsing', 'Tiếp tục xem sản phẩm') + '</a>' +
+            '<a href="/contact-us/?inquiry=cart" class="button button--primary">' + t('Proceed to Quote Request (Saolatek Sales)', 'Gửi yêu cầu báo giá (Kinh doanh Saolatek)') + '</a>' +
             '</div></div>';
     }
 
@@ -222,9 +252,9 @@
         if (!wish.length) {
             box.innerHTML =
                 '<div class="tyvor-section-card" style="text-align:center;padding:48px 24px;">' +
-                '<h2 style="margin-top:0;">Your Wish List is Empty</h2>' +
-                '<p style="color:#53627c;margin-bottom:24px;">Click the heart icon on any TYVOR controller or GCS to save it here for comparison.</p>' +
-                '<a href="/shop/" class="button button--primary">Explore Lineup</a></div>';
+                '<h2 style="margin-top:0;">' + t('Your Wish List is Empty', 'Danh Sách Yêu Thích Đang Trống') + '</h2>' +
+                '<p style="color:#53627c;margin-bottom:24px;">' + t('Click the heart icon on any TYVOR controller or GCS to save it here for comparison.', 'Bấm biểu tượng trái tim trên bất kỳ tay cầm hoặc trạm GCS TYVOR nào để lưu lại so sánh tại đây.') + '</p>' +
+                '<a href="/shop/" class="button button--primary">' + t('Explore Lineup', 'Khám Phá Sản Phẩm') + '</a></div>';
             return;
         }
         let cards = '<div class="tyvor-grid-3">';
@@ -232,13 +262,13 @@
             const p = findProduct(id);
             cards +=
                 '<div class="tyvor-download-card">' +
-                '<a href="' + p.url + '"><img src="' + p.img + '" alt="' + p.name + '" style="aspect-ratio:1/1;"></a>' +
-                '<div class="dl-body"><div><span class="tyvor-status-pill">' + p.category + '</span>' +
-                '<h3 style="margin:6px 0 8px;font-size:16px;"><a href="' + p.url + '">' + p.name + '</a></h3>' +
-                '<p style="font-size:13px;color:#53627c;">' + p.status + '</p></div>' +
+                '<a href="' + p.url + '"><img src="' + p.img + '" alt="' + pField(p, 'name') + '" style="aspect-ratio:1/1;"></a>' +
+                '<div class="dl-body"><div><span class="tyvor-status-pill">' + pField(p, 'category') + '</span>' +
+                '<h3 style="margin:6px 0 8px;font-size:16px;"><a href="' + p.url + '">' + pField(p, 'name') + '</a></h3>' +
+                '<p style="font-size:13px;color:#53627c;">' + pField(p, 'status') + '</p></div>' +
                 '<div style="display:flex;gap:8px;margin-top:12px;">' +
-                '<button type="button" class="button button--primary" data-tyvor-add-cart="' + p.id + '" style="flex:1;padding:8px 10px;font-size:13px;">Add to Quote</button>' +
-                '<button type="button" class="button" data-tyvor-wishlist="' + p.id + '" style="padding:8px 10px;font-size:13px;">Remove</button>' +
+                '<button type="button" class="button button--primary" data-tyvor-add-cart="' + p.id + '" style="flex:1;padding:8px 10px;font-size:13px;">' + t('Add to Quote', 'Thêm Báo Giá') + '</button>' +
+                '<button type="button" class="button" data-tyvor-wishlist="' + p.id + '" style="padding:8px 10px;font-size:13px;">' + t('Remove', 'Xóa') + '</button>' +
                 '</div></div></div>';
         });
         cards += '</div>';
@@ -275,15 +305,15 @@
                 }
                 const matches = searchCatalog(q).slice(0, 5);
                 if (!matches.length) {
-                    dd.innerHTML = '<div style="padding:14px;font-size:13px;color:#5b6b84;">No matching TYVOR products for "' + q.replace(/</g, '&lt;') + '".</div>';
+                    dd.innerHTML = '<div style="padding:14px;font-size:13px;color:#5b6b84;">' + t('No matching TYVOR products for "', 'Không tìm thấy sản phẩm TYVOR phù hợp với "') + q.replace(/</g, '&lt;') + '".</div>';
                 } else {
                     dd.innerHTML = matches.map(p =>
                         '<a class="tyvor-qs-item" href="' + p.url + '">' +
                         '<img src="' + p.img + '" alt="' + p.shortName + '">' +
-                        '<div class="tyvor-qs-meta"><strong>' + p.name + '</strong><span>' + p.category + ' · ' + p.sku + '</span></div>' +
+                        '<div class="tyvor-qs-meta"><strong>' + pField(p, 'name') + '</strong><span>' + pField(p, 'category') + ' · ' + p.sku + '</span></div>' +
                         '</a>'
                     ).join('') +
-                        '<a class="tyvor-qs-item" href="/search.php?search_query=' + encodeURIComponent(q) + '" style="justify-content:center;font-weight:700;color:#1668dc;">View all results for "' + q.replace(/</g, '&lt;') + '"</a>';
+                        '<a class="tyvor-qs-item" href="/search.php?search_query=' + encodeURIComponent(q) + '" style="justify-content:center;font-weight:700;color:#1668dc;">' + t('View all results for "', 'Xem tất cả kết quả cho "') + q.replace(/</g, '&lt;') + '"</a>';
                 }
                 dd.classList.add('is-open');
             });
@@ -313,22 +343,22 @@
         const countEl = document.getElementById('tyvor-search-count');
         if (countEl) {
             countEl.textContent = q
-                ? 'Showing ' + matches.length + ' result(s) for "' + q + '"'
-                : 'Showing all ' + matches.length + ' TYVOR products';
+                ? t('Showing ' + matches.length + ' result(s) for "' + q + '"', 'Hiển thị ' + matches.length + ' kết quả cho "' + q + '"')
+                : t('Showing all ' + matches.length + ' TYVOR products', 'Hiển thị tất cả ' + matches.length + ' sản phẩm TYVOR');
         }
         if (!matches.length) {
-            root.innerHTML = '<div class="tyvor-section-card"><p>No products matched your query. Try searching for <strong>TYVOR V1</strong>, <strong>Edu DIY Kit</strong>, <strong>Pro Gamepad</strong>, <strong>Tab 7</strong>, <strong>GCS 10</strong>, or <strong>1W ELRS</strong>.</p></div>';
+            root.innerHTML = '<div class="tyvor-section-card"><p>' + t('No products matched your query. Try searching for <strong>TYVOR V1</strong>, <strong>Edu DIY Kit</strong>, <strong>Pro Gamepad</strong>, <strong>Tab 7</strong>, <strong>GCS 10</strong>, or <strong>1W ELRS</strong>.', 'Không tìm thấy sản phẩm phù hợp. Hãy thử tìm <strong>TYVOR V1</strong>, <strong>Edu DIY Kit</strong>, <strong>Pro Gamepad</strong>, <strong>Tab 7</strong>, <strong>GCS 10</strong> hoặc <strong>1W ELRS</strong>.') + '</p></div>';
             return;
         }
         root.innerHTML = '<div class="tyvor-grid-3">' + matches.map(p =>
             '<div class="tyvor-download-card">' +
-            '<a href="' + p.url + '"><img src="' + p.img + '" alt="' + p.name + '" style="aspect-ratio:1/1;"></a>' +
-            '<div class="dl-body"><div><span class="tyvor-status-pill">' + p.category + '</span>' +
-            '<h3 style="margin:6px 0 8px;font-size:16px;"><a href="' + p.url + '">' + p.name + '</a></h3>' +
-            '<p style="font-size:13px;color:#53627c;line-height:1.5;">' + p.summary + '</p></div>' +
+            '<a href="' + p.url + '"><img src="' + p.img + '" alt="' + pField(p, 'name') + '" style="aspect-ratio:1/1;"></a>' +
+            '<div class="dl-body"><div><span class="tyvor-status-pill">' + pField(p, 'category') + '</span>' +
+            '<h3 style="margin:6px 0 8px;font-size:16px;"><a href="' + p.url + '">' + pField(p, 'name') + '</a></h3>' +
+            '<p style="font-size:13px;color:#53627c;line-height:1.5;">' + pField(p, 'summary') + '</p></div>' +
             '<div style="display:flex;gap:8px;margin-top:14px;">' +
-            '<a href="' + p.url + '" class="button button--primary" style="flex:1;text-align:center;padding:8px 10px;font-size:13px;">View Product</a>' +
-            '<button type="button" class="button" data-tyvor-add-cart="' + p.id + '" style="padding:8px 10px;font-size:13px;">+ Quote</button>' +
+            '<a href="' + p.url + '" class="button button--primary" style="flex:1;text-align:center;padding:8px 10px;font-size:13px;">' + t('View Product', 'Xem sản phẩm') + '</a>' +
+            '<button type="button" class="button" data-tyvor-add-cart="' + p.id + '" style="padding:8px 10px;font-size:13px;">' + t('+ Quote', '+ Báo giá') + '</button>' +
             '</div></div></div>'
         ).join('') + '</div>';
     }
@@ -344,17 +374,17 @@
             document.body.appendChild(modal);
         }
         modal.innerHTML =
-            '<div style="background:#fff;border-radius:18px;max-width:820px;width:100%;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);display:grid;grid-template-columns:1fr 1fr;position:relative;">' +
+            '<div class="tyvor-qv-card" style="background:#fff;border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.35);position:relative;">' +
             '<button type="button" onclick="document.getElementById(\'tyvor-qv-modal\').remove()" style="position:absolute;top:12px;right:14px;border:none;background:#f0f4f9;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2;">&times;</button>' +
-            '<div style="background:#f5f7fa;display:flex;align-items:center;justify-content:center;"><img src="' + p.img + '" alt="' + p.name + '" style="width:100%;height:100%;object-fit:cover;max-height:420px;"></div>' +
+            '<div style="background:#f5f7fa;display:flex;align-items:center;justify-content:center;"><img src="' + p.img + '" alt="' + pField(p, 'name') + '" style="width:100%;height:100%;object-fit:cover;max-height:420px;"></div>' +
             '<div style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">' +
-            '<div><span class="tyvor-status-pill">' + p.category + '</span>' +
-            '<h2 style="margin:8px 0 8px;font-size:20px;line-height:1.3;color:#0b2247;">' + p.name + '</h2>' +
-            '<div style="font-size:13px;color:#5b6b84;margin-bottom:12px;">SKU: <strong>' + p.sku + '</strong> · ' + p.status + '</div>' +
-            '<p style="font-size:14px;color:#3d4d66;line-height:1.65;">' + p.summary + '</p></div>' +
+            '<div><span class="tyvor-status-pill">' + pField(p, 'category') + '</span>' +
+            '<h2 style="margin:8px 0 8px;font-size:20px;line-height:1.3;color:#0b2247;">' + pField(p, 'name') + '</h2>' +
+            '<div style="font-size:13px;color:#5b6b84;margin-bottom:12px;">SKU: <strong>' + p.sku + '</strong> · ' + pField(p, 'status') + '</div>' +
+            '<p style="font-size:14px;color:#3d4d66;line-height:1.65;">' + pField(p, 'summary') + '</p></div>' +
             '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">' +
-            '<button type="button" class="button button--primary" data-tyvor-add-cart="' + p.id + '" style="flex:1;">Add to Quote Cart</button>' +
-            '<a href="' + p.url + '" class="button" style="flex:1;text-align:center;">Full Specs & Gallery</a>' +
+            '<button type="button" class="button button--primary" data-tyvor-add-cart="' + p.id + '" style="flex:1;">' + t('Add to Quote Cart', 'Thêm vào giỏ báo giá') + '</button>' +
+            '<a href="' + p.url + '" class="button" style="flex:1;text-align:center;">' + t('Full Specs & Gallery', 'Thông số & Hình ảnh') + '</a>' +
             '</div></div></div>';
     }
 
@@ -397,10 +427,10 @@
                 e.preventDefault();
                 const inp = form.querySelector('input[type="email"], input[name="nl_email"]');
                 if (inp && inp.value.trim()) {
-                    showToast('Subscribed ' + inp.value.trim() + ' to TYVOR & Saolatek updates!');
+                    showToast(t('Subscribed ' + inp.value.trim() + ' to TYVOR & Saolatek updates!', 'Đã đăng ký ' + inp.value.trim() + ' nhận tin từ TYVOR & Saolatek!'));
                     inp.value = '';
                 } else {
-                    showToast('Please enter a valid email address.');
+                    showToast(t('Please enter a valid email address.', 'Vui lòng nhập địa chỉ email hợp lệ.'));
                 }
             });
         });
@@ -412,9 +442,12 @@
                 const msg = document.getElementById('tyvor-contact-status');
                 if (msg) {
                     msg.style.display = 'block';
-                    msg.textContent = 'Thank you! Your inquiry has been recorded. For immediate assistance, contact Saolatek directly at contact@saolatek.vn or +84 586 721 021.';
+                    msg.textContent = t(
+                        'Thank you! Your inquiry has been recorded. For immediate assistance, contact Saolatek directly at contact@saolatek.vn or +84 586 721 021.',
+                        'Cảm ơn bạn! Yêu cầu của bạn đã được ghi nhận. Để được hỗ trợ ngay, vui lòng liên hệ Saolatek qua email contact@saolatek.vn hoặc hotline +84 586 721 021.'
+                    );
                 }
-                showToast('Inquiry submitted to Saolatek team!');
+                showToast(t('Inquiry submitted to Saolatek team!', 'Đã gửi yêu cầu đến đội ngũ Saolatek!'));
                 contactForm.reset();
             });
         }
@@ -423,7 +456,10 @@
         if (loginForm) {
             loginForm.addEventListener('submit', e => {
                 e.preventDefault();
-                showToast('Partner portal authentication requires a live Saolatek account (contact@saolatek.vn).');
+                showToast(t(
+                    'Partner portal authentication requires a live Saolatek account (contact@saolatek.vn).',
+                    'Đăng nhập cổng đối tác yêu cầu tài khoản Saolatek chính thức (contact@saolatek.vn).'
+                ));
             });
         }
     }
@@ -529,12 +565,69 @@
         const quickSearch = topCenter ? topCenter.querySelector('.item--quicksearch') : null;
         const rightActions = header.querySelector('.halo-topHeader .topHeader-item.right .navUser-section');
 
+        const bottomHost = header.querySelector('.halo-bottomHeader > .container');
         if (!topCenter || !bottomNav) return;
         header.dataset.tyvorUnified = '1';
 
-        // Move main navigation into the single top header center slot
-        bottomNav.classList.add('tyvor-unified-nav');
-        topCenter.appendChild(bottomNav);
+        // Keep nav inside top header on desktop (>=1025px) and restore to mobile drawer host on mobile
+        const syncNavMount = () => {
+            if (window.innerWidth >= 1025) {
+                bottomNav.classList.add('tyvor-unified-nav');
+                if (bottomNav.parentElement !== topCenter) topCenter.appendChild(bottomNav);
+            } else if (bottomHost) {
+                bottomNav.classList.remove('tyvor-unified-nav');
+                if (bottomNav.parentElement !== bottomHost) bottomHost.appendChild(bottomNav);
+            }
+        };
+        syncNavMount();
+        window.addEventListener('resize', syncNavMount);
+
+        // Mobile menu drawer toggle (<1025px)
+        const mobileToggle = header.querySelector('[data-mobile-menu-toggle="menu"]');
+        const bottomHeader = header.querySelector('.halo-bottomHeader');
+        if (mobileToggle && bottomHeader) {
+            mobileToggle.addEventListener('click', e => {
+                e.preventDefault();
+                const isOpen = bottomHeader.classList.toggle('is-mobile-open');
+                mobileToggle.classList.toggle('is-open', isOpen);
+                mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && bottomHeader.classList.contains('is-mobile-open')) {
+                    bottomHeader.classList.remove('is-mobile-open');
+                    mobileToggle.classList.remove('is-open');
+                    mobileToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Make 'Products' dropdown toggle cleanly on click instead of navigating away immediately
+        bottomNav.querySelectorAll('.navPages-item.has-dropdown').forEach(ddItem => {
+            const trigger = ddItem.querySelector(':scope > .navPages-action');
+            const subList = ddItem.querySelector('.navPage-subMenu-list');
+            if (subList && trigger && trigger.getAttribute('href') && !subList.querySelector('.tyvor-all-products')) {
+                const allLi = document.createElement('li');
+                allLi.className = 'navPage-subMenu-item-child';
+                allLi.innerHTML = `<a class="navPage-subMenu-action navPages-action tyvor-all-products" href="${trigger.getAttribute('href')}"><span>All Products</span></a>`;
+                subList.insertBefore(allLi, subList.firstChild);
+            }
+            if (trigger) {
+                trigger.addEventListener('click', e => {
+                    e.preventDefault();
+                    ddItem.classList.toggle('is-open');
+                });
+            }
+        });
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.navPages-item.has-dropdown')) {
+                bottomNav.querySelectorAll('.navPages-item.has-dropdown.is-open').forEach(el => el.classList.remove('is-open'));
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                bottomNav.querySelectorAll('.navPages-item.has-dropdown.is-open').forEach(el => el.classList.remove('is-open'));
+            }
+        });
 
         // Add clean tooltips to icon-only utility buttons
         const accountLink = header.querySelector('.topHeader-item.right .navUser-item--account .navUser-action');
@@ -614,6 +707,7 @@
         // Header & Navigation
         'Home': 'Trang chủ',
         'Products': 'Sản phẩm',
+        'All Products': 'Tất cả sản phẩm',
         'TYVOR V1': 'TYVOR V1',
         'ELRS 1W & PCB': 'ELRS 1W & Mạch PCB',
         'Download': 'Tải về',
@@ -686,6 +780,23 @@
         'Search TYVOR V1, Edu Kit, Pro Gamepad, Tab 7, GCS 10...': 'Tìm TYVOR V1, Edu Kit, Pro Gamepad, Tab 7, GCS 10...',
         'Your email address': 'Nhập địa chỉ email của bạn'
     };
+    const VI_TITLES = {};
+    let i18nLoaded = false;
+
+    function loadFullViDict() {
+        if (i18nLoaded) return Promise.resolve();
+        return fetch('/assets/tyvor/tyvor-i18n-vi.json')
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+                if (!data) return;
+                if (data.texts) Object.assign(VI_DICT, data.texts);
+                if (data.placeholders) Object.assign(VI_PLACEHOLDERS, data.placeholders);
+                if (data.titles) Object.assign(VI_TITLES, data.titles);
+                i18nLoaded = true;
+                if (window.TYVOR_LANG === 'vi') applyLanguage('vi');
+            })
+            .catch(() => { });
+    }
 
     function applyLanguage(lang) {
         const normalized = lang === 'vi' ? 'vi' : 'en';
@@ -693,30 +804,47 @@
         try { localStorage.setItem(LANG_KEY, normalized); } catch (e) { }
         document.documentElement.lang = normalized;
 
-        // Translate text nodes losslessly (storing original EN on parent or weak map)
+        // Translate document title
+        if (document.documentElement.dataset.tyvorEnTitle === undefined) {
+            document.documentElement.dataset.tyvorEnTitle = document.title;
+        }
+        const origTitle = document.documentElement.dataset.tyvorEnTitle;
+        if (VI_TITLES[origTitle]) {
+            document.title = normalized === 'vi' ? VI_TITLES[origTitle] : origTitle;
+        }
+
+        // Translate elements tagged with explicit data-vi bilingual content
+        document.querySelectorAll('[data-vi]').forEach(el => {
+            if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+            el.innerHTML = normalized === 'vi' ? el.dataset.vi : el.dataset.en;
+        });
+
+        // Translate text nodes losslessly with whitespace normalization
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         let node;
         while ((node = walker.nextNode())) {
             const parent = node.parentElement;
             if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') continue;
-            if (parent.closest('#tyvor-3d-story')) continue; // 3D story handles its own localized chapters
+            if (parent.closest('#tyvor-3d-story') || parent.closest('[data-vi]')) continue;
 
             const orig = node._tyvorEn !== undefined ? node._tyvorEn : node.nodeValue;
-            const trimmed = orig.trim();
-            if (!trimmed) continue;
+            const key = orig.replace(/\s+/g, ' ').trim();
+            if (!key) continue;
 
-            if (VI_DICT[trimmed]) {
+            if (VI_DICT[key]) {
                 if (node._tyvorEn === undefined) node._tyvorEn = orig;
                 if (normalized === 'vi') {
-                    node.nodeValue = orig.replace(trimmed, VI_DICT[trimmed]);
+                    const lead = (orig.match(/^\s*/) || [''])[0];
+                    const trail = (orig.match(/\s*$/) || [''])[0];
+                    node.nodeValue = lead + VI_DICT[key] + trail;
                 } else {
                     node.nodeValue = node._tyvorEn;
                 }
             }
         }
 
-        // Translate input placeholders and submit values
-        document.querySelectorAll('input[placeholder]').forEach(inp => {
+        // Translate input & textarea placeholders and submit values
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
             if (inp.dataset.tyvorEnPh === undefined) inp.dataset.tyvorEnPh = inp.getAttribute('placeholder') || '';
             const origPh = inp.dataset.tyvorEnPh;
             if (VI_PLACEHOLDERS[origPh]) {
@@ -731,6 +859,20 @@
                 inp.value = normalized === 'vi' ? VI_DICT[origVal] : origVal;
             }
         });
+
+        // Translate tooltips on header utility buttons
+        document.querySelectorAll('header.header [title]').forEach(el => {
+            if (el.dataset.tyvorEnTitleAttr === undefined) el.dataset.tyvorEnTitleAttr = el.getAttribute('title') || '';
+            const origAttr = el.dataset.tyvorEnTitleAttr;
+            if (VI_DICT[origAttr]) {
+                el.setAttribute('title', normalized === 'vi' ? VI_DICT[origAttr] : origAttr);
+            }
+        });
+
+        // Re-render dynamic JS views (Cart, Wishlist, Search) in the active language
+        updateCartBadges();
+        renderWishlistPage();
+        initSearchPage();
 
         // Update active state on all EN/VI toggle buttons
         document.querySelectorAll('.tyvor-lang-btn').forEach(btn => {
@@ -782,6 +924,7 @@
         let saved = 'en';
         try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { }
         applyLanguage(saved);
+        loadFullViDict();
     }
 
     document.addEventListener('DOMContentLoaded', () => {

@@ -201,65 +201,319 @@
     </div>
         <div class="tyvor-hero-band">
             <div>
-                <span class="tyvor-status-pill">IN-HOUSE HARDWARE &amp; RF ARCHITECTURE</span>
-                <h1 style="font-size:38px;margin:10px 0 14px;">1W ExpressLRS 2.4 GHz &amp; SaolaLink V1 / V2 PCBs</h1>
-                <p style="font-size:16px;">Every TYVOR controller is powered by Saolatek's in-house <strong>SaolaLink</strong> mainboard architecture paired with an integrated <strong>1W (1000 mW) ExpressLRS 2.4 GHz RF module</strong> and open-source <strong>EdgeTX OS</strong> — engineered from the PCB level for rock-solid UAV command and telemetry.</p>
+                <span class="tyvor-status-pill" data-vi="KIẾN TRÚC PHẦN CỨNG &amp; RF TỰ THIẾT KẾ">IN-HOUSE HARDWARE &amp; RF ARCHITECTURE</span>
+                <h1 style="font-size:38px;margin:10px 0 14px;" data-vi="ExpressLRS 2.4 GHz 1W &amp; Bo Mạch SaolaLink V1 / V2">1W ExpressLRS 2.4 GHz &amp; SaolaLink V1 / V2 PCBs</h1>
+                <p style="font-size:16px;" data-vi="Mọi tay điều khiển TYVOR đều chạy trên kiến trúc bo mạch <strong>SaolaLink</strong> (STM32F407) do Saolatek tự thiết kế kết hợp mô-đun phát sóng <strong>SL-TX24 ExpressLRS 2.4 GHz 1W</strong> và hệ điều hành mã nguồn mở <strong>EdgeTX 3.0.0</strong>.">Every TYVOR controller is powered by Saolatek's in-house <strong>SaolaLink</strong> mainboard architecture (STM32F407) paired with our integrated <strong>SL-TX24 1W (1000 mW) ExpressLRS 2.4 GHz RF module</strong> and open-source <strong>EdgeTX 3.0.0</strong>.</p>
                 <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
-                    <a href="/edgetx-faq/" class="button button--primary">Read EdgeTX &amp; 1W ELRS FAQ</a>
-                    <a href="/download/" class="button" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">Download Brochures</a>
+                    <a href="/edgetx-faq/" class="button button--primary" data-vi="Xem Hỏi Đáp EdgeTX &amp; ELRS">Read EdgeTX &amp; 1W ELRS FAQ</a>
+                    <a href="/download/" class="button" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);" data-vi="Tải Firmware &amp; Tài Liệu">Firmware &amp; Downloads</a>
                 </div>
             </div>
             <div>
-                <img src="/assets/tyvor/pcb/saolalink-v1-top.jpg" alt="SaolaLink V1 Mainboard PCB"/>
+                <img src="/assets/tyvor/thumbs/banner-5-pcb.jpg" alt="SaolaLink V1 Mainboard PCB Front and Back" style="width:100%;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,0.45);"/>
+            </div>
+        </div>
+
+        <style>
+            .tyvor-ver-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 0 0 22px;
+                padding: 6px;
+                border-radius: 14px;
+                background: #f1f5f9;
+                border: 1px solid #e2e8f0;
+            }
+            .tyvor-ver-tab {
+                flex: 1 1 180px;
+                padding: 11px 14px;
+                border: 0;
+                border-radius: 10px;
+                background: transparent;
+                color: #334155;
+                font-size: 13.5px;
+                font-weight: 700;
+                cursor: pointer;
+                text-align: left;
+                transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .tyvor-ver-tab small {
+                font-size: 11.5px;
+                font-weight: 500;
+                opacity: 0.78;
+            }
+            .tyvor-ver-tab:hover {
+                background: rgba(255, 255, 255, 0.7);
+                color: #0b2247;
+            }
+            .tyvor-ver-tab.is-active {
+                background: #0b2247;
+                color: #ffffff;
+                box-shadow: 0 6px 18px rgba(11, 34, 71, 0.22);
+            }
+            .tyvor-ver-panel {
+                display: none;
+            }
+            .tyvor-ver-panel.is-active {
+                display: block;
+            }
+            .tyvor-ver-badge {
+                display: inline-block;
+                padding: 3px 9px;
+                border-radius: 999px;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.03em;
+            }
+            .tyvor-ver-badge--live { background: rgba(16, 185, 129, 0.15); color: #059669; }
+            .tyvor-ver-badge--rd   { background: rgba(249, 107, 31, 0.16); color: #d9530f; }
+            .tyvor-ver-badge--pro  { background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+        </style>
+
+        <div class="tyvor-section-card">
+            <h2 style="margin-top:0;" data-vi="Kiến Trúc Bo Mạch &amp; RF Theo Từng Phiên Bản Tay Cầm">PCB &amp; RF Architecture by Controller Edition</h2>
+            <p style="color:#42526e;margin-bottom:18px;" data-vi="Chọn từng thế hệ phần cứng bên dưới để xem chi tiết bo mạch chính, mô-đun phát sóng ExpressLRS 1W và định hướng tối ưu cho từng dòng tay điều khiển TYVOR.">Select a hardware generation below to inspect its mainboard PCB, ExpressLRS 1W RF architecture, and target controller edition.</p>
+
+            <div class="tyvor-ver-tabs" role="tablist">
+                <button type="button" class="tyvor-ver-tab is-active" data-ver-tab="v1" role="tab" aria-selected="true">
+                    <span data-vi="1. SaolaLink V1 (Hiện tại)">1. SaolaLink V1 (Flagship)</span>
+                    <small data-vi="TYVOR V1 Base &amp; Edu DIY Kit">TYVOR V1 Base &amp; Edu DIY Kit</small>
+                </button>
+                <button type="button" class="tyvor-ver-tab" data-ver-tab="v2" role="tab" aria-selected="false">
+                    <span data-vi="2. SaolaLink V2 (Gamepad)">2. SaolaLink V2 (Gamepad)</span>
+                    <small data-vi="TYVOR Pro Gamepad Edition">TYVOR Pro Gamepad Edition</small>
+                </button>
+                <button type="button" class="tyvor-ver-tab" data-ver-tab="tab7" role="tab" aria-selected="false">
+                    <span data-vi="3. Nền tảng Tab 7 (Android)">3. Tab 7 Smart RC Core</span>
+                    <small data-vi="TYVOR Tab 7 · Màn hình 7 inch">TYVOR Tab 7 · 7&quot; Smart GCS</small>
+                </button>
+                <button type="button" class="tyvor-ver-tab" data-ver-tab="gcs10" role="tab" aria-selected="false">
+                    <span data-vi="4. Nền tảng GCS 10 (Công nghiệp)">4. GCS 10 Industrial Core</span>
+                    <small data-vi="TYVOR GCS 10 · Trạm 10 inch">TYVOR GCS 10 · 10&quot; Station</small>
+                </button>
+            </div>
+
+            <!-- PANEL 1: SAOLALINK V1 -->
+            <div class="tyvor-ver-panel is-active" data-ver-panel="v1">
+                <div class="tyvor-grid-2">
+                    <div class="tyvor-download-card">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#0d1628;">
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-front.jpg" alt="SaolaLink V1 PCB Front (STM32F407 + TYVOR)" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:8px;"/>
+                            <img src="/assets/tyvor/thumbs/pcb-mainboard-back.jpg" alt="SaolaLink V1 PCB Back (JST + USB-C + MicroSD)" style="width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:8px;"/>
+                        </div>
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="ĐANG THƯƠNG MẠI · 2 MẶT 3D">PRODUCTION READY · 3D FRONT &amp; BACK</span>
+                                <h3 style="margin:8px 0;" data-vi="Bo Mạch Chính SaolaLink V1 (60.0 × 50.0 mm)">SaolaLink V1 Mainboard (60.0 &times; 50.0 mm)</h3>
+                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Trang bị MCU <strong>STM32F407VETx</strong> (168 MHz), <strong>EdgeTX 3.0.0</strong> (<code>saolalinkv1</code>), nguồn analog riêng +3.3VA cho 2 gimbal Hall, Buck 5V TPS564252, loa LM4871, khe MicroSD và 2 cổng USB-C độc lập.">Powered by <strong>STM32F407VETx</strong> (168 MHz), <strong>EdgeTX 3.0.0</strong> (<code>saolalinkv1</code>), isolated +3.3VA Hall gimbal rail, TPS564252 5V buck, LM4871 audio amp, MicroSD slot, and dual USB-C ports.</p>
+                            </div>
+                            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                                <a href="/tyvor-v1/" class="button button--primary" style="flex:1;text-align:center;" data-vi="Xem TYVOR V1">TYVOR V1</a>
+                                <a href="/tyvor-edu-diy-kit/" class="button" style="flex:1;text-align:center;" data-vi="Xem Edu DIY Kit">Edu DIY Kit</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tyvor-download-card">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:#0d1628;align-items:center;justify-items:center;">
+                            <img src="/assets/tyvor/rf/top_without_shield.png" alt="Saolatek SL-TX24 1W RF PCB 3D Top" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
+                            <img src="/assets/tyvor/rf/bottom.png" alt="Saolatek SL-TX24 1W RF PCB 3D Bottom" style="width:100%;aspect-ratio:6/5;object-fit:contain;border-radius:8px;"/>
+                        </div>
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="MÔ-ĐUN RF 1W · 2 MẶT 3D">1W ELRS RF MODULE · 3D TOP &amp; BOTTOM</span>
+                                <h3 style="margin:8px 0;" data-vi="Mô-đun RF Saolatek SL-TX24 (40.0 × 30.0 mm)">Saolatek SL-TX24 RF Module (40.0 &times; 30.0 mm)</h3>
+                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Kiến trúc <strong>ESP Main + ESP Backpack</strong>, công suất phát tối đa <strong>1W (30 dBm)</strong> giao thức CRSF 400 kbaud, chân điều khiển quạt tản nhiệt chủ động (FAN + / − / SIG) và đầu nối U.FL ra anten SMA đồng.">In-house <strong>ESP Main + ESP Backpack</strong> architecture up to <strong>1W (30 dBm)</strong> over CRSF 400 kbaud, active cooling fan header (FAN + / − / SIG), and U.FL to gold SMA feed.</p>
+                            </div>
+                            <a href="/download/" class="button button--primary" style="text-align:center;margin-top:12px;" data-vi="Tải Firmware saolalinkv1">Download saolalinkv1 Firmware</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tyvor-download-card" style="margin-top:18px;display:grid;grid-template-columns:minmax(260px,1.1fr) 1.4fr;align-items:center;">
+                    <img src="/assets/tyvor/pcb/real-pcb-overhead.jpg" alt="Real Fabricated ENIG Gold SaolaLink V1 and SL-TX24 PCBs" style="width:100%;height:100%;min-height:220px;object-fit:cover;"/>
+                    <div class="dl-body">
+                        <div>
+                            <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="ẢNH CHỤP MẠCH THỰC TẾ · PHỦ VÀNG ENIG">REAL FABRICATED BATCH · ENIG GOLD</span>
+                            <h3 style="margin:8px 0;" data-vi="Lô Mạch Gia Công Thực Tế SaolaLink V1 &amp; SL-TX24">Real Production Batch — SaolaLink V1 &amp; SL-TX24</h3>
+                            <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Bo mạch đa lớp phủ vàng ENIG chống oxy hóa sản xuất cho dòng <strong>TYVOR V1</strong> &amp; <strong>Edu DIY Kit</strong>: bên trái là bo chính SaolaLink V1 (logo TYVOR), bên phải là panel mô-đun RF SL-TX24 2.4 GHz.">Multi-layer ENIG gold production boards manufactured for <strong>TYVOR V1</strong> &amp; <strong>Edu DIY Kit</strong>: SaolaLink V1 mainboards (left, TYVOR silkscreen) and SL-TX24 2.4 GHz RF panels (right).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: SAOLALINK V2 -->
+            <div class="tyvor-ver-panel" data-ver-panel="v2">
+                <div class="tyvor-grid-2">
+                    <div class="tyvor-download-card">
+                        <img src="/assets/tyvor/pcb/saolalink-v2-top.jpg" alt="SaolaLink V2 Compact Gamepad PCB" style="width:100%;aspect-ratio:16/10;object-fit:cover;background:#0d1628;"/>
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="PHIÊN BẢN TỐI ƯU GỌN · PRO GAMEPAD">COMPACT R&amp;D · PRO GAMEPAD PCB</span>
+                                <h3 style="margin:8px 0;" data-vi="Bo Mạch SaolaLink V2 (56.0 × 57.1 mm)">SaolaLink V2 Mainboard (56.0 &times; 57.1 mm)</h3>
+                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Thiết kế lại thành dạng vuông mật độ cao dành riêng cho <strong>TYVOR Pro (Gamepad)</strong>: tích hợp USB-C cạnh trên, khe thẻ MicroSD trên bo, đầu nối màn hình cáp dẹt FPC, mảng phím bấm chiến thuật và liên kết RF ExpressLRS 1W.">High-density square mainboard engineered for <strong>TYVOR Pro (Gamepad)</strong>: top-edge USB-C, onboard MicroSD slot, flat FPC display header, tactile gamepad array, and 1W ExpressLRS RF.</p>
+                            </div>
+                            <a href="/tyvor-pro-gamepad/" class="button button--primary" style="text-align:center;margin-top:12px;" data-vi="Xem TYVOR Pro Gamepad">Explore TYVOR Pro Gamepad</a>
+                        </div>
+                    </div>
+                    <div class="tyvor-download-card">
+                        <div class="dl-body" style="justify-content:center;">
+                            <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="CẢI TIẾN CHÍNH SO VỚI V1">KEY OPTIMIZATIONS OVER V1</span>
+                            <h3 style="margin:10px 0 12px;" data-vi="Tối Ưu Không Gian &amp; Độ Bền Cho Thân Máy Gamepad">Space &amp; Ergonomic Optimization for Gamepad Form Factor</h3>
+                            <ul style="color:#42526e;font-size:14px;line-height:1.75;padding-left:18px;margin:0;">
+                                <li data-vi="<strong>Giảm độ dày tổng thể:</strong> Chuyển toàn bộ kết nối màn hình sang cáp FPC và bố trí cụm linh kiện thấp để vừa vỏ tay cầm dạng Gamepad."><strong>Reduced Stack Height:</strong> Switched display interconnect to low-profile FPC and slimmed component height for compact gamepad shells.</li>
+                                <li data-vi="<strong>Tích hợp RF công suất cao:</strong> Tối ưu đường dẫn RF 2.4 GHz 1W và tản nhiệt ngay trong thân máy mỏng."><strong>High-Power RF Routing:</strong> Optimized 1W 2.4 GHz RF layout and thermal path inside a thin enclosure.</li>
+                                <li data-vi="<strong>Giữ nguyên hệ sinh thái EdgeTX 3.0:</strong> Dùng chung bộ công cụ firmware, Lua script và cấu trúc telemetry của SaolaLink."><strong>Shared EdgeTX 3.0 Ecosystem:</strong> Maintains full compatibility with SaolaLink firmware tooling, Lua scripts, and CRSF telemetry.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: TAB 7 SMART RC -->
+            <div class="tyvor-ver-panel" data-ver-panel="tab7">
+                <div class="tyvor-grid-2">
+                    <div class="tyvor-download-card">
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="NGHIÊN CỨU PHÁT TRIỂN · ANDROID 7 INCH">R&amp;D PLATFORM · 7&quot; ANDROID SMART RC</span>
+                                <h3 style="margin:10px 0 8px;" data-vi="Kiến Trúc Kép: Lõi RC ExpressLRS + Cụm Xử Lý Android 7&quot;">Dual-Domain Architecture: ELRS RC Core + 7&quot; Android Compute</h3>
+                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Dành cho dòng <strong>TYVOR Tab 7</strong>: tách biệt hoàn toàn vi điều khiển thời gian thực (đọc Gimbal Hall, công tắc, phát sóng ExpressLRS 1W an toàn tuyệt đối) với bộ xử lý Android chạy bản đồ, QGroundControl &amp; truyền hình ảnh số HD.">Engineered for <strong>TYVOR Tab 7</strong>: isolates the real-time RC microcontroller (Hall gimbals, safety switches, 1W ELRS uplink) from the Android compute module running maps, QGroundControl, and HD video downlink.</p>
+                            </div>
+                            <a href="/tyvor-tab-7/" class="button button--primary" style="text-align:center;margin-top:14px;" data-vi="Xem TYVOR Tab 7">Explore TYVOR Tab 7</a>
+                        </div>
+                    </div>
+                    <div class="tyvor-download-card">
+                        <div class="dl-body">
+                            <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="ĐẶC ĐIỂM KỸ THUẬT LÕI">CORE TECHNICAL HIGHLIGHTS</span>
+                            <ul style="color:#42526e;font-size:14px;line-height:1.75;padding-left:18px;margin:12px 0 0;">
+                                <li data-vi="<strong>An toàn bay độc lập:</strong> Dù ứng dụng Android khởi động lại, mạch điều khiển RC &amp; sóng ELRS 1W vẫn duy trì điều khiển UAV liên tục."><strong>Fail-Safe Isolation:</strong> Even if Android apps restart, the dedicated RC MCU &amp; 1W ELRS link keep uninterrupted UAV control.</li>
+                                <li data-vi="<strong>Cầu nối MAVLink / CRSF nội bộ:</strong> Truyền telemetry trực tiếp từ mô-đun RF sang màn hình cảm ứng 7 inch không cần dây ngoài."><strong>Internal MAVLink / CRSF Bridge:</strong> Streams live telemetry directly from the RF stage to the 7&quot; touchscreen with zero external cables.</li>
+                                <li data-vi="<strong>Hỗ trợ nhận video số độ trễ thấp:</strong> Tích hợp gọn cho nhiệm vụ khảo sát, nông nghiệp và FPV công nghiệp."><strong>Low-Latency Digital Video Ready:</strong> Built for surveying, inspection, and industrial UAV field missions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: GCS 10 INDUSTRIAL -->
+            <div class="tyvor-ver-panel" data-ver-panel="gcs10">
+                <div class="tyvor-grid-2">
+                    <div class="tyvor-download-card">
+                        <div class="dl-body">
+                            <div>
+                                <span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="TRẠM ĐIỀU KHIỂN MẶT ĐẤT · 10 INCH CÔNG NGHIỆP">INDUSTRIAL GCS · 10&quot; GROUND STATION</span>
+                                <h3 style="margin:10px 0 8px;" data-vi="Kiến Trúc Đa Băng Tần &amp; I/O Công Nghiệp — TYVOR GCS 10">Multi-Band RF &amp; Industrial I/O — TYVOR GCS 10</h3>
+                                <p style="font-size:14px;color:#42526e;line-height:1.6;" data-vi="Phát triển cho các nhiệm vụ UAV tải trọng lớn (như <strong>Vatomus 850</strong> &amp; <strong>First Aid S1100</strong>): kết hợp cụm điều khiển vật lý chuẩn công nghiệp, màn hình 10 inch siêu sáng ngoài trời và hệ thống truyền dẫn tầm xa song công.">Built for heavy-lift &amp; mission-critical UAVs (such as <strong>Vatomus 850</strong> &amp; <strong>First Aid S1100</strong>): combines industrial physical controls, a 10&quot; sunlight-readable display, and long-range duplex data/video links.</p>
+                            </div>
+                            <a href="/tyvor-gcs-10/" class="button button--primary" style="text-align:center;margin-top:14px;" data-vi="Xem TYVOR GCS 10">Explore TYVOR GCS 10</a>
+                        </div>
+                    </div>
+                    <div class="tyvor-download-card">
+                        <div class="dl-body">
+                            <span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="MỞ RỘNG &amp; TÙY BIẾN OEM/ODM">INDUSTRIAL EXPANSION &amp; OEM/ODM</span>
+                            <ul style="color:#42526e;font-size:14px;line-height:1.75;padding-left:18px;margin:12px 0 0;">
+                                <li data-vi="<strong>Đa liên kết RF:</strong> Hỗ trợ song song ExpressLRS 2.4 GHz 1W cùng mô-đun datalink tầm xa 900 MHz / 2.4 GHz / 5.8 GHz."><strong>Multi-Link RF Bay:</strong> Supports 2.4 GHz 1W ELRS alongside long-range 900 MHz / 2.4 GHz / 5.8 GHz digital datalinks.</li>
+                                <li data-vi="<strong>Cổng giao tiếp công nghiệp:</strong> Ethernet RJ45, HDMI xuất màn hình phụ, USB-C dữ liệu &amp; Dual UART telemetry."><strong>Industrial I/O:</strong> Ethernet RJ45, HDMI external monitor output, USB-C data, and dual UART telemetry buses.</li>
+                                <li data-vi="<strong>Tùy biến theo yêu cầu dự án:</strong> Hỗ trợ đặt hàng ODM/OEM bo mạch, gán công tắc tải trọng và firmware riêng."><strong>Custom ODM/OEM Ready:</strong> Customizable PCB pinouts, payload switches, and mission-specific firmware.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="tyvor-section-card">
-            <h2 style="margin-top:0;">SaolaLink V1 vs SaolaLink V2 — Custom PCB Engineering</h2>
-            <p style="color:#42526e;">Rendered directly from our production 3D CAD assemblies (<code>saolalink v1.stl</code> and <code>saolalink v2.stl</code>), our two core mainboards power both our current Base/Education controllers and our upcoming Pro Gamepad platform.</p>
-            <div class="tyvor-grid-2" style="margin-top:20px;">
-                <div class="tyvor-download-card">
-                    <img src="/assets/tyvor/pcb/saolalink-v1-top.jpg" alt="SaolaLink V1 PCB" style="aspect-ratio:1/1;"/>
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill">BASE &amp; EDU DIY KIT PCB</span>
-                            <h3 style="margin:8px 0;">SaolaLink V1 Mainboard (60.0 &times; 50.0 mm)</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;">Powers <strong>TYVOR V1 (Base)</strong> and <strong>TYVOR Edu DIY Kit</strong>. Features central high-pin-count EdgeTX MCU, precision Hall-effect gimbal ADC channels, integrated 1W ExpressLRS 2.4 GHz RF module interface, 128&times;64 LCD driver, and USB-C QC3 power regulation.</p>
-                        </div>
-                        <a href="/tyvor-v1-base/" class="button button--primary" style="text-align:center;margin-top:12px;">Explore TYVOR V1 (Base)</a>
-                    </div>
-                </div>
-                <div class="tyvor-download-card">
-                    <img src="/assets/tyvor/pcb/saolalink-v2-top.jpg" alt="SaolaLink V2 PCB" style="aspect-ratio:1/1;"/>
-                    <div class="dl-body">
-                        <div>
-                            <span class="tyvor-status-pill tyvor-status-pill--orange">PRO GAMEPAD PCB</span>
-                            <h3 style="margin:8px 0;">SaolaLink V2 Mainboard (56.0 &times; 57.1 mm)</h3>
-                            <p style="font-size:14px;color:#42526e;line-height:1.6;">Powers the upcoming <strong>TYVOR Pro (Gamepad Edition)</strong>. Ultra-compact square high-density PCB integrating top-edge USB-C, onboard MicroSD card slot, compact FPC display connector, tactile button array, and 1W ExpressLRS 2.4 GHz RF link.</p>
-                        </div>
-                        <a href="/tyvor-pro-gamepad/" class="button button--primary" style="text-align:center;margin-top:12px;">Explore TYVOR Pro Gamepad</a>
-                    </div>
-                </div>
-            </div>
+            <h2 style="margin-top:0;" data-vi="Bảng So Sánh Nhanh Các Phiên Bản Phần Cứng TYVOR">Quick Comparison — TYVOR Hardware Generations</h2>
+            <table class="tyvor-spec-table">
+                <thead>
+                    <tr>
+                        <th data-vi="Phiên bản">Edition</th>
+                        <th data-vi="Bo mạch chính">Mainboard</th>
+                        <th data-vi="Vi điều khiển / Xử lý">MCU / Compute</th>
+                        <th data-vi="Mô-đun RF">RF Architecture</th>
+                        <th data-vi="Màn hình &amp; HĐH">Display &amp; OS</th>
+                        <th data-vi="Trạng thái">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>TYVOR V1 &amp; Edu Kit</strong></td>
+                        <td>SaolaLink V1 (60×50 mm)</td>
+                        <td>STM32F407VETx (168 MHz)</td>
+                        <td>SL-TX24 1W ELRS 2.4 GHz</td>
+                        <td>OLED 128×64 · EdgeTX 3.0.0</td>
+                        <td><span class="tyvor-ver-badge tyvor-ver-badge--live" data-vi="Đang thương mại">Production</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TYVOR Pro Gamepad</strong></td>
+                        <td>SaolaLink V2 (56×57.1 mm)</td>
+                        <td>STM32F4 / Compact Core</td>
+                        <td>Integrated 1W ELRS 2.4 GHz</td>
+                        <td>FPC Display · EdgeTX 3.0</td>
+                        <td><span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="Tối ưu R&amp;D">R&amp;D</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TYVOR Tab 7</strong></td>
+                        <td>SaolaLink Smart Core</td>
+                        <td>RC MCU + Android SoC</td>
+                        <td>1W ELRS + Digital Video</td>
+                        <td>7&quot; Touch · Android + EdgeTX</td>
+                        <td><span class="tyvor-ver-badge tyvor-ver-badge--rd" data-vi="Lộ trình phát triển">Roadmap</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TYVOR GCS 10</strong></td>
+                        <td>Industrial GCS Core</td>
+                        <td>Dual-Domain Compute</td>
+                        <td>Multi-Band RF + Long-Range</td>
+                        <td>10&quot; Daylight · QGC / MP</td>
+                        <td><span class="tyvor-ver-badge tyvor-ver-badge--pro" data-vi="Dự án OEM/ODM">Industrial / ODM</span></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const tabs = document.querySelectorAll('[data-ver-tab]');
+                const panels = document.querySelectorAll('[data-ver-panel]');
+                tabs.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.getAttribute('data-ver-tab');
+                        tabs.forEach(t => {
+                            const active = t === btn;
+                            t.classList.toggle('is-active', active);
+                            t.setAttribute('aria-selected', active ? 'true' : 'false');
+                        });
+                        panels.forEach(p => {
+                            p.classList.toggle('is-active', p.getAttribute('data-ver-panel') === target);
+                        });
+                    });
+                });
+            });
+        </script>
 
         <div class="tyvor-grid-2" style="margin-bottom:28px;">
             <div class="tyvor-section-card" style="margin-bottom:0;">
-                <h2 style="margin-top:0;">1. Integrated 1W ExpressLRS 2.4 GHz RF Module</h2>
+                <h2 style="margin-top:0;" data-vi="1. Mô-đun RF ExpressLRS 2.4 GHz 1W Tích Hợp">1. Integrated 1W ExpressLRS 2.4 GHz RF Module</h2>
                 <ul style="color:#42526e;line-height:1.75;padding-left:20px;">
-                    <li><strong>Up to 1W (1000 mW) Output Power:</strong> Confident long-range control and interference resilience across 2.400 – 2.480 GHz.</li>
-                    <li><strong>Up to 16 Channels:</strong> Low-latency proportional stick control, arm/mode switches, and real-time receiver telemetry.</li>
-                    <li><strong>Threaded Gold SMA T-Antenna:</strong> Detachable for compact transport or swapping to directional 2.4 GHz antennas.</li>
-                    <li><strong>External Nano Module Bay:</strong> Add sub-GHz (868/915 MHz) or specialized industrial RF links whenever needed.</li>
+                    <li data-vi="<strong>Công suất phát đến 1W (1000 mW):</strong> Điều khiển tầm xa ổn định, chống nhiễu cao trên băng tần 2.400 – 2.480 GHz."><strong>Up to 1W (1000 mW) Output Power:</strong> Confident long-range control and interference resilience across 2.400 – 2.480 GHz.</li>
+                    <li data-vi="<strong>Hỗ trợ 16–32 kênh (CRSF 400 kbaud):</strong> Độ trễ cực thấp, cài sẵn 12 kênh trên DRONE FPV &amp; DRONE SIM kèm telemetry thời gian thực."><strong>16–32 Channels (CRSF 400 kbaud):</strong> Ultra-low-latency stick control, pre-mapped 12 CH profiles, and real-time telemetry.</li>
+                    <li data-vi="<strong>Ăng-ten chữ T đầu nối đồng SMA:</strong> Tháo rời gọn nhẹ khi di chuyển hoặc dễ dàng thay thế ăng-ten định hướng 2.4 GHz."><strong>Threaded Gold SMA T-Antenna:</strong> Detachable for compact transport or swapping to directional 2.4 GHz antennas.</li>
+                    <li data-vi="<strong>Cổng mở rộng AUX UART 3.3V:</strong> Linh hoạt mở rộng mô-đun truyền nhận và thiết bị ngoại vi công nghiệp."><strong>AUX UART 3.3V Expansion:</strong> Flexible support for external RF links and industrial UAV telemetry accessories.</li>
                 </ul>
             </div>
             <div class="tyvor-section-card" style="margin-bottom:0;">
-                <h2 style="margin-top:0;">2. Pre-Installed EdgeTX Open-Source OS</h2>
+                <h2 style="margin-top:0;" data-vi="2. Hệ Điều Hành EdgeTX 3.0.0 Cài Sẵn">2. Pre-Installed EdgeTX 3.0.0 Open-Source OS</h2>
                 <ul style="color:#42526e;line-height:1.75;padding-left:20px;">
-                    <li><strong>Unlimited Model Profiles &amp; Mixing:</strong> Configure FPV drones, VTOLs, rovers, gimbal payloads, and autonomous safety switches.</li>
-                    <li><strong>USB-C &amp; MicroSD Updates:</strong> Flash firmware, manage models with EdgeTX Companion, or fly PC flight simulators over USB-C.</li>
-                    <li><strong>ExpressLRS Lua Integration:</strong> Adjust TX power (up to 1W), packet rate, and binding phrase directly on the controller screen.</li>
-                    <li><strong>Open Ecosystem:</strong> Compatible with ArduPilot, PX4, Betaflight, INAV, and Saolatek UAV platforms.</li>
+                    <li data-vi="<strong>Target phần cứng riêng (<code>saolalinkv1</code>):</strong> Cấu hình không giới hạn profile bay cho FPV drone, VTOL, xe tự hành và robot."><strong>Dedicated Target (<code>saolalinkv1</code>):</strong> Unlimited model profiles &amp; mixing for FPV drones, VTOLs, rovers, and robotics.</li>
+                    <li data-vi="<strong>2 cổng USB-C riêng biệt:</strong> Cổng Trái sạc pin 2S; cổng Phải chơi Simulator (HID), đọc thẻ MicroSD, Serial VCP &amp; nạp DFU."><strong>Dual Dedicated USB-C Ports:</strong> Left for 2S charging; Right for PC Simulator (HID), MicroSD storage, Serial VCP &amp; DFU flashing.</li>
+                    <li data-vi="<strong>Tích hợp sẵn <code>elrsV3.lua</code>:</strong> Chỉnh công suất phát, Packet Rate (250Hz/500Hz) và Bind trực tiếp trên màn hình OLED 128×64."><strong>Preloaded <code>elrsV3.lua</code>:</strong> Configure TX power, packet rate (250Hz/500Hz), and binding directly on the 128×64 OLED.</li>
+                    <li data-vi="<strong>Hệ sinh thái mở:</strong> Tương thích hoàn toàn ArduPilot, PX4, Betaflight, INAV và các nền tảng UAV của Saolatek."><strong>Open Ecosystem:</strong> Compatible with ArduPilot, PX4, Betaflight, INAV, and Saolatek UAV platforms.</li>
                 </ul>
             </div>
         </div>

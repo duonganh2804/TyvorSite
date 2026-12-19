@@ -201,90 +201,102 @@
     </div>
         <div class="tyvor-hero-band">
             <div>
-                <span class="tyvor-status-pill" style="background:rgba(249,107,31,0.2);color:#ff9d66;">CURRENT FLAGSHIP · 1W ELRS 2.4 GHz</span>
-                <h1 style="font-size:40px;line-height:1.15;margin:10px 0 16px;">TYVOR V1 (Base)<br/>Aware in Control.</h1>
-                <p style="font-size:16px;margin-bottom:24px;">Compact in your palm. Precise in every signal. Built on our in-house <strong>SaolaLink V1 PCB (60.0 &times; 50.0 mm)</strong> with an integrated <strong>1W ExpressLRS 2.4 GHz RF module</strong>, open-source <strong>EdgeTX</strong>, 4-bearing <strong>Hall-effect gimbals</strong>, and brushed <strong>Titanium Silver</strong> anodized aluminum finish.</p>
-                <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                    <a href="/tyvor-v1-base/" class="button button--primary">View Product &amp; Specs</a>
-                    <a href="/edgetx-elrs/" class="button" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">Inspect SaolaLink V1/V2 PCBs</a>
-                    <a href="/assets/tyvor/downloads/TYVOR-V1-Brochure-Saolatek.pdf" download class="button" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">Download Brochure</a>
+                <span class="tyvor-status-pill" style="background:rgba(249,107,31,0.2);color:#ff9d66;" data-vi="FLAGSHIP HIỆN TẠI · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0">CURRENT FLAGSHIP · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0</span>
+                <h1 style="font-size:40px;line-height:1.15;margin:10px 0 16px;" data-vi="TYVOR V1 (Base)<br/>Làm Chủ Điều Khiển.">TYVOR V1 (Base)<br/>Aware in Control.</h1>
+                <p style="font-size:16px;margin-bottom:24px;" data-vi="Phát triển trên bo mạch chính <strong>SaolaLink V1 (STM32F407VETx)</strong>, tích hợp sẵn mô-đun <strong>ExpressLRS 2.4 GHz (CRSF 400 kbaud)</strong>, hệ điều hành <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>), 2 cổng <strong>USB Type-C</strong> riêng biệt (Sạc 2S &amp; Dữ liệu) và mặt trước nhôm phay xước <strong>Titanium Silver</strong>.">Built on our in-house <strong>SaolaLink V1 PCB (STM32F407VETx)</strong> with an integrated <strong>ExpressLRS 2.4 GHz RF module (CRSF 400 kbaud)</strong>, custom <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>), dual dedicated <strong>USB Type-C</strong> ports (2S Charge &amp; Data), and brushed <strong>Titanium Silver</strong> aluminum finish.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="button button--primary" data-tyvor-add-cart="tyvor-v1-base" data-vi="Thêm vào Báo giá">Add to Quote Cart</button>
+                    <a href="/tyvor-v1-base/" class="button" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);" data-vi="Xem Sản Phẩm &amp; Ảnh">View Product &amp; Gallery</a>
+                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="button" style="background:rgba(255,255,255,0.10);color:#fff;border-color:rgba(255,255,255,0.28);" data-vi="Tải Hướng Dẫn (PDF)">Download Guide (PDF)</a>
                 </div>
             </div>
-            <div>
-                <img src="/assets/tyvor/cutouts/tyvor-v1-titanium-34.png" alt="TYVOR V1 Titanium Silver" style="background:transparent;"/>
+            <div style="display:flex;align-items:center;justify-content:center;">
+                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-real.jpg" alt="TYVOR V1 Titanium Silver" style="max-height:420px;width:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.45);"/>
             </div>
         </div>
 
         <div class="tyvor-kpi-grid">
-            <div class="tyvor-kpi-card"><div class="kpi-val">1W ELRS</div><div class="kpi-lbl">Built-in 2.4 GHz RF module (up to 1000 mW) + Nano bay</div></div>
-            <div class="tyvor-kpi-card"><div class="kpi-val">16 Channels</div><div class="kpi-lbl">Full proportional &amp; switch telemetry channels</div></div>
-            <div class="tyvor-kpi-card"><div class="kpi-val">Hall 4-Bearing</div><div class="kpi-lbl">Contactless magnetic gimbals with tension adjustment</div></div>
-            <div class="tyvor-kpi-card"><div class="kpi-val">2 &times; 18650</div><div class="kpi-lbl">Removable cells (6.6–8.4V DC) &amp; USB-C QC3 charging</div></div>
+            <div class="tyvor-kpi-card">
+                <div class="kpi-val">STM32F407</div>
+                <div class="kpi-lbl" data-vi="ARM Cortex-M4F 168 MHz · EdgeTX 3.0.0 (target saolalinkv1)">ARM Cortex-M4F 168 MHz · EdgeTX 3.0.0 (target saolalinkv1)</div>
+            </div>
+            <div class="tyvor-kpi-card">
+                <div class="kpi-val">ELRS 2.4 GHz</div>
+                <div class="kpi-lbl" data-vi="RF nội tích hợp CRSF 400 kbaud · đầu nối ăng-ten SMA">Built-in RF CRSF 400 kbaud · detachable brass SMA antenna</div>
+            </div>
+            <div class="tyvor-kpi-card">
+                <div class="kpi-val">16–32 CH</div>
+                <div class="kpi-lbl" data-vi="Cài sẵn 12 kênh trên DRONE FPV &amp; DRONE SIM">Pre-configured 12 channels on DRONE FPV &amp; DRONE SIM</div>
+            </div>
+            <div class="tyvor-kpi-card">
+                <div class="kpi-val">2 &times; USB-C</div>
+                <div class="kpi-lbl" data-vi="Cổng Trái: Sạc pin 2S (6.0–8.4V) · Cổng Phải: HID / SD / VCP / DFU">Left: 2S Li-ion Charging (6.0–8.4V) · Right: HID / SD / VCP / DFU</div>
+            </div>
         </div>
 
         <div class="tyvor-section-card">
-            <h2 style="margin-top:0;">10-Point Control Layout — Every Input Within Thumb's Reach</h2>
-            <img src="/assets/tyvor/brochure/brochure-p3.jpg" alt="TYVOR V1 10-Point Control Layout" class="tyvor-brochure-img"/>
-            <div class="tyvor-callout-grid"><div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">01</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Detachable T-Style External Antenna</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Threaded gold SMA connector on top — tuned for 2.4 GHz 1W ExpressLRS transmission and quick detachment.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">02</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Dual Shoulder Switches</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Positioned naturally beneath both index fingers for instant flight-mode switching without leaving the sticks.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">03</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Front Toggle Switches</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Two tactile metal toggle switches on the upper deck for arming, safety interlock, and auxiliary functions.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">04</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Dual Linear Rotary Dials</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Smooth knurled rotary pots for camera gimbal pitch, gain tuning, or proportional payload control.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">05</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Center Function Button</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Freely assignable central push button for instant telemetry reset, timer trigger, or EdgeTX special functions.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">06</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">4-Bearing Hall-Effect Gimbals</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Contactless magnetic sensing with quad ball bearings and adjustable spring tension for crisp, zero-drift control.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">07</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Dual Mid-Deck Function Keys</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Two recessed tactile utility keys positioned cleanly below the laser-etched emblem.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">08</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">128×64 Backlit Monochrome LCD</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">High-contrast telemetry display showing flight mode, battery voltage, arm status, RF link quality, and EdgeTX menus.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">09</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">4-Way Directional D-Pad</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Dedicated physical navigation cluster on the lower-left deck for fast menu traversal.</span></div>
-        </div>
-<div class="tyvor-callout-item">
-            <div class="tyvor-callout-num">10</div>
-            <div><strong style="display:block;color:#0b2247;margin-bottom:4px;">Precision Scroll Wheel</strong><span style="font-size:13.5px;color:#42526e;line-height:1.5;">Tactile rotary encoder on the lower-right deck for rapid selection and confirmation in EdgeTX.</span></div>
-        </div></div>
+            <h2 style="margin-top:0;" data-vi="Tổng Quan 19 Điểm Điều Khiển &amp; Kết Nối — TYVOR V1">19-Point Control &amp; Interface Overview — TYVOR V1</h2>
+            <p style="color:#42526e;margin-bottom:18px;" data-vi="Sơ đồ chính thức từ Hướng dẫn Sử dụng TYVOR V1 (Rev 1.0) — đầy đủ 6 công tắc SA–SF, 2 chiết áp S1/S2, 2 cổng USB-C độc lập, cụm phím điều hướng, con lăn Encoder và màn hình OLED 128×64.">Official layout from the TYVOR V1 Quick Start Guide (Rev 1.0) — featuring 6 switches (SA–SF), 2 rotary pots (S1/S2), dual dedicated USB-C ports, D-pad, rotary encoder, and 128×64 OLED display.</p>
+            <img src="/assets/tyvor/thumbs/tyvor-v1-19point-diagram.jpg" alt="TYVOR V1 19-Point Control Diagram" class="tyvor-brochure-img" style="max-width:760px;margin:0 auto 24px;display:block;border-radius:14px;"/>
+            <div class="tyvor-callout-grid">
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">01</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Công tắc vai trái SA (2 nấc)">Left Shoulder Switch SA (2-Pos)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH9 · dễ thao tác bằng ngón trỏ trái.">Default CH9 · ergonomic left index finger switch.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">02</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Nút nhấn vai trái SE (nhả)">Left Shoulder Momentary SE</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH11 · nút nhấn nhả tức thời.">Default CH11 · momentary push button.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num" style="background:#0ea5e9;">03</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="USB-C Trái: Cổng sạc pin 2S">Left USB-C: 2S Battery Charging</strong><span style="font-size:13px;color:#42526e;" data-vi="Chỉ dùng sạc pin 2S Li-ion / LiPo (6.0V – 8.4V).">Dedicated 2S Li-ion / LiPo charging port (6.0V – 8.4V).</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">04</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Ăng-ten ELRS 2.4 GHz (SMA)">2.4 GHz ELRS T-Antenna (SMA)</strong><span style="font-size:13px;color:#42526e;" data-vi="Đầu nối ren đồng SMA tháo rời; luôn gắn trước khi bật nguồn.">Detachable gold SMA antenna; always attach before power-on.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num" style="background:#0ea5e9;">05</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="USB-C Phải: Giả lập / SD / DFU">Right USB-C: Simulator / SD / DFU</strong><span style="font-size:13px;color:#42526e;" data-vi="Kết nối PC cho USB Joystick (HID), thẻ nhớ SD, Serial VCP &amp; nạp DFU.">PC data port for HID Joystick, USB Storage, Serial VCP &amp; DFU flashing.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">06</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Nút nhấn vai phải SF (2 nấc)">Right Shoulder Button SF (2-Pos)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH12 · chuyển đổi chức năng nhanh.">Default CH12 · quick auxiliary toggle.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">07</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Công tắc vai phải SD (2 nấc)">Right Shoulder Switch SD (2-Pos)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH10 · thao tác bằng ngón trỏ phải.">Default CH10 · right index finger switch.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">08</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Công tắc SB (3 nấc)">Front Switch SB (3-Pos)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH5 · ARM / Khóa động cơ (AUX1).">Default CH5 · ARM / Motor Safety (AUX1).</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">09</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Chiết áp xoay S1 (P1)">Rotary Potentiometer S1 (P1)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH7 (AUX3) · xoay tuyến tính mượt.">Default CH7 (AUX3) · smooth linear analog dial.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">10</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Nút nguồn PWR">Power Button (PWR)</strong><span style="font-size:13px;color:#42526e;" data-vi="Giữ 1.2 giây để bật nguồn · giữ 1.75 giây để tắt nguồn.">Hold 1.2s to power on · hold 1.75s to power off.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">11</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Chiết áp xoay S2 (P2)">Rotary Potentiometer S2 (P2)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH8 (AUX4) · chỉnh gimbal camera / độ lợi.">Default CH8 (AUX4) · camera pitch or gain tuning.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">12</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Công tắc SC (3 nấc)">Front Switch SC (3-Pos)</strong><span style="font-size:13px;color:#42526e;" data-vi="Mặc định CH6 · Chế độ bay 3 nấc (AUX2).">Default CH6 · 3-position Flight Mode (AUX2).</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">13</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Gimbal Trái (LV / LH)">Left Gimbal (LV / LH)</strong><span style="font-size:13px;color:#42526e;" data-vi="CH3 Throttle &amp; CH4 Yaw · nguồn analog riêng +3.3VA.">CH3 Throttle &amp; CH4 Yaw · dedicated +3.3VA analog rail.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">14</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Nút Trim Trái (T1 / T2)">Left Trim Key (T1 / T2)</strong><span style="font-size:13px;color:#42526e;" data-vi="Tinh chỉnh điểm giữa trục trái; nhấn giữ dịch liên tục.">Fine-tune left stick center; hold for continuous trim.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">15</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Nút Trim Phải (T3 / T4)">Right Trim Key (T3 / T4)</strong><span style="font-size:13px;color:#42526e;" data-vi="Tinh chỉnh điểm giữa trục phải; nhấn giữ dịch liên tục.">Fine-tune right stick center; hold for continuous trim.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">16</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Gimbal Phải (RV / RH)">Right Gimbal (RV / RH)</strong><span style="font-size:13px;color:#42526e;" data-vi="CH1 Roll &amp; CH2 Pitch · cảm biến Hall 4 bạc đạn.">CH1 Roll &amp; CH2 Pitch · 4-bearing Hall-effect gimbal.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">17</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Cụm 4 nút điều hướng (D-Pad)">4-Way Navigation D-Pad</strong><span style="font-size:13px;color:#42526e;" data-vi="RTN (Trên), TELE (Dưới), PAGE&lt; (Trái), PAGE&gt; (Phải).">RTN (Up), TELE (Down), PAGE&lt; (Left), PAGE&gt; (Right).</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">18</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Màn hình OLED 128×64">128×64 Monochrome OLED</strong><span style="font-size:13px;color:#42526e;" data-vi="Driver SSD1309 (SPI3) · hiển thị TYVOR HOME, Telemetry &amp; EdgeTX.">SSD1309 driver (SPI3) · displays TYVOR HOME, telemetry &amp; EdgeTX.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">19</div><div><strong style="display:block;color:#0b2247;margin-bottom:2px;" data-vi="Con lăn Encoder + ENTER">Rotary Encoder + ENTER</strong><span style="font-size:13px;color:#42526e;" data-vi="Xoay 1 nấc = 1 bước; bấm giữa xác nhận / giữ 1s mở SYS.">1 detent = 1 step; press center to confirm / hold 1s for SYS.</span></div></div>
+            </div>
         </div>
 
         <div class="tyvor-section-card">
-            <h2 style="margin-top:0;">Complete Technical Specifications — TYVOR V1 (Base)</h2>
-            <table class="tyvor-spec-table"><tbody><tr><th>Product Model</th><td>TYVOR V1 (Base Edition) — by SAOLATEK</td></tr>
-<tr><th>Release Status</th><td>Current Flagship Product (Available for Commercial Inquiry)</td></tr>
-<tr><th>Core Mainboard PCB</th><td>SaolaLink V1 Custom PCB — 60.0 × 50.0 × 10.1 mm</td></tr>
-<tr><th>Integrated RF Module</th><td>ExpressLRS 2.4 GHz RF Module — Up to 1W (1000 mW) TX Output</td></tr>
-<tr><th>Operating Frequency</th><td>2.400 – 2.480 GHz</td></tr>
-<tr><th>Control Channels</th><td>Up to 16 channels (receiver dependent)</td></tr>
-<tr><th>External Module Bay</th><td>Standard Nano Bay</td></tr>
-<tr><th>Antenna</th><td>Detachable 2.4 GHz T-Style Antenna, Threaded Gold SMA Connector</td></tr>
-<tr><th>Operating System</th><td>EdgeTX Open-Source OS (Pre-Installed)</td></tr>
-<tr><th>Firmware Updates</th><td>USB-C or MicroSD Card</td></tr>
-<tr><th>Display</th><td>128 × 64 Backlit Monochrome LCD</td></tr>
-<tr><th>Gimbals</th><td>Contactless Hall-Effect, 4 Ball Bearings, Adjustable Tension</td></tr>
-<tr><th>Controls</th><td>4 Toggle Switches (2 Shoulder + 2 Front), 2 Rotary Dials, 4-Way D-Pad, Scroll Wheel, 3 Function Keys</td></tr>
-<tr><th>Power & Charging</th><td>2 × 18650 Li-ion (6.6 – 8.4 V DC, cells not included) · Integrated USB-C QC3 Fast Charging</td></tr>
-<tr><th>Finish Options</th><td>Titanium Silver Brushed Anodized Aluminum / Arctic White · Matte Graphite Body · Orange Ergonomic Rear Grips</td></tr>
-<tr><th>Target Applications</th><td>FPV Drones, Research UAVs, Autonomous Vehicles, Vatomus 850 / First Aid S1100 & R&D</td></tr></tbody></table>
+            <h2 style="margin-top:0;" data-vi="Thông Số Kỹ Thuật Chính Thức — TYVOR V1 (SaolaLink V1)">Official Technical Specifications — TYVOR V1 (SaolaLink V1)</h2>
+            <table class="tyvor-spec-table"><tbody>
+                <tr><th data-vi="Vi điều khiển (MCU)">Microcontroller (MCU)</th><td data-vi="STM32F407VETx (ARM Cortex-M4F, 168 MHz, 512 KB Flash, 192 KB SRAM)">STM32F407VETx (ARM Cortex-M4F, 168 MHz, 512 KB Flash, 192 KB SRAM)</td></tr>
+                <tr><th data-vi="Hệ điều hành">Operating System</th><td data-vi="EdgeTX 3.0.0 tùy biến TYVOR (target saolalinkv1)">EdgeTX 3.0.0 TYVOR Edition (target <code>saolalinkv1</code>)</td></tr>
+                <tr><th data-vi="Phát sóng RF nội">Internal RF Module</th><td data-vi="ExpressLRS 2.4 GHz tích hợp, giao thức CRSF 400 kbaud, đầu nối ăng-ten SMA">Integrated ExpressLRS 2.4 GHz, CRSF 400 kbaud protocol, gold SMA connector</td></tr>
+                <tr><th data-vi="Màn hình">Display</th><td data-vi="OLED đơn sắc 128×64 pixel, driver SSD1309, giao tiếp SPI3">Monochrome OLED 128×64 px, SSD1309 driver, SPI3 interface</td></tr>
+                <tr><th data-vi="Số kênh">Control Channels</th><td data-vi="Hỗ trợ đến 16–32 kênh (cài sẵn 12 kênh trên DRONE FPV và DRONE SIM)">Up to 16–32 channels (12 channels pre-mapped on DRONE FPV &amp; DRONE SIM)</td></tr>
+                <tr><th data-vi="Gimbal &amp; Chiết áp">Gimbals &amp; Pots</th><td data-vi="2 Gimbal 4 trục (nguồn analog riêng +3.3VA) + 2 chiết áp xoay S1 / S2">Dual 4-axis Hall gimbals (dedicated +3.3VA analog rail) + 2 rotary pots S1 / S2</td></tr>
+                <tr><th data-vi="Công tắc &amp; Trim">Switches &amp; Trims</th><td data-vi="6 công tắc SA–SF (2 công tắc 3 nấc, 3 công tắc 2 nấc, 1 nút nhả) + 2 cụm Trim T1–T4">6 switches SA–SF (2× 3-pos, 3× 2-pos, 1× momentary) + 2 Trim groups T1–T4</td></tr>
+                <tr><th data-vi="Phím giao diện">Navigation UI</th><td data-vi="Cụm 4 hướng D-pad, con lăn Encoder (1 nấc = 1 bước) + nút ENTER">4-way D-pad, Rotary Encoder (1 detent = 1 step) + ENTER button</td></tr>
+                <tr><th data-vi="Âm thanh &amp; Rung">Audio &amp; Haptics</th><td data-vi="Loa khuếch đại LM4871 (100% âm lượng) + motor rung phản hồi PWM">LM4871 amplified speaker + PWM haptic vibration motor</td></tr>
+                <tr><th data-vi="Nguồn &amp; Đo pin">Power &amp; Voltage Sense</th><td data-vi="Pin 2S Li-ion (6.0V – 8.4V), Buck 5V TPS564252, LDO số &amp; analog riêng, cầu đo 100k/47k">2S Li-ion (6.0V – 8.4V), 5V Buck TPS564252, isolated digital/analog LDOs, 100k/47k divider</td></tr>
+                <tr><th data-vi="2 cổng USB Type-C">Dual USB Type-C Ports</th><td data-vi="Trái: Sạc pin 2S · Phải: Dữ liệu (HID Joystick, Thẻ SD, Serial VCP, Nạp DFU)">Left: 2S Charging · Right: Data (HID Joystick, SD Storage, Serial VCP, DFU Boot)</td></tr>
+                <tr><th data-vi="Lưu trữ &amp; Mở rộng">Storage &amp; Expansion</th><td data-vi="Khe thẻ MicroSD (FAT32, cài sẵn elrsV3.lua &amp; giọng nói), cổng AUX UART 3.3V">MicroSD slot (FAT32, preloaded with elrsV3.lua &amp; voice pack), 3.3V AUX UART</td></tr>
+            </tbody></table>
+        </div>
+
+        <div class="tyvor-section-card">
+            <h2 style="margin-top:0;" data-vi="Ánh Xạ 12 Kênh Mặc Định (DRONE FPV &amp; DRONE SIM) &amp; 4 Bước Cài Đặt Nhanh">Default 12-Channel Map (DRONE FPV &amp; DRONE SIM) &amp; 4 Quick Setup Steps</h2>
+            <table class="tyvor-spec-table" style="margin-bottom:24px;">
+                <tbody>
+                    <tr><th>CH1 / CH2</th><td data-vi="<strong>Ail</strong> (Roll — nghiêng trái/phải) &nbsp;·&nbsp; <strong>Ele</strong> (Pitch — chúi/ngửa mũi)"><strong>Ail</strong> (Roll) &nbsp;·&nbsp; <strong>Ele</strong> (Pitch)</td></tr>
+                    <tr><th>CH3 / CH4</th><td data-vi="<strong>Thr</strong> (Throttle — ga lên/xuống) &nbsp;·&nbsp; <strong>Rud</strong> (Yaw — xoay hướng mũi)"><strong>Thr</strong> (Throttle) &nbsp;·&nbsp; <strong>Rud</strong> (Yaw)</td></tr>
+                    <tr><th>CH5 / CH6</th><td data-vi="<strong>SB/SA</strong> (ARM / Khóa động cơ AUX1) &nbsp;·&nbsp; <strong>SC</strong> (Chế độ bay 3 nấc AUX2)"><strong>SB/SA</strong> (ARM / Disarm AUX1) &nbsp;·&nbsp; <strong>SC</strong> (3-Pos Flight Mode AUX2)</td></tr>
+                    <tr><th>CH7 / CH8</th><td data-vi="<strong>S1</strong> (Chiết áp xoay trái AUX3) &nbsp;·&nbsp; <strong>S2</strong> (Chiết áp xoay phải AUX4)"><strong>S1</strong> (Left Pot AUX3) &nbsp;·&nbsp; <strong>S2</strong> (Right Pot AUX4)</td></tr>
+                    <tr><th>CH9 / CH10</th><td data-vi="<strong>SA</strong> (Công tắc vai trái 2 nấc) &nbsp;·&nbsp; <strong>SD</strong> (Công tắc vai phải 2 nấc)"><strong>SA</strong> (Left Shoulder 2-Pos) &nbsp;·&nbsp; <strong>SD</strong> (Right Shoulder 2-Pos)</td></tr>
+                    <tr><th>CH11 / CH12</th><td data-vi="<strong>SE</strong> (Nút nhấn vai trái nhả) &nbsp;·&nbsp; <strong>SF</strong> (Nút nhấn vai phải 2 nấc)"><strong>SE</strong> (Left Shoulder Momentary) &nbsp;·&nbsp; <strong>SF</strong> (Right Shoulder 2-Pos)</td></tr>
+                </tbody>
+            </table>
+            <div class="tyvor-callout-grid">
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">1</div><div><strong style="display:block;color:#0b2247;margin-bottom:4px;" data-vi="Hiệu chuẩn (Calibrate) Gimbal &amp; S1/S2">1. Calibrate Gimbals &amp; S1/S2</strong><span style="font-size:13px;color:#42526e;line-height:1.5;" data-vi="Giữ ENTER 1s (SYS) → PHẢI sang HARDWARE → CALIBRATION → đặt tâm → đẩy hết 4 góc &amp; xoay hết biên S1/S2 → bấm ENTER lưu.">Hold ENTER 1s (SYS) → RIGHT to HARDWARE → CALIBRATION → center sticks → move full range &amp; S1/S2 → press ENTER to save.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">2</div><div><strong style="display:block;color:#0b2247;margin-bottom:4px;" data-vi="Kết nối &amp; Bind ExpressLRS (ELRS)">2. Bind ExpressLRS (ELRS)</strong><span style="font-size:13px;color:#42526e;line-height:1.5;" data-vi="Chọn model DRONE FPV → giữ ENTER 1s (SYS) → mở ExpressLRS (elrsV3.lua) → chọn 250Hz/500Hz, Telem Ratio Std → Bind.">Select DRONE FPV → hold ENTER 1s (SYS) → open ExpressLRS (elrsV3.lua) → set 250Hz/500Hz &amp; Telem Ratio Std → Bind.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">3</div><div><strong style="display:block;color:#0b2247;margin-bottom:4px;" data-vi="Chơi Simulator trên PC (USB-C Phải)">3. PC Simulator (Right USB-C)</strong><span style="font-size:13px;color:#42526e;line-height:1.5;" data-vi="Chọn model DRONE SIM (tắt RF, đủ 12 kênh) → cắm USB-C cổng PHẢI → chọn USB Joystick (HID) → mở Liftoff / Velocidrone / Uncrashed.">Select DRONE SIM (RF off, 12 CH) → plug RIGHT USB-C → choose USB Joystick (HID) → launch Liftoff / Velocidrone / Uncrashed.</span></div></div>
+                <div class="tyvor-callout-item"><div class="tyvor-callout-num">4</div><div><strong style="display:block;color:#0b2247;margin-bottom:4px;" data-vi="Lưu ý An toàn Quan trọng">4. Important Safety Notes</strong><span style="font-size:13px;color:#42526e;line-height:1.5;" data-vi="Không bật nguồn khi chưa gắn ăng-ten SMA; chỉ dùng pin 2S (6.0–8.4V) sạc qua cổng USB-C TRÁI; luôn tháo cánh quạt khi hiệu chuẩn.">Never power on without the SMA antenna attached; use 2S Li-ion/LiPo only (charge via LEFT USB-C); always remove props during setup.</span></div></div>
+            </div>
         </div>
     </div>
 </div>

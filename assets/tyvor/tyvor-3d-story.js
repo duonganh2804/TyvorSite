@@ -227,12 +227,12 @@
             m.rotation.set(rx, ry, 0);
             envScene.add(m);
         };
-        addPanel(0xffffff, 22, 14, 0, 12, 5, Math.PI / 2, 0);
-        addPanel(0xf8fafc, 14, 12, 11, 5, 8, 0, -Math.PI / 3.5);
-        addPanel(0xe2e8f0, 10, 12, -11, 4, 4, 0, Math.PI / 3);
-        addPanel(0x94a3b8, 12, 8, 0, -6, -10, 0, 0);
+        addPanel(0xfffdf8, 22, 14, 0, 12, 5, Math.PI / 2, 0);
+        addPanel(0xf5f4f0, 14, 12, 11, 5, 8, 0, -Math.PI / 3.5);
+        addPanel(0xd8dde4, 10, 12, -11, 4, 4, 0, Math.PI / 3);
+        addPanel(0x475569, 12, 8, 0, -6, -10, 0, 0);
 
-        const rt = pmrem.fromScene(envScene, 0.04);
+        const rt = pmrem.fromScene(envScene, 0.06);
         pmrem.dispose();
         return rt.texture;
     }
@@ -247,6 +247,17 @@
             uvs[i * 2 + 1] = (pos.getY(i) - minY) / spanY;
         }
         geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+
+        // Eliminate CAD triangulation starburst creases around switch/pot holes on the flat front face
+        const norm = geom.attributes.normal;
+        if (norm) {
+            for (let i = 0; i < norm.count; i++) {
+                if (norm.getZ(i) > 0.78) {
+                    norm.setXYZ(i, 0, 0, 1);
+                }
+            }
+            norm.needsUpdate = true;
+        }
     }
 
     function applyPlanarBoundsUVs(geom) {
@@ -287,42 +298,49 @@
         const cadY = yMm => mm(yMm) + offY;
         const cadZ = zMm => mm(zMm) + offZ;
 
-        // Studio PBR Materials — calibrated directly to real physical TYVOR V1 photos (ảnh mẫu.jpg & Mặt sau.jpg)
+        // Photorealistic Studio PBR Materials — calibrated directly to real TYVOR V1 studio photos (tyvor-v1-hero-real.jpg & Mặt sau.jpg)
         const titaniumFaceMat = new THREE.MeshStandardMaterial({
             map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/faceplate-titanium-tyvor.jpg'),
-            color: 0xffffff,
-            roughness: 0.28,
-            metalness: 0.62
+            color: 0xf6f5f2,
+            roughness: 0.34,
+            metalness: 0.72,
+            envMapIntensity: 0.85
         });
         const matteBlackMat = new THREE.MeshStandardMaterial({
-            color: 0x0a0c10,
-            roughness: 0.44,
-            metalness: 0.08
+            color: 0x050608,
+            roughness: 0.56,
+            metalness: 0.04,
+            envMapIntensity: 0.28
         });
         const darkControlMat = new THREE.MeshStandardMaterial({
-            color: 0x080a0e,
-            roughness: 0.30,
-            metalness: 0.14
+            color: 0x040507,
+            roughness: 0.28,
+            metalness: 0.12,
+            envMapIntensity: 0.42
         });
         const gimbalBodyMat = new THREE.MeshStandardMaterial({
-            color: 0x07090d,
-            roughness: 0.26,
-            metalness: 0.20
+            color: 0x040507,
+            roughness: 0.22,
+            metalness: 0.16,
+            envMapIntensity: 0.45
         });
         const chromeMat = new THREE.MeshStandardMaterial({
-            color: 0xeef2f6,
-            roughness: 0.15,
-            metalness: 0.94
+            color: 0xe6e1d8,
+            roughness: 0.22,
+            metalness: 0.92,
+            envMapIntensity: 1.05
         });
         const brassMat = new THREE.MeshStandardMaterial({
-            color: 0xdca432,
-            roughness: 0.19,
-            metalness: 0.94
+            color: 0xe4b84b,
+            roughness: 0.20,
+            metalness: 0.95,
+            envMapIntensity: 1.15
         });
         const orangeGripMat = new THREE.MeshStandardMaterial({
-            color: 0xf45114,
-            roughness: 0.52,
-            metalness: 0.02
+            color: 0xf04e12,
+            roughness: 0.58,
+            metalness: 0.02,
+            envMapIntensity: 0.32
         });
         const pcbOledCarrierMat = new THREE.MeshStandardMaterial({
             map: loadCrispTexture(texLoader, '/assets/tyvor/thumbs/pcb-oled-carrier.jpg'),
@@ -487,29 +505,107 @@
         }
 
         // ------------------------------------------------------------------
-        // 2. OPEN-FRAME 2.4 GHz T-ANTENNA MOUNTED ON THE REAL BRASS SMA
+        // 2. REALISTIC MOLDED 2.4 GHz T-ANTENNA (MATCHING TYVOR V1 STUDIO PHOTO)
         // ------------------------------------------------------------------
         const topY = cadY(65.0);
         const antZ = cadZ(-15.5);
-        const mast = new THREE.Mesh(new THREE.CylinderGeometry(mm(2.0), mm(2.4), mm(32.0), 16), matteBlackMat);
-        mast.position.set(0, topY + mm(15.0), antZ);
-        const antHead = new THREE.Group();
-        antHead.position.set(0, topY + mm(38.0), antZ);
-        const tTop = new THREE.Mesh(new THREE.BoxGeometry(mm(38.0), mm(4.2), mm(3.8)), matteBlackMat); tTop.position.y = mm(9.5);
-        const tBot = new THREE.Mesh(new THREE.BoxGeometry(mm(38.0), mm(4.2), mm(3.8)), matteBlackMat); tBot.position.y = -mm(9.5);
-        const tL = new THREE.Mesh(new THREE.BoxGeometry(mm(4.2), mm(22.5), mm(3.8)), matteBlackMat); tL.position.x = -mm(17.0);
-        const tR = new THREE.Mesh(new THREE.BoxGeometry(mm(4.2), mm(22.5), mm(3.8)), matteBlackMat); tR.position.x = mm(17.0);
-        const tC = new THREE.Mesh(new THREE.BoxGeometry(mm(5.0), mm(19.0), mm(4.2)), matteBlackMat);
-        antHead.add(tTop, tBot, tL, tR, tC);
-        parts.antenna.add(mast, antHead);
-        registerClickable(mast, 1, 'antenna');
-        registerClickable(antHead, 1, 'antenna');
+        const antCoaxMat = new THREE.MeshStandardMaterial({
+            color: 0x06070a,
+            roughness: 0.30,
+            metalness: 0.10,
+            envMapIntensity: 0.46
+        });
+        const antBodyMat = new THREE.MeshStandardMaterial({
+            color: 0x090b0f,
+            roughness: 0.46,
+            metalness: 0.06,
+            envMapIntensity: 0.38
+        });
+
+        const antAssembly = new THREE.Group();
+        antAssembly.position.set(0, topY, antZ);
+
+        // Stepped strain-relief boot directly above brass SMA connector
+        const bootBase = new THREE.Mesh(new THREE.CylinderGeometry(mm(3.0), mm(3.4), mm(3.2), 24), antBodyMat);
+        bootBase.position.y = mm(2.6);
+        const bootNeck = new THREE.Mesh(new THREE.CylinderGeometry(mm(2.35), mm(2.85), mm(4.2), 24), antBodyMat);
+        bootNeck.position.y = mm(6.1);
+
+        // Semi-gloss coaxial shaft
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(mm(1.85), mm(1.95), mm(24.0), 24), antCoaxMat);
+        mast.position.y = mm(19.0);
+
+        // Sculpted flaring Y/T-junction feedpoint hub (beveled ExtrudeGeometry)
+        const hubShape = new THREE.Shape();
+        hubShape.moveTo(mm(-3.1), mm(0));
+        hubShape.lineTo(mm(3.1), mm(0));
+        hubShape.quadraticCurveTo(mm(3.4), mm(5.5), mm(8.4), mm(9.8));
+        hubShape.lineTo(mm(9.0), mm(14.8));
+        hubShape.lineTo(mm(-9.0), mm(14.8));
+        hubShape.lineTo(mm(-8.4), mm(9.8));
+        hubShape.quadraticCurveTo(mm(-3.4), mm(5.5), mm(-3.1), mm(0));
+        const hubGeom = new THREE.ExtrudeGeometry(hubShape, {
+            depth: mm(4.6),
+            bevelEnabled: true,
+            bevelThickness: mm(0.95),
+            bevelSize: mm(0.75),
+            bevelSegments: 4,
+            curveSegments: 16
+        });
+        hubGeom.translate(0, 0, -mm(2.3));
+        const antHub = new THREE.Mesh(hubGeom, antBodyMat);
+        antHub.position.y = mm(26.0);
+
+        // Wide chamfered-octagon open-frame 2.4 GHz T-dipole head with 2 beveled cutouts
+        const hw = mm(28.0), hh = mm(12.2), ch = mm(5.4);
+        const frameShape = new THREE.Shape();
+        frameShape.moveTo(-hw + ch, -hh);
+        frameShape.lineTo(hw - ch, -hh);
+        frameShape.lineTo(hw, -hh + ch);
+        frameShape.lineTo(hw, hh - ch);
+        frameShape.lineTo(hw - ch, hh);
+        frameShape.lineTo(-hw + ch, hh);
+        frameShape.lineTo(-hw, hh - ch);
+        frameShape.lineTo(-hw, -hh + ch);
+        frameShape.closePath();
+
+        const addCutout = (x0, x1, y0, y1, r) => {
+            const hole = new THREE.Path();
+            hole.moveTo(x0 + r, y0);
+            hole.lineTo(x1 - r, y0);
+            hole.quadraticCurveTo(x1, y0, x1, y0 + r);
+            hole.lineTo(x1, y1 - r);
+            hole.quadraticCurveTo(x1, y1, x1 - r, y1);
+            hole.lineTo(x0 + r, y1);
+            hole.quadraticCurveTo(x0, y1, x0, y1 - r);
+            hole.lineTo(x0, y0 + r);
+            hole.quadraticCurveTo(x0, y0, x0 + r, y0);
+            frameShape.holes.push(hole);
+        };
+        addCutout(mm(-23.2), mm(-3.4), mm(-7.6), mm(7.6), mm(2.2));
+        addCutout(mm(3.4), mm(23.2), mm(-7.6), mm(7.6), mm(2.2));
+
+        const frameGeom = new THREE.ExtrudeGeometry(frameShape, {
+            depth: mm(3.6),
+            bevelEnabled: true,
+            bevelThickness: mm(0.85),
+            bevelSize: mm(0.65),
+            bevelSegments: 4,
+            curveSegments: 12
+        });
+        frameGeom.translate(0, 0, -mm(1.8));
+        const antFrame = new THREE.Mesh(frameGeom, antBodyMat);
+        antFrame.position.y = mm(45.5);
+
+        antAssembly.add(bootBase, bootNeck, mast, antHub, antFrame);
+        parts.antenna.add(antAssembly);
+        registerClickable(antAssembly, 1, 'antenna');
 
         const rfRings = [];
         for (let i = 0; i < 3; i++) {
             const rMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
             const ring = new THREE.Mesh(new THREE.RingGeometry(0.38 + i * 0.16, 0.41 + i * 0.16, 48), rMat);
-            ring.position.set(0, topY + mm(38.0), antZ);
+            ring.position.set(0, topY + mm(45.5), antZ);
             ring.rotation.x = Math.PI / 2;
             parts.antenna.add(ring);
             rfRings.push(ring);
@@ -798,15 +894,15 @@
         const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
         camera.position.set(0, 0.14, 6.95);
 
-        // High-contrast studio lighting so jet-black ABS stays deep black while aluminum/chrome/brass gleam
-        scene.add(new THREE.HemisphereLight(0xdbeafe, 0x050914, 0.32));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+        // Neutral softbox studio lighting — deep obsidian-black ABS, crisp brushed Titanium Silver, warm brass & stainless
+        scene.add(new THREE.HemisphereLight(0xf8f9fa, 0x080a0e, 0.24));
+        const keyLight = new THREE.DirectionalLight(0xfffdf9, 1.48);
         keyLight.position.set(4.2, 6.5, 6.2);
         scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.72);
+        const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.55);
         rimLight.position.set(-5.5, 3.8, -4.5);
         scene.add(rimLight);
-        const backFill = new THREE.DirectionalLight(0xffedd5, 0.48);
+        const backFill = new THREE.DirectionalLight(0xfff1dc, 0.44);
         backFill.position.set(2.5, -2.5, -5.5);
         scene.add(backFill);
 
@@ -957,12 +1053,21 @@
         function resize() {
             const w = canvasWrap.clientWidth || 640;
             const h = canvasWrap.clientHeight || 480;
-            camera.aspect = w / h;
+            const aspect = w / h;
+            camera.aspect = aspect;
+            // Auto-fit 3D camera FOV to viewport so full controller + antenna never clip on compact laptops
+            const baseFov = 34;
+            const aspectBoost = aspect < 1.38 ? (1.38 - aspect) * 14 : 0;
+            const heightBoost = h < 560 ? (560 - h) * 0.016 : 0;
+            camera.fov = Math.min(44, baseFov + aspectBoost + heightBoost);
             camera.updateProjectionMatrix();
             renderer.setSize(w, h, false);
         }
         resize();
         window.addEventListener('resize', resize);
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(resize).observe(canvasWrap);
+        }
 
         const cur = {
             camX: CHAPTERS[0].cam.x, camY: CHAPTERS[0].cam.y, camZ: CHAPTERS[0].cam.z,
