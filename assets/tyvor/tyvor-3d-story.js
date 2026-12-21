@@ -433,6 +433,48 @@
             });
         }
 
+        // Hide 3D root until GLB finishes loading so no floating antenna/PCB fragments flash during load
+        root.visible = false;
+        let onModelReady = null;
+
+        // Fast zero-copy index-only splitter (avoids expensive toNonIndexed() on 140k+ triangles!)
+        function splitIndexedMesh(srcGeom, classifyTri) {
+            const posAttr = srcGeom.attributes.position;
+            const normAttr = srcGeom.attributes.normal;
+            const idxAttr = srcGeom.index;
+            const buckets = {};
+            const addIdx = (key, i0, i1, i2) => {
+                if (!buckets[key]) buckets[key] = [];
+                buckets[key].push(i0, i1, i2);
+            };
+            if (idxAttr) {
+                const arr = idxAttr.array;
+                for (let t = 0; t < arr.length; t += 3) {
+                    const i0 = arr[t], i1 = arr[t + 1], i2 = arr[t + 2];
+                    const cx = (posAttr.getX(i0) + posAttr.getX(i1) + posAttr.getX(i2)) / 3;
+                    const cy = (posAttr.getY(i0) + posAttr.getY(i1) + posAttr.getY(i2)) / 3;
+                    const cz = (posAttr.getZ(i0) + posAttr.getZ(i1) + posAttr.getZ(i2)) / 3;
+                    addIdx(classifyTri(cx, cy, cz), i0, i1, i2);
+                }
+            } else {
+                for (let i = 0; i < posAttr.count; i += 3) {
+                    const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
+                    const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
+                    const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
+                    addIdx(classifyTri(cx, cy, cz), i, i + 1, i + 2);
+                }
+            }
+            const out = {};
+            Object.keys(buckets).forEach(k => {
+                const g = new THREE.BufferGeometry();
+                g.setAttribute('position', posAttr);
+                if (normAttr) g.setAttribute('normal', normAttr);
+                g.setIndex(buckets[k]);
+                out[k] = g;
+            });
+            return out;
+        }
+
         // ------------------------------------------------------------------
         // 1. LOAD COMPLETE SOLIDWORKS ASSEMBLY (tyvor-v1-basic.glb)
         // ------------------------------------------------------------------
@@ -446,7 +488,9 @@
 
                 meshes.forEach(mesh => {
                     const name = (mesh.name || (mesh.parent && mesh.parent.name) || '').toLowerCase();
-                    mesh.geometry.computeVertexNormals();
+                    if (!mesh.geometry.attributes.normal) {
+                        mesh.geometry.computeVertexNormals();
+                    }
                     mesh.scale.set(S, S, S);
                     mesh.position.set(0, offY, offZ);
 
@@ -472,34 +516,20 @@
                         parts.antenna.add(mesh);
                         registerClickable(mesh, 1, 'antenna');
                     } else if (name.includes('gimbals_metal')) {
-                        // Split out any mainboard JST connector that SolidWorks merged into gimbals_metal
-                        const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
-                        const posAttr = srcGeom.attributes.position;
-                        const gimbalCoords = [];
-                        const mainboardJstCoords = [];
-                        for (let i = 0; i < posAttr.count; i += 3) {
-                            const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
-                            const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
-                            const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
-                            const isMainboardJst = cy < -0.0155 && cz < -0.011 && cx >= 0.015 && cx <= 0.028;
-                            const arr = isMainboardJst ? mainboardJstCoords : gimbalCoords;
-                            for (let k = 0; k < 3; k++) {
-                                arr.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
-                            }
+                        // Fast zero-copy index split: keep mainboard JST on parts.pcb, gimbal metal on parts.gimbals
+                        const split = splitIndexedMesh(mesh.geometry, (cx, cy, cz) =>
+                            (cy < -0.0155 && cz < -0.011 && cx >= 0.015 && cx <= 0.028) ? 'jst' : 'gimbal'
+                        );
+                        if (split.gimbal) {
+                            const m = new THREE.Mesh(split.gimbal, chromeMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.gimbals.add(m); registerClickable(m, 3, 'gimbals');
                         }
-                        const addSplit = (coords, mat, hostGroup, chIdx, fKey) => {
-                            if (!coords.length) return;
-                            const g = new THREE.BufferGeometry();
-                            g.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
-                            g.computeVertexNormals();
-                            const m = new THREE.Mesh(g, mat);
-                            m.scale.set(S, S, S);
-                            m.position.set(0, offY, offZ);
-                            hostGroup.add(m);
-                            registerClickable(m, chIdx, fKey);
-                        };
-                        addSplit(gimbalCoords, chromeMat, parts.gimbals, 3, 'gimbals');
-                        addSplit(mainboardJstCoords, pcbCompMat, parts.pcb, 4, 'pcb');
+                        if (split.jst) {
+                            const m = new THREE.Mesh(split.jst, pcbCompMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.pcb.add(m); registerClickable(m, 4, 'pcb');
+                        }
                     } else if (name.includes('gimbals_body')) {
                         mesh.material = gimbalBodyMat;
                         parts.gimbals.add(mesh);
@@ -530,45 +560,36 @@
                         parts.controls.add(mesh);
                         registerClickable(mesh, 2, 'controls');
                     } else if (name.includes('pcb_components')) {
-                        // Split merged SolidWorks component mesh by exact mm zone so every component
-                        // stays physically glued to its own board (controls/OLED, rfBoard, or mainboard pcb)
-                        const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
-                        const posAttr = srcGeom.attributes.position;
-                        const buckets = { pcb: [], rf: [], ctrl: [] };
-                        for (let i = 0; i < posAttr.count; i += 3) {
-                            const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
-                            const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
-                            let target = 'pcb';
-                            if (cy > 0.0295) {
-                                target = 'ctrl';
-                            } else if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) {
-                                target = 'rf';
-                            }
-                            const arr = buckets[target];
-                            for (let k = 0; k < 3; k++) {
-                                arr.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
-                            }
+                        // Fast zero-copy index split across controls, rfBoard, and mainboard pcb
+                        const split = splitIndexedMesh(mesh.geometry, (cx, cy) => {
+                            if (cy > 0.0295) return 'ctrl';
+                            if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) return 'rf';
+                            return 'pcb';
+                        });
+                        if (split.pcb) {
+                            const m = new THREE.Mesh(split.pcb, pcbCompMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.pcb.add(m); registerClickable(m, 4, 'pcb');
                         }
-                        const makePartMesh = (coords, mat, hostGroup, chIdx, fKey) => {
-                            if (!coords.length) return;
-                            const g = new THREE.BufferGeometry();
-                            g.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
-                            g.computeVertexNormals();
-                            const m = new THREE.Mesh(g, mat);
-                            m.scale.set(S, S, S);
-                            m.position.set(0, offY, offZ);
-                            hostGroup.add(m);
-                            registerClickable(m, chIdx, fKey);
-                        };
-                        makePartMesh(buckets.pcb, pcbCompMat, parts.pcb, 4, 'pcb');
-                        makePartMesh(buckets.rf, pcbCompMat, parts.rfBoard, 1, 'rf_board');
-                        makePartMesh(buckets.ctrl, darkControlMat, parts.controls, 2, 'controls');
+                        if (split.rf) {
+                            const m = new THREE.Mesh(split.rf, pcbCompMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.rfBoard.add(m); registerClickable(m, 1, 'rf_board');
+                        }
+                        if (split.ctrl) {
+                            const m = new THREE.Mesh(split.ctrl, darkControlMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.controls.add(m); registerClickable(m, 2, 'controls');
+                        }
                     } else {
                         mesh.material = pcbGreenMat;
                         parts.pcb.add(mesh);
                         registerClickable(mesh, 4, 'pcb');
                     }
                 });
+
+                root.visible = true;
+                if (typeof onModelReady === 'function') onModelReady();
             });
         }
 
@@ -764,7 +785,11 @@
             rfRings,
             clickableMeshes,
             focusGroups,
-            materials: { battMats }
+            materials: { battMats },
+            setReadyCallback(fn) {
+                onModelReady = fn;
+                if (root.visible && typeof fn === 'function') fn();
+            }
         };
     }
 
@@ -1005,6 +1030,23 @@
         const texLoader = new THREE.TextureLoader();
         const model = buildSolidWorksAssembly(texLoader);
         scene.add(model.root);
+
+        // Instant zero-delay preview poster while 3D GLB initializes, cross-fading smoothly once ready
+        let posterEl = null;
+        if (canvasWrap && !model.root.visible) {
+            posterEl = document.createElement('div');
+            posterEl.style.cssText =
+                'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;transition:opacity 0.28s ease;';
+            posterEl.innerHTML =
+                '<img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 3D" style="max-height:76%;max-width:74%;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));"/>';
+            canvasWrap.appendChild(posterEl);
+            model.setReadyCallback(() => {
+                if (posterEl) {
+                    posterEl.style.opacity = '0';
+                    setTimeout(() => { if (posterEl && posterEl.parentNode) posterEl.remove(); }, 300);
+                }
+            });
+        }
 
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2(-9, -9);

@@ -57,7 +57,10 @@ class CloneHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(b"{}")
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-cache")
+        if self.path.endswith((".glb", ".jpg", ".jpeg", ".png", ".webp", ".woff2")):
+            self.send_header("Cache-Control", "public, max-age=86400")
+        else:
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
 
