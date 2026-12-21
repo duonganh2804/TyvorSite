@@ -259,6 +259,17 @@
                 gap: 24px;
                 margin-bottom: 44px;
             }
+            .pcb-grid--3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .pcb-media--studio-dual {
+                background: linear-gradient(180deg, #f6f8fb 0%, #ebeff5 100%);
+                grid-template-columns: 1fr 1fr;
+                padding: 16px;
+            }
+            .pcb-media--studio-dual .pcb-cap {
+                background: rgba(11, 34, 71, 0.78);
+            }
             .pcb-card {
                 background: #ffffff;
                 border: 1px solid #e2e8f0;
@@ -484,8 +495,11 @@
                 cursor: pointer;
             }
 
+            @media (max-width: 1080px) {
+                .pcb-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            }
             @media (max-width: 820px) {
-                .pcb-grid { grid-template-columns: 1fr; }
+                .pcb-grid, .pcb-grid--3 { grid-template-columns: 1fr; }
                 .pcb-tabs { border-radius: 16px; }
             }
         </style>
@@ -511,7 +525,36 @@
 
             <!-- TAB 1: SAOLALINK V1 -->
             <div class="pcb-panel is-active" data-ver-panel="v1">
-                <div class="pcb-grid">
+                <div class="pcb-grid pcb-grid--3">
+                    <div class="pcb-card">
+                        <div class="pcb-media pcb-media--studio-dual">
+                            <div class="pcb-shot">
+                                <img src="/assets/tyvor/products/tyvor-v1-clean-studio.jpg" alt="TYVOR V1 Base Controller" data-pcb-zoom/>
+                                <span class="pcb-cap">TYVOR V1</span>
+                            </div>
+                            <div class="pcb-shot">
+                                <img src="/assets/tyvor/products/tyvor-edu-kit-1.jpg" alt="TYVOR Edu DIY Kit" data-pcb-zoom/>
+                                <span class="pcb-cap">Edu DIY Kit</span>
+                            </div>
+                        </div>
+                        <div class="pcb-body">
+                            <div>
+                                <div class="pcb-kicker" data-vi="SẢN PHẨM ĐANG THƯƠNG MẠI">PRODUCTION CONTROLLERS</div>
+                                <h2 data-vi="TYVOR V1 (Base) &amp; Edu DIY Kit">TYVOR V1 (Base) &amp; Edu DIY Kit</h2>
+                                <p data-vi="Hai dòng tay cầm thương mại đầu tiên sử dụng chung bo mạch SaolaLink V1 và mô-đun RF SL-TX24 1W ExpressLRS.">Our first two production controllers sharing the SaolaLink V1 mainboard and SL-TX24 1W ExpressLRS RF module.</p>
+                                <div class="pcb-chips">
+                                    <span class="pcb-chip">EdgeTX 3.0.0</span>
+                                    <span class="pcb-chip">Hall 4-Bearing</span>
+                                    <span class="pcb-chip">OLED 128×64</span>
+                                </div>
+                            </div>
+                            <div class="pcb-links">
+                                <a href="/tyvor-v1-base/" data-vi="Xem TYVOR V1 →">TYVOR V1 Base &rarr;</a>
+                                <a href="/tyvor-edu-diy-kit/" class="muted" data-vi="Edu DIY Kit →">Edu DIY Kit &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="pcb-card">
                         <div class="pcb-media">
                             <div class="pcb-shot">
@@ -574,7 +617,30 @@
 
             <!-- TAB 2: SAOLALINK V2 -->
             <div class="pcb-panel" data-ver-panel="v2">
-                <div class="pcb-grid">
+                <div class="pcb-grid pcb-grid--3">
+                    <div class="pcb-card">
+                        <div class="pcb-media pcb-media--studio">
+                            <div class="pcb-shot">
+                                <img src="/assets/tyvor/products/tyvor-pro-gamepad-1.jpg" alt="TYVOR Pro Gamepad Controller" data-pcb-zoom/>
+                            </div>
+                        </div>
+                        <div class="pcb-body">
+                            <div>
+                                <div class="pcb-kicker pcb-kicker--orange" data-vi="SẢN PHẨM THẾ HỆ 2 · GAMEPAD">GEN-2 PRODUCT · GAMEPAD</div>
+                                <h2 data-vi="TYVOR Pro (Bản Gamepad)">TYVOR Pro (Gamepad Edition)</h2>
+                                <p data-vi="Tay cầm công thái học nhỏ gọn thiết kế xung quanh bo mạch vuông mật độ cao SaolaLink V2 và mô-đun RF 1W ELRS.">Ergonomic compact gamepad controller built around the high-density square SaolaLink V2 PCB and 1W ELRS RF.</p>
+                                <div class="pcb-chips">
+                                    <span class="pcb-chip">Gamepad Body</span>
+                                    <span class="pcb-chip">1W ELRS</span>
+                                    <span class="pcb-chip">CNC Hall</span>
+                                </div>
+                            </div>
+                            <div class="pcb-links">
+                                <a href="/tyvor-pro-gamepad/" data-vi="Xem TYVOR Pro Gamepad →">Explore TYVOR Pro Gamepad &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="pcb-card">
                         <div class="pcb-media">
                             <div class="pcb-shot">
