@@ -879,27 +879,33 @@
                 updateStaticChrome();
             });
         }
+        function explodeAll() {
+            isExplodedAll = true;
+            explodedFocusKey = null;
+            isFlippedBack = false;
+            targetDragRotX = 0;
+            targetDragRotY = 0;
+            setZoom(1.0);
+            updateStaticChrome();
+        }
+
+        function reassembleAll() {
+            isExplodedAll = false;
+            explodedFocusKey = null;
+            activeChapter = 0;
+            isFlippedBack = false;
+            targetDragRotX = 0;
+            targetDragRotY = 0;
+            setZoom(1.0);
+            renderChapterUI(0);
+        }
+
         if (explodeBtn) {
             explodeBtn.addEventListener('click', () => {
                 if (isExplodedAll) {
-                    // Lắp Lại -> always reassemble complete controller cleanly back to Overview (01/06)
-                    isExplodedAll = false;
-                    explodedFocusKey = null;
-                    activeChapter = 0;
-                    isFlippedBack = false;
-                    targetDragRotX = 0;
-                    targetDragRotY = 0;
-                    setZoom(1.0);
-                    renderChapterUI(0);
+                    reassembleAll();
                 } else {
-                    // Bung Toàn Bộ -> keep current left card, explode all parts
-                    isExplodedAll = true;
-                    explodedFocusKey = null;
-                    isFlippedBack = false;
-                    targetDragRotX = 0;
-                    targetDragRotY = 0;
-                    setZoom(1.0);
-                    updateStaticChrome();
+                    explodeAll();
                 }
             });
         }
@@ -995,18 +1001,46 @@
             renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
         });
 
+        let lastTapTime = 0;
+        let singleTapTimer = null;
+
         renderer.domElement.addEventListener('pointerup', e => {
             if (!isDragging) return;
             isDragging = false;
             const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
             if (moved < 7) {
+                const now = performance.now();
+                const isDoubleTap = (now - lastTapTime) < 340;
+                lastTapTime = now;
+
+                if (singleTapTimer) {
+                    clearTimeout(singleTapTimer);
+                    singleTapTimer = null;
+                }
+
+                // Double-click / double-tap anywhere on model or beside it -> reassemble cleanly
+                if (isDoubleTap) {
+                    lastTapTime = 0;
+                    reassembleAll();
+                    return;
+                }
+
                 const rect = renderer.domElement.getBoundingClientRect();
                 pointer.set(
                     ((e.clientX - rect.left) / rect.width) * 2 - 1,
                     -((e.clientY - rect.top) / rect.height) * 2 + 1
                 );
                 const hit = raycastVisibleComponent();
-                if (isExplodedAll) {
+
+                // Single click when assembled (on model OR beside it in 3D stage) -> explode all layers immediately
+                if (!isExplodedAll) {
+                    explodeAll();
+                    return;
+                }
+
+                // Already exploded: wait briefly so a 2nd click reassembles without jitter; otherwise inspect clicked part
+                singleTapTimer = setTimeout(() => {
+                    singleTapTimer = null;
                     if (hit) {
                         const { chapterIdx, focusKey } = hit.object.userData;
                         if (explodedFocusKey === focusKey) {
@@ -1022,7 +1056,7 @@
                         setZoom(1.0);
                         updateStaticChrome();
                     } else if (explodedFocusKey !== null) {
-                        // Click empty background -> smoothly zoom back out to full exploded view
+                        // Click empty background while focused -> zoom back out to full exploded view
                         explodedFocusKey = null;
                         targetDragRotX = 0;
                         targetDragRotY = 0;
@@ -1030,14 +1064,7 @@
                         setZoom(1.0);
                         updateStaticChrome();
                     }
-                } else {
-                    if (hit) {
-                        const hitIdx = hit.object.userData.chapterIdx;
-                        selectChapter(activeChapter === hitIdx ? 0 : hitIdx);
-                    } else if (activeChapter !== 0) {
-                        selectChapter(0);
-                    }
-                }
+                }, 260);
             }
         });
         renderer.domElement.addEventListener('pointercancel', () => { isDragging = false; });
