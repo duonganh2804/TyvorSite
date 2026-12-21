@@ -327,10 +327,10 @@
             envMapIntensity: 0.45
         });
         const chromeMat = new THREE.MeshStandardMaterial({
-            color: 0xe6e1d8,
-            roughness: 0.22,
-            metalness: 0.92,
-            envMapIntensity: 1.05
+            color: 0xd2d8e2,
+            roughness: 0.24,
+            metalness: 0.88,
+            envMapIntensity: 0.88
         });
         const brassMat = new THREE.MeshStandardMaterial({
             color: 0xe4b84b,
@@ -352,9 +352,10 @@
             flatShading: true
         });
         const pcbGreenMat = new THREE.MeshStandardMaterial({
-            color: 0x0b4c2b,
+            color: 0x162b1d,
             roughness: 0.38,
-            metalness: 0.16,
+            metalness: 0.20,
+            envMapIntensity: 0.52,
             flatShading: true
         });
         const pcbMainRealMat = new THREE.MeshStandardMaterial({
@@ -395,9 +396,10 @@
             polygonOffsetFactor: -1
         });
         const pcbCompMat = new THREE.MeshStandardMaterial({
-            color: 0x1b2029,
-            roughness: 0.40,
-            metalness: 0.32
+            color: 0x15181f,
+            roughness: 0.56,
+            metalness: 0.14,
+            envMapIntensity: 0.36
         });
 
         const clickableMeshes = [];
