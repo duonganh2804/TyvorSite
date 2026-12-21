@@ -401,12 +401,6 @@
             metalness: 0.12,
             envMapIntensity: 0.24
         });
-        const jstWhiteMat = new THREE.MeshStandardMaterial({
-            color: 0xf1f3f6,
-            roughness: 0.42,
-            metalness: 0.04,
-            envMapIntensity: 0.45
-        });
 
         const clickableMeshes = [];
         const focusGroups = {
@@ -505,7 +499,7 @@
                             registerClickable(m, chIdx, fKey);
                         };
                         addSplit(gimbalCoords, chromeMat, parts.gimbals, 3, 'gimbals');
-                        addSplit(mainboardJstCoords, jstWhiteMat, parts.pcb, 4, 'pcb');
+                        addSplit(mainboardJstCoords, pcbCompMat, parts.pcb, 4, 'pcb');
                     } else if (name.includes('gimbals_body')) {
                         mesh.material = gimbalBodyMat;
                         parts.gimbals.add(mesh);
@@ -540,21 +534,15 @@
                         // stays physically glued to its own board (controls/OLED, rfBoard, or mainboard pcb)
                         const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
                         const posAttr = srcGeom.attributes.position;
-                        const buckets = { pcb: [], pcbJst: [], rf: [], ctrl: [] };
+                        const buckets = { pcb: [], rf: [], ctrl: [] };
                         for (let i = 0; i < posAttr.count; i += 3) {
                             const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
                             const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
-                            const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
                             let target = 'pcb';
                             if (cy > 0.0295) {
                                 target = 'ctrl';
                             } else if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) {
                                 target = 'rf';
-                            } else if (cz < -0.0138) {
-                                // Back-side JST headers on SaolaLink V1 mainboard -> crisp white nylon
-                                // (keep round CR1220 coin-cell holder dark black)
-                                const isCoinCell = cx > 0.0155 && cy > -0.0495 && cy < -0.0315;
-                                target = isCoinCell ? 'pcb' : 'pcbJst';
                             }
                             const arr = buckets[target];
                             for (let k = 0; k < 3; k++) {
@@ -573,7 +561,6 @@
                             registerClickable(m, chIdx, fKey);
                         };
                         makePartMesh(buckets.pcb, pcbCompMat, parts.pcb, 4, 'pcb');
-                        makePartMesh(buckets.pcbJst, jstWhiteMat, parts.pcb, 4, 'pcb');
                         makePartMesh(buckets.rf, pcbCompMat, parts.rfBoard, 1, 'rf_board');
                         makePartMesh(buckets.ctrl, darkControlMat, parts.controls, 2, 'controls');
                     } else {
