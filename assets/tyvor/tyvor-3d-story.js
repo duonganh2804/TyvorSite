@@ -396,10 +396,10 @@
             polygonOffsetFactor: -1
         });
         const pcbCompMat = new THREE.MeshStandardMaterial({
-            color: 0x15181f,
-            roughness: 0.56,
-            metalness: 0.14,
-            envMapIntensity: 0.36
+            color: 0x06070a,
+            roughness: 0.42,
+            metalness: 0.12,
+            envMapIntensity: 0.24
         });
 
         const clickableMeshes = [];
@@ -505,9 +505,39 @@
                         parts.pcb.add(mesh);
                         registerClickable(mesh, 4, 'pcb');
                     } else if (name.includes('pcb_components')) {
-                        mesh.material = pcbCompMat;
-                        parts.pcb.add(mesh);
-                        registerClickable(mesh, 4, 'pcb');
+                        // Split merged SolidWorks component mesh so RF SMDs stay glued to rfBoard,
+                        // top rotary/button parts stay glued to controls, and mainboard parts stay on pcb
+                        const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+                        const posAttr = srcGeom.attributes.position;
+                        const buckets = { pcb: [], rf: [], ctrl: [] };
+                        for (let i = 0; i < posAttr.count; i += 3) {
+                            const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
+                            const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
+                            let target = 'pcb';
+                            if (cy > 0.0295) {
+                                target = 'ctrl';
+                            } else if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) {
+                                target = 'rf';
+                            }
+                            const arr = buckets[target];
+                            for (let k = 0; k < 3; k++) {
+                                arr.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
+                            }
+                        }
+                        const makePartMesh = (coords, mat, hostGroup, chIdx, fKey) => {
+                            if (!coords.length) return;
+                            const g = new THREE.BufferGeometry();
+                            g.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
+                            g.computeVertexNormals();
+                            const m = new THREE.Mesh(g, mat);
+                            m.scale.set(S, S, S);
+                            m.position.set(0, offY, offZ);
+                            hostGroup.add(m);
+                            registerClickable(m, chIdx, fKey);
+                        };
+                        makePartMesh(buckets.pcb, pcbCompMat, parts.pcb, 4, 'pcb');
+                        makePartMesh(buckets.rf, pcbCompMat, parts.rfBoard, 1, 'rf_board');
+                        makePartMesh(buckets.ctrl, darkControlMat, parts.controls, 2, 'controls');
                     } else {
                         mesh.material = pcbGreenMat;
                         parts.pcb.add(mesh);
