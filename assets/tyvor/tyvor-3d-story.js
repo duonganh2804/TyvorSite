@@ -1203,7 +1203,7 @@
                     return key === 'antenna' || key === 'rf_board';
                 }
                 if (explodedFocusKey === 'pcb') {
-                    return key === 'pcb' || key === 'rf_board';
+                    return key === 'pcb';
                 }
                 return key === explodedFocusKey;
             }
@@ -1213,7 +1213,7 @@
             if (activeChapter === 1) return key === 'antenna' || key === 'rf_board';
             if (activeChapter === 2) return key === 'controls';
             if (activeChapter === 3) return key === 'gimbals';
-            if (activeChapter === 4) return key === 'pcb' || key === 'rf_board';
+            if (activeChapter === 4) return key === 'pcb';
             if (activeChapter === 5) return key === 'rear';
             return true;
         }
