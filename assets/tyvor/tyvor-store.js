@@ -36,7 +36,7 @@
             statusVi: 'Sắp ra mắt · Đăng ký đặt trước',
             badge: 'Education DIY',
             img: '/assets/tyvor/products/tyvor-edu-kit-1.jpg',
-            hoverImg: '/assets/tyvor/pcb/saolalink-v1-top.jpg',
+            hoverImg: '/assets/tyvor/thumbs/pcb-mainboard-front.jpg',
             summary: 'Hands-on self-assembly educational RC kit with full TYVOR V1 Base specifications: SaolaLink V1 mainboard PCB, 1W ExpressLRS 2.4 GHz RF module, EdgeTX OS, 4-bearing Hall-effect gimbals, 128×64 LCD, Titanium Silver faceplate, orange grips, and assembly tools.',
             summaryVi: 'Bộ kit giáo dục tự lắp ráp giữ nguyên cấu hình TYVOR V1 Base: bo mạch SaolaLink V1, mô-đun RF ExpressLRS 2.4 GHz 1W, EdgeTX OS, gimbal Hall 4 bạc đạn, màn hình 128×64, mặt Bạc Titan, đệm cam và đủ dụng cụ lắp ráp.',
             keywords: 'tyvor edu diy kit education self assembly stem university lab saolalink v1 1w elrs edgetx hall gimbal'
