@@ -502,19 +502,20 @@
                         registerClickable(mesh, 1, 'rf_board');
                     } else if (name.includes('pcb_subboards')) {
                         mesh.material = pcbGreenMat;
-                        parts.pcb.add(mesh);
-                        registerClickable(mesh, 4, 'pcb');
+                        parts.controls.add(mesh);
+                        registerClickable(mesh, 2, 'controls');
                     } else if (name.includes('pcb_components')) {
-                        // Split merged SolidWorks component mesh so RF SMDs stay glued to rfBoard,
-                        // top rotary/button parts stay glued to controls, and mainboard parts stay on pcb
+                        // Split merged SolidWorks component mesh by exact mm zone so every component
+                        // stays physically glued to its own board (controls/OLED, rfBoard, or mainboard pcb)
                         const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
                         const posAttr = srcGeom.attributes.position;
                         const buckets = { pcb: [], rf: [], ctrl: [] };
                         for (let i = 0; i < posAttr.count; i += 3) {
                             const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
                             const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
+                            const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
                             let target = 'pcb';
-                            if (cy > 0.0295) {
+                            if (cy > 0.0295 || (cz > -0.0112 && cy <= -0.019)) {
                                 target = 'ctrl';
                             } else if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) {
                                 target = 'rf';
