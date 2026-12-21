@@ -472,9 +472,34 @@
                         parts.antenna.add(mesh);
                         registerClickable(mesh, 1, 'antenna');
                     } else if (name.includes('gimbals_metal')) {
-                        mesh.material = chromeMat;
-                        parts.gimbals.add(mesh);
-                        registerClickable(mesh, 3, 'gimbals');
+                        // Split out any mainboard JST connector that SolidWorks merged into gimbals_metal
+                        const srcGeom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+                        const posAttr = srcGeom.attributes.position;
+                        const gimbalCoords = [];
+                        const mainboardJstCoords = [];
+                        for (let i = 0; i < posAttr.count; i += 3) {
+                            const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
+                            const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
+                            const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
+                            const isMainboardJst = cy < -0.0155 && cz < -0.011 && cx >= -0.032 && cx <= 0.034;
+                            const arr = isMainboardJst ? mainboardJstCoords : gimbalCoords;
+                            for (let k = 0; k < 3; k++) {
+                                arr.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
+                            }
+                        }
+                        const addSplit = (coords, mat, hostGroup, chIdx, fKey) => {
+                            if (!coords.length) return;
+                            const g = new THREE.BufferGeometry();
+                            g.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
+                            g.computeVertexNormals();
+                            const m = new THREE.Mesh(g, mat);
+                            m.scale.set(S, S, S);
+                            m.position.set(0, offY, offZ);
+                            hostGroup.add(m);
+                            registerClickable(m, chIdx, fKey);
+                        };
+                        addSplit(gimbalCoords, chromeMat, parts.gimbals, 3, 'gimbals');
+                        addSplit(mainboardJstCoords, chromeMat, parts.pcb, 4, 'pcb');
                     } else if (name.includes('gimbals_body')) {
                         mesh.material = gimbalBodyMat;
                         parts.gimbals.add(mesh);
@@ -515,7 +540,7 @@
                             const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
                             const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
                             let target = 'pcb';
-                            if (cy > 0.0295 || (cz > -0.0112 && cy <= -0.019)) {
+                            if (cy > 0.0295) {
                                 target = 'ctrl';
                             } else if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) {
                                 target = 'rf';
