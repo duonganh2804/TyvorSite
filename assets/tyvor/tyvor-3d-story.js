@@ -481,7 +481,7 @@
                             const cx = (posAttr.getX(i) + posAttr.getX(i + 1) + posAttr.getX(i + 2)) / 3;
                             const cy = (posAttr.getY(i) + posAttr.getY(i + 1) + posAttr.getY(i + 2)) / 3;
                             const cz = (posAttr.getZ(i) + posAttr.getZ(i + 1) + posAttr.getZ(i + 2)) / 3;
-                            const isMainboardJst = cy < -0.0155 && cz < -0.011 && cx >= -0.032 && cx <= 0.034;
+                            const isMainboardJst = cy < -0.0155 && cz < -0.011 && cx >= 0.015 && cx <= 0.028;
                             const arr = isMainboardJst ? mainboardJstCoords : gimbalCoords;
                             for (let k = 0; k < 3; k++) {
                                 arr.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
