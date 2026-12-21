@@ -202,25 +202,25 @@
 
         <style>
             .pcb-wrap { width: 100%; max-width: 100%; margin: 0 auto; }
-            .pcb-hero { text-align: center; padding: 10px 0 26px; }
+            .pcb-hero { text-align: center; padding: 6px 0 18px; }
             .pcb-hero h1 {
-                margin: 0 0 10px;
-                font-size: clamp(28px, 3.6vw, 40px);
+                margin: 0 0 6px;
+                font-size: clamp(24px, 3vw, 34px);
                 font-weight: 700;
                 color: #0b2247;
-                letter-spacing: -0.025em;
+                letter-spacing: -0.02em;
             }
             .pcb-hero p {
-                margin: 0 auto 20px;
-                max-width: 600px;
-                font-size: 15px;
+                margin: 0 auto;
+                max-width: 640px;
+                font-size: 14.5px;
                 color: #475569;
-                line-height: 1.65;
+                line-height: 1.55;
             }
             .pcb-tabs-shell {
                 display: flex;
                 justify-content: center;
-                margin: 0 0 30px;
+                margin: 0 0 24px;
             }
             .pcb-tabs {
                 display: inline-flex;
@@ -257,18 +257,10 @@
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 24px;
-                margin-bottom: 44px;
+                margin-bottom: 40px;
             }
             .pcb-grid--3 {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-            .pcb-media--studio-dual {
-                background: linear-gradient(180deg, #f6f8fb 0%, #ebeff5 100%);
-                grid-template-columns: 1fr 1fr;
-                padding: 16px;
-            }
-            .pcb-media--studio-dual .pcb-cap {
-                background: rgba(11, 34, 71, 0.78);
             }
             .pcb-card {
                 background: #ffffff;
@@ -288,6 +280,7 @@
             .pcb-media {
                 background: linear-gradient(160deg, #0d1b33 0%, #091324 100%);
                 padding: 16px;
+                height: 224px;
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 12px;
@@ -301,27 +294,44 @@
                 background: linear-gradient(180deg, #f6f8fb 0%, #ebeff5 100%);
                 grid-template-columns: 1fr;
                 justify-items: center;
-                padding: 20px;
+                padding: 14px;
+            }
+            .pcb-media--studio-dual {
+                background: linear-gradient(180deg, #f6f8fb 0%, #ebeff5 100%);
+                grid-template-columns: 1fr 1fr;
+                padding: 14px;
+            }
+            .pcb-media--studio-dual .pcb-cap {
+                background: rgba(11, 34, 71, 0.82);
             }
             .pcb-shot {
                 position: relative;
                 width: 100%;
+                height: 100%;
                 border-radius: 10px;
                 overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
             .pcb-shot img {
                 width: 100%;
-                aspect-ratio: 6 / 5;
+                height: 100%;
                 object-fit: contain;
                 display: block;
                 cursor: zoom-in;
                 transition: transform 0.22s ease;
             }
+            .pcb-media--studio-dual .pcb-shot img {
+                object-fit: cover;
+                border-radius: 10px;
+            }
             .pcb-shot:hover img { transform: scale(1.03); }
             .pcb-media--single .pcb-shot img,
             .pcb-media--studio .pcb-shot img {
-                max-height: 230px;
-                aspect-ratio: auto;
+                max-height: 196px;
+                width: auto;
+                max-width: 100%;
                 margin: 0 auto;
             }
             .pcb-cap {
@@ -507,11 +517,7 @@
         <div class="pcb-wrap">
             <section class="pcb-hero">
                 <h1 data-vi="ELRS 1W &amp; Bo Mạch SaolaLink">1W ExpressLRS &amp; SaolaLink PCB</h1>
-                <p data-vi="4 thế hệ phần cứng tự chủ do Saolatek thiết kế — dùng chung nền tảng ExpressLRS 2.4 GHz 1W và hệ điều hành EdgeTX 3.0. Bấm vào ảnh PCB để phóng to soi chi tiết.">Four generations of in-house Saolatek hardware — unified by 1W ExpressLRS 2.4 GHz and EdgeTX 3.0. Click any PCB image to inspect in full resolution.</p>
-                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-                    <a href="/flasher/" class="hm-btn-primary" data-vi="Mở Công cụ Nạp WebDFU">Open WebDFU Flasher</a>
-                    <a href="/edgetx-faq/" class="hm-btn-ghost" data-vi="Hỏi đáp (FAQ)">FAQ</a>
-                </div>
+                <p data-vi="4 thế hệ phần cứng tự chủ của Saolatek — bấm vào từng ảnh sản phẩm hoặc mạch PCB để phóng to soi chi tiết.">Four generations of in-house Saolatek hardware — click any product or PCB image to inspect in full resolution.</p>
             </section>
 
             <div class="pcb-tabs-shell">
