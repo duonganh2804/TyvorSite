@@ -1031,23 +1031,6 @@
         const model = buildSolidWorksAssembly(texLoader);
         scene.add(model.root);
 
-        // Instant zero-delay preview poster while 3D GLB initializes, cross-fading smoothly once ready
-        let posterEl = null;
-        if (canvasWrap && !model.root.visible) {
-            posterEl = document.createElement('div');
-            posterEl.style.cssText =
-                'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;transition:opacity 0.28s ease;';
-            posterEl.innerHTML =
-                '<img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 3D" style="max-height:76%;max-width:74%;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.45));"/>';
-            canvasWrap.appendChild(posterEl);
-            model.setReadyCallback(() => {
-                if (posterEl) {
-                    posterEl.style.opacity = '0';
-                    setTimeout(() => { if (posterEl && posterEl.parentNode) posterEl.remove(); }, 300);
-                }
-            });
-        }
-
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2(-9, -9);
 
