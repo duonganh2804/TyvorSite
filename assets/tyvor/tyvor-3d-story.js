@@ -8,7 +8,7 @@
             step: '01 / 06',
             tag: 'TYVOR V1 · FULL 3D CAD ASSEMBLY',
             title: 'Aware in Control. 1W ExpressLRS in Your Palm.',
-            desc: 'Drag freely to rotate the complete TYVOR V1 SolidWorks 3D assembly 360°. Click directly on any component — or choose a layer below — to separate and zoom in.',
+            desc: 'Click once to explode all 3D layers · Double-click to reassemble · Drag to rotate 360°.',
             img: '/assets/tyvor/thumbs/banner-1-overview.jpg',
             showSpecs: true,
             specs: [
@@ -27,7 +27,7 @@
             step: '02 / 06',
             tag: 'RF MODULE · SL-TX24 1W',
             title: 'Saolatek SL-TX24 1W ELRS RF & SMA Antenna',
-            desc: 'In-house designed SL-TX24 2.4 GHz 1W ExpressLRS RF module with ESP Main + ESP Backpack, active cooling fan header, and shielded RF stage feeding the real brass SMA T-antenna.',
+            desc: 'In-house SL-TX24 2.4 GHz 1W ExpressLRS module (ESP Main + Backpack) feeding a brass SMA T-antenna.',
             img: '/assets/tyvor/thumbs/banner-2-rf.jpg',
             showSpecs: true,
             specs: [
@@ -46,7 +46,7 @@
             step: '03 / 06',
             tag: 'SWITCHES, KNOBS & LCD',
             title: '4× Toggles, Dual Rotary Pots & 128×64 LCD',
-            desc: 'Real SolidWorks mechanical controls precision-mounted in the front shell: four metal toggle switches, two rotary potentiometers, 4-petal D-pad, ribbed scroll wheel, and backlit OLED.',
+            desc: '6 metal switches (SA–SF), 2 linear pots (S1/S2), 4-way D-pad, scroll wheel, and crisp 128×64 OLED.',
             img: '/assets/tyvor/thumbs/banner-3-controls.jpg',
             showSpecs: true,
             specs: [
@@ -65,7 +65,7 @@
             step: '04 / 06',
             tag: 'PRECISION INPUT',
             title: 'Dual 4-Bearing Hall-Effect Gimbals',
-            desc: 'Real 3D mechanical Hall-effect gimbal assemblies mounted at ±41 mm spacing with quad-bearing suspension and CNC knurled aluminum stick ends.',
+            desc: 'Contactless 4-bearing Hall-effect gimbals on isolated +3.3VA power with CNC knurled stick ends.',
             img: '/assets/tyvor/thumbs/banner-4-gimbal.jpg',
             showSpecs: true,
             specs: [
@@ -84,7 +84,7 @@
             step: '05 / 06',
             tag: 'CUSTOM VIETNAM SILICON CORE',
             title: 'SaolaLink V1 Mainboard PCB (60 × 50 mm)',
-            desc: 'Designed in-house by Saolatek engineers — a compact 60 × 50 mm multi-layer ENIG gold mainboard unifying EdgeTX MCU control, SL-TX24 1W ELRS RF interconnect, USB-C simulator/data, and power regulation.',
+            desc: 'In-house 60 × 50 mm ENIG mainboard (STM32F407VETx 168 MHz) running EdgeTX 3.0.0 with Dual USB-C.',
             img: '/assets/tyvor/thumbs/banner-5-pcb.jpg',
             showSpecs: true,
             specs: [
@@ -103,7 +103,7 @@
             step: '06 / 06',
             tag: 'POWER CORE & REAR CHASSIS',
             title: 'Dual 18650 Power Core & Molded Rear Shell',
-            desc: 'Real injection-molded TYVOR V1 chassis (163.6 × 125.6 × 49.6 mm) with separate contoured orange ergonomic grips, dual 18650 cells (USB-C QC3), SaolaLink V1 mainboard, and SL-TX24 1W RF module.',
+            desc: 'Molded 163.6 × 125.6 × 49.6 mm chassis with contoured orange rear grips and 2S Li-ion power bay.',
             img: '/assets/tyvor/thumbs/banner-6-rear.jpg',
             showSpecs: true,
             specs: [
@@ -132,7 +132,7 @@
             pill: 'TỔNG QUAN',
             tag: 'TYVOR V1 · BẢN VẼ LẮP RÁP 3D THẬT',
             title: 'Làm Chủ Điều Khiển. ExpressLRS 1W Trong Lòng Bàn Tay.',
-            desc: 'Kéo chuột xoay 360° toàn bộ bản vẽ lắp ráp SolidWorks thật của TYVOR V1 (đủ mặt trước, vỏ khuôn, 2 ốp cam, gimbal, công tắc, con lăn, D-pad & mạch thật). Click trực tiếp từng phần để tách lớp & zoom cận.',
+            desc: 'Nhấn 1 lần để bung toàn bộ lớp 3D · Nhấn đúp để ráp lại · Kéo chuột xoay 360°.',
             specs: [
                 ['Lõi RF', 'ExpressLRS 2.4 GHz 1W (1000 mW)'],
                 ['Bo mạch chính', 'SaolaLink V1 (60 × 50 mm)'],
@@ -144,7 +144,7 @@
             pill: 'RF SL-TX24',
             tag: 'MÔ-ĐUN RF · SL-TX24 1W',
             title: 'Mô-đun RF Saolatek SL-TX24 1W & Anten SMA',
-            desc: 'Bo mạch RF ExpressLRS 2.4 GHz 1W (SL-TX24) do Saolatek tự thiết kế, tích hợp ESP Main + ESP Backpack, chân điều khiển quạt tản nhiệt chủ động và đầu nối U.FL ra anten SMA đồng nguyên khối.',
+            desc: 'Mô-đun RF ExpressLRS 2.4 GHz 1W (SL-TX24) tự chủ của Saolatek, tích hợp chân quạt & anten SMA đồng.',
             specs: [
                 ['Bo mạch RF', 'SL-TX24 (Thiết kế bởi Saolatek)'],
                 ['Công suất phát', 'Tối đa 1W (30 dBm) ELRS 2.4 GHz'],
@@ -156,7 +156,7 @@
             pill: 'CÔNG TẮC & LCD',
             tag: 'CÔNG TẮC, NÚM XOAY & MÀN HÌNH',
             title: '4 Công Tắc Gạt, 2 Núm Xoay & LCD 128×64',
-            desc: 'Hệ thống điều khiển cơ khí thật lắp khít trên mặt trước: 4 công tắc gạt kim loại, 2 chiết áp xoay vô cấp (±21 mm), cụm D-pad 4 cánh, vòng xoay phẳng 19.6 mm và màn hình OLED 128×64.',
+            desc: '6 công tắc (SA–SF), 2 chiết áp xoay (S1/S2), phím D-pad 4 hướng, con lăn cuộn & màn hình OLED 128×64.',
             specs: [
                 ['Công tắc', '4 công tắc gạt kim loại (2/3 nấc)'],
                 ['Chiết áp', '2 núm xoay analog (±21.0 mm)'],
@@ -168,7 +168,7 @@
             pill: 'GIMBAL HALL',
             tag: 'ĐIỀU KHIỂN CHÍNH XÁC',
             title: 'Cặp Gimbal Cảm Biến Hall 4 Bạc Đạn',
-            desc: 'Cụm cơ khí Gimbal Hall thật bố trí chuẩn ±41 mm, cảm biến từ trường không tiếp xúc kết hợp cụm treo 4 bạc đạn cơ khí cho độ mượt tuyệt đối và đầu cần nhôm CNC chống trượt.',
+            desc: 'Cặp Gimbal cảm biến Hall 4 bạc đạn chạy nguồn analog +3.3VA tách nhiễu, đầu cần nhôm CNC chống trượt.',
             specs: [
                 ['Cảm biến', 'Hall từ trường không tiếp xúc'],
                 ['Lỗ lắp CAD', 'Ø 37.4 mm · Khoảng cách ±41.0 mm'],
@@ -180,7 +180,7 @@
             pill: 'MẠCH PCB',
             tag: 'BO MẠCH THIẾT KẾ TẠI VIỆT NAM',
             title: 'Bo Mạch Chính SaolaLink V1 (60 × 50 mm)',
-            desc: 'Thiết kế hoàn toàn bởi đội ngũ kỹ sư Saolatek — bo mạch đa lớp phủ vàng ENIG 60 × 50 mm tích hợp MCU EdgeTX, kết nối trực tiếp mô-đun RF SL-TX24 1W và cổng USB-C nạp firmware.',
+            desc: 'Bo mạch đa lớp phủ vàng ENIG 60 × 50 mm (STM32F407VETx 168 MHz) chạy EdgeTX 3.0.0 & 2 cổng USB-C.',
             specs: [
                 ['Kích thước', '60.0 × 50.0 mm đa lớp mạ vàng'],
                 ['Kết nối RF', 'Bus chuyên dụng cho SL-TX24 1W'],
@@ -192,7 +192,7 @@
             pill: 'PIN & VỎ SAU',
             tag: 'TOÀN CẢNH BUNG LINH KIỆN',
             title: 'Pin Kép 18650 & Vỏ Đúc Khuôn Công Thái Học',
-            desc: 'Thân vỏ đúc khuôn chuẩn cơ khí (163.6 × 125.6 × 49.6 mm) kèm 2 mảng ốp tay cầm cam tách rời thật, chứa cặp pin Li-Ion 18650 sạc nhanh USB-C QC3, mạch SaolaLink V1 và mô-đun RF SL-TX24.',
+            desc: 'Thân vỏ đúc khuôn 163.6 × 125.6 × 49.6 mm kèm 2 đệm tay cầm cam công thái học và khoang pin 2S Li-ion.',
             specs: [
                 ['Kích thước vỏ', '163.6 × 125.6 × 49.6 mm đúc khuôn'],
                 ['Nguồn pin', '2× 18650 Li-Ion (18 × 65 mm)'],
@@ -713,10 +713,10 @@
 
         const lcdTex = loadCrispTexture(texLoader, '/assets/tyvor/thumbs/real-oled-screen.jpg');
         const lcdScreen = new THREE.Mesh(
-            new THREE.PlaneGeometry(mm(54.4), mm(30.6)),
+            new THREE.PlaneGeometry(mm(57.0), mm(34.2)),
             new THREE.MeshBasicMaterial({ map: lcdTex })
         );
-        lcdScreen.position.set(cadX(0), cadY(-40.4), cadZ(1.30));
+        lcdScreen.position.set(cadX(0), cadY(-42.5), cadZ(1.30));
         parts.controls.add(lcdScreen);
         registerClickable(lcdScreen, 2, 'controls');
 
