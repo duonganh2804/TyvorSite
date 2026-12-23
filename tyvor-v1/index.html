@@ -201,17 +201,17 @@
     </div>
         <div class="tyvor-hero-band">
             <div>
-                <span class="tyvor-status-pill" style="background:rgba(249,107,31,0.2);color:#ff9d66;" data-vi="FLAGSHIP HIỆN TẠI · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0">CURRENT FLAGSHIP · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0</span>
+                <span class="tyvor-status-pill tyvor-status-pill--orange" data-vi="FLAGSHIP HIỆN TẠI · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0">CURRENT FLAGSHIP · EXPRESSLRS 2.4 GHZ · EDGETX 3.0.0</span>
                 <h1 style="font-size:40px;line-height:1.15;margin:10px 0 16px;" data-vi="TYVOR V1 (Base)<br/>Làm Chủ Điều Khiển.">TYVOR V1 (Base)<br/>Aware in Control.</h1>
                 <p style="font-size:16px;margin-bottom:24px;" data-vi="Phát triển trên bo mạch chính <strong>SaolaLink V1 (STM32F407VETx)</strong>, tích hợp sẵn mô-đun <strong>ExpressLRS 2.4 GHz (CRSF 400 kbaud)</strong>, hệ điều hành <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>), 2 cổng <strong>USB Type-C</strong> riêng biệt (Sạc 2S &amp; Dữ liệu) và mặt trước nhôm phay xước <strong>Titanium Silver</strong>.">Built on our in-house <strong>SaolaLink V1 PCB (STM32F407VETx)</strong> with an integrated <strong>ExpressLRS 2.4 GHz RF module (CRSF 400 kbaud)</strong>, custom <strong>EdgeTX 3.0.0</strong> (target <code>saolalinkv1</code>), dual dedicated <strong>USB Type-C</strong> ports (2S Charge &amp; Data), and brushed <strong>Titanium Silver</strong> aluminum finish.</p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                     <button type="button" class="button button--primary" data-tyvor-add-cart="tyvor-v1-base" data-vi="Thêm vào Báo giá">Add to Quote Cart</button>
-                    <a href="/tyvor-v1-base/" class="button" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);" data-vi="Xem Sản Phẩm &amp; Ảnh">View Product &amp; Gallery</a>
-                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="button" style="background:rgba(255,255,255,0.10);color:#fff;border-color:rgba(255,255,255,0.28);" data-vi="Tải Hướng Dẫn (PDF)">Download Guide (PDF)</a>
+                    <a href="/tyvor-v1-base/" class="button" style="background:#ffffff;color:#0b2247;border-color:#cbd5e1;" data-vi="Xem Sản Phẩm &amp; Ảnh">View Product &amp; Gallery</a>
+                    <a href="/assets/tyvor/downloads/TYVOR_V1_Quick_Start_Guide.pdf" download class="button" style="background:#ffffff;color:#0b2247;border-color:#cbd5e1;" data-vi="Tải Hướng Dẫn (PDF)">Download Guide (PDF)</a>
                 </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:center;">
-                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 Titanium Silver" style="max-height:380px;width:auto;background:transparent;box-shadow:none;filter:drop-shadow(0 20px 36px rgba(0,0,0,0.55));"/>
+                <img src="/assets/tyvor/thumbs/tyvor-v1-hero-transparent.png" alt="TYVOR V1 Titanium Silver" style="max-height:380px;width:auto;background:transparent;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(11,34,71,0.18));"/>
             </div>
         </div>
 
@@ -237,12 +237,12 @@
         <section class="v1-diagram-stage" id="tyvor-v1-19point" aria-label="TYVOR V1 19-Point Control Layout">
             <style>
                 .v1-diagram-stage {
-                    background: radial-gradient(circle at 50% 54%, #10203a 0%, #081120 48%, #040812 100%);
-                    border: 1px solid var(--hm-obsidian-line);
-                    border-radius: var(--hm-radius-md);
+                    background: linear-gradient(180deg, #f6f8fb 0%, #ebeff5 100%);
+                    border: 1px solid #e2e8f0;
+                    border-radius: 20px;
                     padding: clamp(22px, 3vw, 38px) clamp(16px, 2.8vw, 36px);
                     margin-bottom: 24px;
-                    color: #f8fafc;
+                    color: #0b2247;
                 }
                 .v1-diagram-top {
                     display: flex;
@@ -251,12 +251,12 @@
                     gap: 12px;
                     font-family: var(--hm-font-mono);
                     font-size: 12px;
-                    color: #94a3b8;
+                    color: #64748b;
                     margin-bottom: 10px;
                 }
                 .v1-diagram-top strong {
-                    color: #f97316;
-                    font-weight: 600;
+                    color: #e05206;
+                    font-weight: 700;
                 }
                 .v1-diagram-heading {
                     margin: 0 0 clamp(18px, 2.6vw, 30px);
@@ -264,7 +264,7 @@
                     font-size: clamp(22px, 2.8vw, 34px);
                     font-weight: 700;
                     letter-spacing: -0.02em;
-                    color: #ffffff;
+                    color: #0b2247;
                 }
                 .v1-diagram-grid {
                     display: grid;
@@ -282,15 +282,16 @@
                     align-items: flex-start;
                     gap: 10px;
                     padding: 7px 10px;
-                    border-radius: var(--hm-radius-sm);
+                    border-radius: 10px;
                     border: 1px solid transparent;
                     cursor: pointer;
-                    transition: background-color 0.15s ease, border-color 0.15s ease;
+                    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
                 }
                 .v1-item:hover,
                 .v1-item.is-active {
-                    background: rgba(255, 255, 255, 0.06);
+                    background: #ffffff;
                     border-color: rgba(249, 115, 22, 0.45);
+                    box-shadow: 0 4px 12px rgba(11, 34, 71, 0.06);
                 }
                 .v1-item.is-usb:hover,
                 .v1-item.is-usb.is-active {
@@ -301,8 +302,9 @@
                     width: 26px;
                     height: 26px;
                     border-radius: 50%;
-                    border: 1.5px solid #f97316;
-                    color: #fb923c;
+                    border: 1.5px solid #e05206;
+                    background: #ffffff;
+                    color: #e05206;
                     font-family: var(--hm-font-mono);
                     font-size: 11px;
                     font-weight: 700;
@@ -313,30 +315,30 @@
                     transition: background-color 0.15s ease, color 0.15s ease;
                 }
                 .v1-item.is-usb .v1-badge {
-                    border-color: #0ea5e9;
-                    color: #38bdf8;
+                    border-color: #0284c7;
+                    color: #0284c7;
                 }
                 .v1-item:hover .v1-badge,
                 .v1-item.is-active .v1-badge {
-                    background: #f97316;
+                    background: #e05206;
                     color: #ffffff;
                 }
                 .v1-item.is-usb:hover .v1-badge,
                 .v1-item.is-usb.is-active .v1-badge {
-                    background: #0ea5e9;
+                    background: #0284c7;
                     color: #ffffff;
                 }
                 .v1-item-title {
                     display: block;
                     font-size: 13.5px;
-                    font-weight: 600;
-                    color: #f8fafc;
+                    font-weight: 700;
+                    color: #0b2247;
                     line-height: 1.25;
                 }
                 .v1-item-desc {
                     display: block;
                     font-size: 12px;
-                    color: #94a3b8;
+                    color: #475569;
                     line-height: 1.4;
                     margin-top: 2px;
                 }
