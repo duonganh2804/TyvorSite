@@ -720,10 +720,10 @@
 
         const lcdTex = loadCrispTexture(texLoader, '/assets/tyvor/thumbs/real-oled-screen.jpg');
         const lcdScreen = new THREE.Mesh(
-            new THREE.PlaneGeometry(mm(57.0), mm(34.2)),
+            new THREE.PlaneGeometry(mm(53.0), mm(29.2)),
             new THREE.MeshBasicMaterial({ map: lcdTex })
         );
-        lcdScreen.position.set(cadX(0), cadY(-42.5), cadZ(1.30));
+        lcdScreen.position.set(cadX(0), cadY(-39.5), cadZ(1.30));
         parts.controls.add(lcdScreen);
         registerClickable(lcdScreen, 2, 'controls');
 
