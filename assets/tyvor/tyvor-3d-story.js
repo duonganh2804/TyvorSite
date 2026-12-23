@@ -410,6 +410,7 @@
             controls: { meshes: [], mats: [] },
             gimbals: { meshes: [], mats: [] },
             pcb: { meshes: [], mats: [] },
+            pcb_bracket: { meshes: [], mats: [] },
             rear: { meshes: [], mats: [] }
         };
 
@@ -560,16 +561,22 @@
                         parts.controls.add(mesh);
                         registerClickable(mesh, 2, 'controls');
                     } else if (name.includes('pcb_components')) {
-                        // Fast zero-copy index split across controls, rfBoard, and mainboard pcb
-                        const split = splitIndexedMesh(mesh.geometry, (cx, cy) => {
+                        // Fast zero-copy index split across controls, rfBoard, mainboard pcb, and mainboard mounting brackets
+                        const split = splitIndexedMesh(mesh.geometry, (cx, cy, cz) => {
                             if (cy > 0.0295) return 'ctrl';
                             if (cy >= -0.004 && cy <= 0.0295 && cx >= -0.022 && cx <= 0.0215) return 'rf';
+                            if (cy > -0.0155 || cz > -0.0106 || (cz > -0.0124 && (cx < -0.0235 || cx > 0.0275))) return 'bracket';
                             return 'pcb';
                         });
                         if (split.pcb) {
                             const m = new THREE.Mesh(split.pcb, pcbCompMat);
                             m.scale.set(S, S, S); m.position.set(0, offY, offZ);
                             parts.pcb.add(m); registerClickable(m, 4, 'pcb');
+                        }
+                        if (split.bracket) {
+                            const m = new THREE.Mesh(split.bracket, pcbCompMat);
+                            m.scale.set(S, S, S); m.position.set(0, offY, offZ);
+                            parts.pcb.add(m); registerClickable(m, 4, 'pcb_bracket');
                         }
                         if (split.rf) {
                             const m = new THREE.Mesh(split.rf, pcbCompMat);
@@ -1124,7 +1131,8 @@
                 singleTapTimer = setTimeout(() => {
                     singleTapTimer = null;
                     if (hit) {
-                        const { chapterIdx, focusKey } = hit.object.userData;
+                        let { chapterIdx, focusKey } = hit.object.userData;
+                        if (focusKey === 'pcb_bracket') focusKey = 'pcb';
                         if (explodedFocusKey === focusKey) {
                             explodedFocusKey = null;
                         } else {
@@ -1218,7 +1226,7 @@
             rotX: CHAPTERS[0].rot.x, rotY: CHAPTERS[0].rot.y,
             antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0,
             aBatt: 0,
-            vis: { faceplate: 1, antenna: 1, rf_board: 1, controls: 1, gimbals: 1, pcb: 1, rear: 1 }
+            vis: { faceplate: 1, antenna: 1, rf_board: 1, controls: 1, gimbals: 1, pcb: 1, pcb_bracket: 1, rear: 1 }
         };
 
         function shouldGroupBeVisible(key) {
