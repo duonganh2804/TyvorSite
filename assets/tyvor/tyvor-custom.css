@@ -1547,9 +1547,9 @@ header.header {
     position: relative;
     height: calc(100vh - 60px);
     min-height: 540px;
-    background: radial-gradient(circle at 68% 50%, #ffffff 0%, #f4f7fb 52%, #e8eef6 100%);
+    background: #dbe2ea url('/assets/tyvor/banners/hero-3d-studio-bg.jpg') center center / cover no-repeat;
     color: #0b2247;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #d5dde8;
 }
 
 .tyvor-3d-sticky {
@@ -1562,16 +1562,7 @@ header.header {
 }
 
 .tyvor-3d-sticky::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(11, 34, 71, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(11, 34, 71, 0.045) 1px, transparent 1px);
-    background-size: 52px 52px;
-    pointer-events: none;
-    mask-image: radial-gradient(circle at 68% 52%, black 15%, transparent 78%);
-    -webkit-mask-image: radial-gradient(circle at 68% 52%, black 15%, transparent 78%);
+    display: none;
 }
 
 .tyvor-3d-topbar {

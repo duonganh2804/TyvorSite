@@ -17,7 +17,7 @@
                 ['Firmware', 'EdgeTX OS (Native)'],
                 ['Chassis', '163.6 × 125.6 × 49.6 mm']
             ],
-            cam: { x: 0.0, y: 0.14, z: 6.95, lookX: 0.0, lookY: 0.12, lookZ: 0.0 },
+            cam: { x: 0.0, y: 0.22, z: 7.55, lookX: 0.0, lookY: 0.22, lookZ: 0.0 },
             rot: { x: 0.10, y: -0.24 },
             explode: { antenna: 0, faceplate: 0, upperShell: 0, controls: 0, gimbals: 0, rfBoard: 0, pcb: 0, batteries: 0, rear: 0, grips: 0 },
             layerAlpha: { batteries: 0 }
