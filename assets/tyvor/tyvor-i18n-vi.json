@@ -404,7 +404,7 @@
     "TYVOR V1 Official Brochure — Saolatek": "Brochure Chính Thức TYVOR V1 — Saolatek",
     "TYVOR V1 Overview": "Tổng Quan TYVOR V1",
     "TYVOR V1 Product Catalogue V3": "Catalogue Sản Phẩm TYVOR V1 V3",
-    "TYVOR V1 integrates a high-power ExpressLRS 2.4 GHz RF module capable of up to 1W (1000 mW) transmit output across 2.400 – 2.480 GHz, supporting up to 16 channels plus an external Nano module bay.": "TYVOR V1 tích hợp mô-đun RF ExpressLRS 2.4 GHz công suất phát lên tới 1W (1000 mW) trên băng tần 2.400 – 2.480 GHz, hỗ trợ tới 16 kênh cùng khay mô-đun Nano mở rộng.",
+    "TYVOR V1 integrates a high-power ExpressLRS 2.4 GHz RF module capable of up to 1W (1000 mW) transmit output across 2.400 – 2.480 GHz, supporting up to 16 channels plus an external Nano module bay.": "TYVOR V1 tích hợp mô-đun RF ExpressLRS 2.4 GHz công suất phát lên tới 1W (1000 mW) trên băng tần 2.400 – 2.480 GHz, hỗ trợ 16–32 kênh cùng khay mô-đun Nano mở rộng.",
     "TYVOR V1 uses 2 × 18650 removable Li-ion cells (6.6 – 8.4 V DC, cells not included) with integrated USB-C QC3 fast charging.": "TYVOR V1 sử dụng 2 × pin Li-ion 18650 rời (6.6 – 8.4 V DC, chưa kèm pin) cùng mạch sạc nhanh USB-C QC3 tích hợp.",
     "TYVOR by Saolatek — Sitemap": "TYVOR bởi Saolatek — Sơ Đồ Trang",
     "TYVOR · EdgeTX & 1W ExpressLRS FAQ": "TYVOR · Hỏi Đáp EdgeTX & ExpressLRS 1W",
@@ -499,11 +499,13 @@
     "— engineered in Vietnam": "— thiết kế tại Việt Nam",
     "— full model mixing, Lua scripts, USB-C & MicroSD updates": "— đầy đủ trộn kênh, Lua script, cập nhật qua USB-C & MicroSD",
     "— progressing from fundamentals to": "— lộ trình từ cơ bản đến",
-    "— ultra-low latency, long-range command & telemetry (up to 16 channels)": "— độ trễ siêu thấp, điều khiển & telemetry tầm xa (tới 16 kênh)",
+    "— ultra-low latency, long-range command & telemetry (up to 16 channels)": "— độ trễ siêu thấp, điều khiển & telemetry tầm xa (16–32 kênh)",
     "— zero compromise between learning and flight performance": "— không đánh đổi giữa học tập và hiệu năng bay thực tế",
     "♡ Save": "♡ Lưu",
     "📄 TYVOR V1 Brochure (PDF)": "📄 Brochure TYVOR V1 (PDF)",
-    "📘 TYVOR V1 Catalogue V3 (PDF)": "📘 Catalogue TYVOR V1 V3 (PDF)"
+    "📘 TYVOR V1 Catalogue V3 (PDF)": "📘 Catalogue TYVOR V1 V3 (PDF)",
+    "16–32 Channels (12 CH default) · Open-Source EdgeTX 3.0.0 (USB-C / SD Card Flashing)": "16–32 Kênh (12 kênh mặc định) · Hệ Điều Hành Mở EdgeTX 3.0.0 (Nạp WebDFU / Thẻ SD)",
+    "16–32 channels (12 CH pre-mapped)": "16–32 kênh (gán sẵn 12 kênh)"
   },
   "placeholders": {
     "Optional phone or company / university": "Số điện thoại hoặc công ty / trường đại học (không bắt buộc)",
