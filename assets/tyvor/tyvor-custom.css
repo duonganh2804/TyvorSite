@@ -2432,3 +2432,595 @@ body {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* ==========================================================================
+   DARK MODE TOGGLE BUTTON & HIGH-CONTRAST AEROSPACE DARK THEME (ALL 28 PAGES)
+   ========================================================================== */
+.tyvor-theme-btn {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.tyvor-theme-btn:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+}
+
+.tyvor-theme-btn--mobile {
+    width: 30px !important;
+    height: 30px !important;
+    margin-left: 2px !important;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --hm-paper: #0b111d;
+    --hm-surface: #131d30;
+    --hm-surface-alt: #1a263d;
+    --hm-ink: #f8fafc;
+    --hm-ink-secondary: #cbd5e1;
+    --hm-ink-muted: #94a3b8;
+    --hm-line: #243550;
+    --hm-line-strong: #364d73;
+    --hm-obsidian: #e2e8f0;
+    --hm-obsidian-ink: #0b111d;
+    --hm-signal: #60a5fa;
+}
+
+/* 1. Global Canvas, Containers & Typography */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .body,
+html[data-theme="dark"] .page,
+html[data-theme="dark"] .main,
+html[data-theme="dark"] .halo-block,
+html[data-theme="dark"] .featuredCategories,
+html[data-theme="dark"] .productCarousel,
+html[data-theme="dark"] .page-content,
+html[data-theme="dark"] .page-sidebar {
+    background-color: #0b111d !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b,
+html[data-theme="dark"] .page-heading,
+html[data-theme="dark"] .halo-block-header .title,
+html[data-theme="dark"] .halo-block-header .title span,
+html[data-theme="dark"] .featuredCategories__item .title,
+html[data-theme="dark"] .featuredCategories__item .title a,
+html[data-theme="dark"] .sidebarBlock-heading,
+html[data-theme="dark"] .productView-title,
+html[data-theme="dark"] .productView-info-value,
+html[data-theme="dark"] .ox-hero-title,
+html[data-theme="dark"] .ox-doc-subtitle,
+html[data-theme="dark"] .ox-doc-h3,
+html[data-theme="dark"] .ox-doc-h4,
+html[data-theme="dark"] .ox-faq-q,
+html[data-theme="dark"] .dl-panel-title,
+html[data-theme="dark"] .v1-diagram-heading,
+html[data-theme="dark"] .v1-item-title,
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .card-title a,
+html[data-theme="dark"] .tyvor-kpi-card .kpi-val,
+html[data-theme="dark"] .breadcrumb-label,
+html[data-theme="dark"] .breadcrumb-label span {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .body p,
+html[data-theme="dark"] .body li,
+html[data-theme="dark"] .body dd,
+html[data-theme="dark"] .body dt,
+html[data-theme="dark"] .body label,
+html[data-theme="dark"] .card-text,
+html[data-theme="dark"] .productView-info-name,
+html[data-theme="dark"] .productView-description,
+html[data-theme="dark"] .fl-tagline,
+html[data-theme="dark"] .fl-hint,
+html[data-theme="dark"] .fl-driver-note,
+html[data-theme="dark"] .ox-doc-body p,
+html[data-theme="dark"] .ox-doc-body ul,
+html[data-theme="dark"] .ox-faq-a,
+html[data-theme="dark"] .v1-item-desc,
+html[data-theme="dark"] .pcb-body,
+html[data-theme="dark"] .pcb-cap,
+html[data-theme="dark"] .dl-panel-sub,
+html[data-theme="dark"] .dl-step-list,
+html[data-theme="dark"] .dl-mono {
+    color: #cbd5e1 !important;
+}
+
+/* Prevent dark-navy Halo theme links from disappearing on dark backgrounds */
+html[data-theme="dark"] .body a:not(.button--primary):not(.ox-action-tile--primary):not(.tyvor-3d-cta):not(.hm-btn-primary):not(.fl-connect-btn) {
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .body a:not(.button--primary):not(.ox-action-tile--primary):not(.tyvor-3d-cta):not(.hm-btn-primary):not(.fl-connect-btn):hover {
+    color: #bfdbfe !important;
+}
+
+html[data-theme="dark"] .body a.card-title,
+html[data-theme="dark"] .body .card-title a,
+html[data-theme="dark"] .body .featuredCategories__item a,
+html[data-theme="dark"] .body .navList-action,
+html[data-theme="dark"] .body .breadcrumb-label {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .body .navList-action:hover,
+html[data-theme="dark"] .body .navList-action.is-active {
+    color: #ffffff !important;
+}
+
+/* 2. Elevated Cards, Panels, Sidebars & Breadcrumbs */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .breadcrumbs-content,
+html[data-theme="dark"] .tyvor-section-card,
+html[data-theme="dark"] .sidebarBlock,
+html[data-theme="dark"] .dl-panel,
+html[data-theme="dark"] .ox-doc-body,
+html[data-theme="dark"] .ox-faq-list,
+html[data-theme="dark"] .fl-shell,
+html[data-theme="dark"] .pcb-card,
+html[data-theme="dark"] .pcb-compare,
+html[data-theme="dark"] .pcb-tabs-shell,
+html[data-theme="dark"] .v1-diagram-stage,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .halo-sidebar,
+html[data-theme="dark"] .halo-sidebar-header,
+html[data-theme="dark"] .halo-sidebar-wrapper {
+    background: #131d30 !important;
+    background-color: #131d30 !important;
+    border-color: #243550 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .halo-sidebar a,
+html[data-theme="dark"] .halo-sidebar .title,
+html[data-theme="dark"] .halo-sidebar .close svg {
+    color: #f1f5f9 !important;
+    fill: #f1f5f9 !important;
+}
+
+/* 3. Secondary Surfaces, Hero Bands, KPI Cards & Interactive Pills */
+html[data-theme="dark"] .tyvor-hero-band,
+html[data-theme="dark"] .pcb-hero,
+html[data-theme="dark"] .tyvor-kpi-card,
+html[data-theme="dark"] .v1-item,
+html[data-theme="dark"] .v1-badge,
+html[data-theme="dark"] .pcb-chip,
+html[data-theme="dark"] .pcb-shot,
+html[data-theme="dark"] .fl-status-box,
+html[data-theme="dark"] .fl-gh-bar,
+html[data-theme="dark"] .fl-local-wrap,
+html[data-theme="dark"] .fl-model-switch,
+html[data-theme="dark"] .fl-select-pill,
+html[data-theme="dark"] .fl-sd-pill,
+html[data-theme="dark"] .ox-action-tile:not(.ox-action-tile--primary) {
+    background: #19253b !important;
+    border-color: #2a3e5e !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .v1-item.is-active,
+html[data-theme="dark"] .v1-item:hover,
+html[data-theme="dark"] .ox-action-tile:not(.ox-action-tile--primary):hover,
+html[data-theme="dark"] .fl-sd-pill:hover {
+    background: #223352 !important;
+    border-color: #3b5580 !important;
+    color: #ffffff !important;
+}
+
+/* Keep product studio photos framed on a crisp slate-blue card */
+html[data-theme="dark"] .featuredCategories__item .image,
+html[data-theme="dark"] .card .card-figure,
+html[data-theme="dark"] .card .card-img-container,
+html[data-theme="dark"] .productView-image-main-wrap,
+html[data-theme="dark"] .tyvor-gallery-main,
+html[data-theme="dark"] .pcb-media--studio,
+html[data-theme="dark"] .pcb-media--studio-dual,
+html[data-theme="dark"] .v1-photo-wrap {
+    background: #1b2840 !important;
+    border-color: #2a3e5e !important;
+}
+
+html[data-theme="dark"] .card-badge,
+html[data-theme="dark"] .tyvor-pill-badge,
+html[data-theme="dark"] .pcb-status {
+    background: rgba(11, 17, 29, 0.9) !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.4) !important;
+}
+
+html[data-theme="dark"] .pcb-status--live {
+    background: rgba(16, 185, 129, 0.18) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+html[data-theme="dark"] .pcb-status--pro {
+    background: rgba(59, 130, 246, 0.18) !important;
+    color: #93c5fd !important;
+    border-color: rgba(59, 130, 246, 0.45) !important;
+}
+
+html[data-theme="dark"] .pcb-status--rd {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #fcd34d !important;
+    border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+html[data-theme="dark"] .pcb-kicker--blue { color: #60a5fa !important; }
+html[data-theme="dark"] .pcb-kicker--orange { color: #fb923c !important; }
+
+/* 4. Flasher Controls & Status */
+html[data-theme="dark"] .fl-model-btn {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .fl-model-btn.is-active {
+    background: #293d5e !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .fl-gh-link,
+html[data-theme="dark"] .fl-driver-note a,
+html[data-theme="dark"] .fl-hint strong {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .fl-gh-refresh {
+    background: #131d30 !important;
+    border-color: #2f4466 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .fl-hint code,
+html[data-theme="dark"] .ox-doc-body code,
+html[data-theme="dark"] .dl-panel code,
+html[data-theme="dark"] code {
+    background: #1e2e4a !important;
+    color: #f8fafc !important;
+    border-color: #2f4466 !important;
+}
+
+html[data-theme="dark"] .fl-progress-track {
+    background: #243550 !important;
+}
+
+html[data-theme="dark"] .fl-console {
+    background: #070c16 !important;
+    border: 1px solid #22324c !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .fl-warn {
+    background: #2b1d12 !important;
+    border-color: #7c3f18 !important;
+    color: #fed7aa !important;
+}
+
+/* 5. Tables, Tabs & Buttons */
+html[data-theme="dark"] .tyvor-spec-table th,
+html[data-theme="dark"] .dl-table th,
+html[data-theme="dark"] .pcb-table th {
+    background: #18253b !important;
+    color: #cbd5e1 !important;
+    border-color: #283b59 !important;
+}
+
+html[data-theme="dark"] .tyvor-spec-table td,
+html[data-theme="dark"] .dl-table td,
+html[data-theme="dark"] .pcb-table td {
+    background: transparent !important;
+    border-color: #22324c !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .pcb-table tr.is-row-active td {
+    background: rgba(59, 130, 246, 0.14) !important;
+}
+
+html[data-theme="dark"] .dl-tab:not(.is-active),
+html[data-theme="dark"] .pcb-tab:not(.is-active),
+html[data-theme="dark"] .dl-copy-btn,
+html[data-theme="dark"] .hm-btn-ghost,
+html[data-theme="dark"] .tab-title,
+html[data-theme="dark"] .button:not(.button--primary) {
+    background: #19253b !important;
+    border-color: #2e4366 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .dl-tab.is-active,
+html[data-theme="dark"] .pcb-tab.is-active {
+    background: #d90429 !important;
+    border-color: #d90429 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dl-tab:not(.is-active):hover,
+html[data-theme="dark"] .pcb-tab:not(.is-active):hover,
+html[data-theme="dark"] .hm-btn-ghost:hover,
+html[data-theme="dark"] .button:not(.button--primary):hover {
+    background: #243654 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .ox-faq-list > div,
+html[data-theme="dark"] .ox-faq-list details,
+html[data-theme="dark"] .ox-faq-q {
+    border-color: #243550 !important;
+}
+
+/* 6. Forms & Inputs */
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] textarea.form-input,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] select {
+    background-color: #0e1626 !important;
+    border-color: #2d4263 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* 7. Homepage 3D Hero in Dark Mode */
+html[data-theme="dark"] .tyvor-3d-story {
+    background: radial-gradient(circle at 68% 46%, #1c2b47 0%, #111b2e 52%, #0a101c 100%) !important;
+    background-image: radial-gradient(circle at 68% 46%, #1c2b47 0%, #111b2e 52%, #0a101c 100%) !important;
+    border-bottom: 1px solid #1e2d44 !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-eyebrow,
+html[data-theme="dark"] .tyvor-3d-chapter-num,
+html[data-theme="dark"] .tyvor-3d-spec-k {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-title,
+html[data-theme="dark"] .tyvor-3d-spec-v {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-desc {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-specs {
+    border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-ctrl-btn,
+html[data-theme="dark"] .tyvor-3d-nav-btn,
+html[data-theme="dark"] .tyvor-3d-pill:not(.is-active),
+html[data-theme="dark"] .tyvor-3d-zoom-bar {
+    background: rgba(18, 27, 44, 0.88) !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-ctrl-btn:hover,
+html[data-theme="dark"] .tyvor-3d-nav-btn:hover,
+html[data-theme="dark"] .tyvor-3d-pill:not(.is-active):hover {
+    background: rgba(36, 54, 84, 0.96) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-pill.is-active {
+    background: #d90429 !important;
+    border-color: #d90429 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tyvor-3d-zoom-btn,
+html[data-theme="dark"] .tyvor-3d-zoom-pct {
+    color: #f1f5f9 !important;
+}
+
+/* 8. Footer & Newsletter */
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] footer.footer {
+    background: #080d17 !important;
+    border-top: 1px solid #1e2d44 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .footer-info-heading,
+html[data-theme="dark"] .footer-info-list a,
+html[data-theme="dark"] .footer-doc-btn,
+html[data-theme="dark"] .footer-saolatek-badge,
+html[data-theme="dark"] .footer-copyright {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .footer-doc-btn {
+    background: #131d30 !important;
+    border-color: #243550 !important;
+}
+
+html[data-theme="dark"] .footer-doc-btn:hover {
+    background: #1c2b47 !important;
+    color: #ffffff !important;
+}
+
+/* 9. Catch-all Overrides for Inline Light Backgrounds & Dark Text Colors Across All 28 Pages */
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#ffffff"],
+html[data-theme="dark"] [style*="background: #ffffff"],
+html[data-theme="dark"] [style*="background:#f8fafc"],
+html[data-theme="dark"] [style*="background: #f8fafc"],
+html[data-theme="dark"] [style*="background:#f4f7fb"],
+html[data-theme="dark"] [style*="background: #f4f7fb"],
+html[data-theme="dark"] [style*="background:#f6f8fc"],
+html[data-theme="dark"] [style*="background: #f6f8fc"],
+html[data-theme="dark"] [style*="background:#f6f8fb"],
+html[data-theme="dark"] [style*="background: #f6f8fb"],
+html[data-theme="dark"] [style*="background:#f1f5f9"],
+html[data-theme="dark"] [style*="background: #f1f5f9"],
+html[data-theme="dark"] [style*="background:#e6e8ec"],
+html[data-theme="dark"] [style*="background: #e6e8ec"],
+html[data-theme="dark"] [style*="background:linear-gradient(180deg, #f6f8fb"],
+html[data-theme="dark"] [style*="background: linear-gradient(180deg, #f6f8fb"] {
+    background: #131d30 !important;
+    border-color: #243550 !important;
+}
+
+html[data-theme="dark"] [style*="background:#e8f5e9"],
+html[data-theme="dark"] [style*="background: #e8f5e9"],
+html[data-theme="dark"] [style*="background:#ecfdf5"],
+html[data-theme="dark"] [style*="background: #ecfdf5"] {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+html[data-theme="dark"] [style*="background:#eff6ff"],
+html[data-theme="dark"] [style*="background: #eff6ff"],
+html[data-theme="dark"] [style*="background:#f0f9ff"],
+html[data-theme="dark"] [style*="background: #f0f9ff"] {
+    background: rgba(59, 130, 246, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+html[data-theme="dark"] [style*="background:#fff7ed"],
+html[data-theme="dark"] [style*="background: #fff7ed"] {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+html[data-theme="dark"] [style*="color:#0b2247"],
+html[data-theme="dark"] [style*="color: #0b2247"],
+html[data-theme="dark"] [style*="color:#0f172a"],
+html[data-theme="dark"] [style*="color: #0f172a"],
+html[data-theme="dark"] [style*="color:#1e293b"],
+html[data-theme="dark"] [style*="color: #1e293b"],
+html[data-theme="dark"] [style*="color:#2c3a52"],
+html[data-theme="dark"] [style*="color: #2c3a52"] {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] [style*="color:#334155"],
+html[data-theme="dark"] [style*="color: #334155"],
+html[data-theme="dark"] [style*="color:#42526e"],
+html[data-theme="dark"] [style*="color: #42526e"],
+html[data-theme="dark"] [style*="color:#475569"],
+html[data-theme="dark"] [style*="color: #475569"],
+html[data-theme="dark"] [style*="color:#53627c"],
+html[data-theme="dark"] [style*="color: #53627c"],
+html[data-theme="dark"] [style*="color:#5b6b84"],
+html[data-theme="dark"] [style*="color: #5b6b84"],
+html[data-theme="dark"] [style*="color:#64748b"],
+html[data-theme="dark"] [style*="color: #64748b"],
+html[data-theme="dark"] [style*="color:#687791"],
+html[data-theme="dark"] [style*="color: #687791"] {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] [style*="color:#1b5e20"],
+html[data-theme="dark"] [style*="color: #1b5e20"],
+html[data-theme="dark"] [style*="color:#059669"],
+html[data-theme="dark"] [style*="color: #059669"] {
+    color: #34d399 !important;
+}
+
+html[data-theme="dark"] [style*="color:#1668dc"],
+html[data-theme="dark"] [style*="color: #1668dc"],
+html[data-theme="dark"] [style*="color:#0284c7"],
+html[data-theme="dark"] [style*="color: #0284c7"] {
+    color: #60a5fa !important;
+}
+
+/* 10. Precision Dark Mode Fixes (Shop Cards, Sidebar Accordion, V1 Callouts, ELRS/PCB Tabs & Table, Footer Email) */
+html[data-theme="dark"] .accordion-navigation,
+html[data-theme="dark"] .accordion-title,
+html[data-theme="dark"] .category-sub .accordion-title {
+    color: #f8fafc !important;
+    background: transparent !important;
+}
+
+html[data-theme="dark"] .card-body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .card-body .card-title,
+html[data-theme="dark"] .card-body .card-title a {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .card-body .card-text,
+html[data-theme="dark"] .card-body .price,
+html[data-theme="dark"] .card-body .card-status {
+    color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .tyvor-callout-item {
+    background: #19253b !important;
+    border-color: #2a3e5e !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .pcb-tabs {
+    background: #131d30 !important;
+    border-color: #2a3e5e !important;
+}
+
+html[data-theme="dark"] .pcb-media {
+    background: #19253b !important;
+    border-bottom-color: #243550 !important;
+}
+
+html[data-theme="dark"] .pcb-links {
+    border-top-color: #243550 !important;
+}
+
+html[data-theme="dark"] .pcb-table-wrap,
+html[data-theme="dark"] .pcb-table,
+html[data-theme="dark"] .pcb-table tbody,
+html[data-theme="dark"] .pcb-table tbody tr {
+    background: #131d30 !important;
+    border-color: #243550 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .pcb-table tbody tr:hover {
+    background: #1b2a44 !important;
+}
+
+html[data-theme="dark"] .pcb-table tbody tr.is-row-active,
+html[data-theme="dark"] .pcb-table tbody tr.is-row-active td {
+    background: rgba(59, 130, 246, 0.18) !important;
+}
+
+html[data-theme="dark"] .footer-saolatek-badge a,
+html[data-theme="dark"] .footer a[href^="mailto:"] {
+    color: #93c5fd !important;
+}

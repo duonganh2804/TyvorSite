@@ -12,3 +12,8 @@ __pycache__/
 Thumbs.db
 *.swp
 *~
+
+# Cloudflare Wrangler / Node backend
+node_modules/
+.wrangler/
+.dev.vars

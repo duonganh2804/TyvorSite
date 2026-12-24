@@ -217,9 +217,32 @@
                         </form>
                     </div>
                     <div class="tyvor-section-card">
-                        <h2 style="margin-top:0;">Distributor &amp; Enterprise Partners</h2>
-                        <p style="color:#42526e;line-height:1.7;">Register with <strong>Saolatek Co., Ltd.</strong> for volume quotes on TYVOR V1 Base, academic Edu DIY Kit deployments, and early access to TYVOR Pro Gamepad, Tab 7, and GCS 10.</p>
-                        <a href="/contact-us/" class="button button--primary" style="margin-top:12px;">Request Partner Account</a>
+                        <h2 style="margin-top:0;" data-vi="Đăng Ký Tài Khoản Đối Tác">Register Partner Account</h2>
+                        <p style="color:#42526e;line-height:1.6;margin-bottom:16px;" data-vi="Đăng ký cùng <strong>Công ty TNHH Saolatek</strong> để nhận báo giá số lượng cho TYVOR V1 Base, triển khai Edu DIY Kit và theo dõi lịch sử báo giá trực tuyến.">Register with <strong>Saolatek Co., Ltd.</strong> for volume quotes on TYVOR V1 Base, academic Edu DIY Kit deployments, and online quote tracking.</p>
+                        <form id="tyvor-register-form" class="form">
+                            <div class="form-field">
+                                <label class="form-label" for="reg_name" data-vi="Họ và tên *">Full Name *</label>
+                                <input class="form-input" id="reg_name" name="full_name" required type="text" placeholder="Nguyen Van A"/>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="reg_company" data-vi="Công ty / Trường học / Tổ chức *">Company / Organization *</label>
+                                <input class="form-input" id="reg_company" name="company" required type="text" placeholder="Company or University"/>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="reg_phone" data-vi="Số điện thoại / Zalo">Phone / Zalo</label>
+                                <input class="form-input" id="reg_phone" name="phone" type="tel" placeholder="+84 ..."/>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="reg_email" data-vi="Email công việc *">Work Email *</label>
+                                <input class="form-input" id="reg_email" name="email" required type="email" placeholder="partner@company.com"/>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="reg_pass" data-vi="Mật khẩu (tối thiểu 6 ký tự) *">Password (min 6 chars) *</label>
+                                <input class="form-input" id="reg_pass" name="password" required minlength="6" type="password" placeholder="••••••••"/>
+                            </div>
+                            <div id="tyvor-reg-status" style="display:none;margin-bottom:12px;font-size:13px;font-weight:600;color:#d90429;"></div>
+                            <button type="submit" class="button button--primary" style="width:100%;" data-vi="Tạo Tài Khoản Đối Tác">Create Partner Account</button>
+                        </form>
                     </div>
                 </div>
             </main>

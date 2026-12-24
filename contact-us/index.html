@@ -217,39 +217,334 @@
                 </div>
 
                 <div class="tyvor-section-card">
-                    <h2 style="margin-top:0;">Send Us a Message</h2>
-                    <form id="tyvor-contact-form" class="form">
-                        <div class="form-field">
-                            <label class="form-label" for="contact_fullname">Full Name *</label>
-                            <input class="form-input" id="contact_fullname" name="contact_fullname" required type="text" placeholder="Your full name"/>
-                        </div>
-                        <div class="form-field">
-                            <label class="form-label" for="contact_email">Email Address *</label>
-                            <input class="form-input" id="contact_email" name="contact_email" required type="email" placeholder="you@company.com"/>
-                        </div>
-                        <div class="form-field">
-                            <label class="form-label" for="contact_phone">Phone / Organization</label>
-                            <input class="form-input" id="contact_phone" name="contact_phone" type="text" placeholder="Optional phone or company / university"/>
-                        </div>
-                        <div class="form-field">
-                            <label class="form-label" for="contact_topic">Product / Inquiry Topic</label>
-                            <select class="form-select" id="contact_topic" name="contact_topic">
-                                <option>TYVOR V1 (Base Edition) — Quote / Order</option>
-                                <option>TYVOR Edu DIY Kit — Academic / Pre-Order</option>
-                                <option>TYVOR Pro (Gamepad Edition) — Early Access</option>
-                                <option>TYVOR Tab 7 (Android 7") — Enterprise Inquiry</option>
-                                <option>TYVOR GCS 10 (10" GCS) — Enterprise Inquiry</option>
-                                <option>ODM / OEM Custom Controller &amp; UAV Hardware</option>
-                                <option>Technical Support &amp; Warranty</option>
-                            </select>
-                        </div>
-                        <div class="form-field">
-                            <label class="form-label" for="contact_question">Questions / Project Requirements *</label>
-                            <textarea class="form-input" id="contact_question" name="contact_question" required rows="5" placeholder="Tell us about your UAV project, quantity, or technical questions..."></textarea>
-                        </div>
-                        <div id="tyvor-contact-status" style="display:none;padding:12px 16px;border-radius:10px;background:#e8f5e9;color:#1b5e20;font-weight:600;margin-bottom:14px;"></div>
-                        <button type="submit" class="button button--primary" style="width:100%;">Submit Inquiry</button>
-                    </form>
+                    <style>
+                        .q-tabs {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 6px;
+                            padding: 5px;
+                            border-radius: 12px;
+                            background: #f1f5f9;
+                            border: 1px solid #e2e8f0;
+                            margin-bottom: 18px;
+                        }
+                        .q-tab {
+                            height: 40px;
+                            border: 0;
+                            border-radius: 9px;
+                            background: transparent;
+                            color: #475569;
+                            font-family: inherit;
+                            font-size: 13.5px;
+                            font-weight: 700;
+                            cursor: pointer;
+                            transition: all 0.15s ease;
+                        }
+                        .q-tab.is-active {
+                            background: #d90429;
+                            color: #ffffff;
+                            box-shadow: 0 4px 12px rgba(217, 4, 41, 0.22);
+                        }
+                        .q-pane { display: none; }
+                        .q-pane.is-active { display: block; }
+                        .q-row-2 {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 12px;
+                        }
+                        .q-items-box {
+                            border: 1px solid #e2e8f0;
+                            border-radius: 12px;
+                            padding: 14px 16px;
+                            background: #f8fafc;
+                            margin-bottom: 18px;
+                        }
+                        .q-items-head {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 10px;
+                            margin-bottom: 8px;
+                            flex-wrap: wrap;
+                        }
+                        .q-items-head strong {
+                            font-size: 13.5px;
+                            font-weight: 700;
+                            color: #0b2247;
+                        }
+                        #q-items-summary {
+                            font-size: 12px;
+                            font-weight: 700;
+                            padding: 2px 9px;
+                            border-radius: 999px;
+                            background: #e2e8f0;
+                            color: #0b2247;
+                        }
+                        .q-item-row {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 10px;
+                            padding: 9px 0;
+                            border-top: 1px solid #e2e8f0;
+                            font-size: 13px;
+                        }
+                        .q-qty {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 6px;
+                        }
+                        .q-qty button {
+                            width: 28px;
+                            height: 28px;
+                            border-radius: 7px;
+                            border: 1px solid #cbd5e1;
+                            background: #ffffff;
+                            color: #0b2247;
+                            font-weight: 700;
+                            cursor: pointer;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        .q-qty button:hover { border-color: #0b2247; background: #f1f5f9; }
+                        .q-qty span { min-width: 22px; text-align: center; font-weight: 700; }
+                        .q-add-bar {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            margin-top: 12px;
+                            padding-top: 12px;
+                            border-top: 1px solid #e2e8f0;
+                        }
+                        .q-add-bar select.form-select {
+                            flex: 1 1 auto !important;
+                            height: 40px !important;
+                            min-height: 40px !important;
+                            border-radius: 8px !important;
+                            border: 1px solid #cbd5e1 !important;
+                            background-color: #ffffff !important;
+                            color: #0b2247 !important;
+                            font-size: 13px !important;
+                            font-weight: 500 !important;
+                            padding: 0 34px 0 12px !important;
+                            margin: 0 !important;
+                        }
+                        .q-add-bar button.q-add-btn {
+                            height: 40px !important;
+                            min-height: 40px !important;
+                            padding: 0 16px !important;
+                            border-radius: 8px !important;
+                            border: 1px solid #0b2247 !important;
+                            background: #0b2247 !important;
+                            color: #ffffff !important;
+                            font-family: inherit !important;
+                            font-size: 13px !important;
+                            font-weight: 700 !important;
+                            white-space: nowrap !important;
+                            cursor: pointer !important;
+                            margin: 0 !important;
+                            display: inline-flex !important;
+                            align-items: center !important;
+                            justify-content: center !important;
+                            transition: background 0.15s ease, border-color 0.15s ease !important;
+                        }
+                        .q-add-bar button.q-add-btn:hover {
+                            background: #d90429 !important;
+                            border-color: #d90429 !important;
+                        }
+                        .q-status {
+                            display: none;
+                            padding: 14px 16px;
+                            border-radius: 10px;
+                            background: #ecfdf5;
+                            border: 1px solid #a7f3d0;
+                            color: #065f46;
+                            font-size: 13.5px;
+                            line-height: 1.55;
+                            margin-bottom: 14px;
+                        }
+                        html[data-theme="dark"] .q-tabs,
+                        html[data-theme="dark"] .q-items-box {
+                            background: #19253b !important;
+                            border-color: #2a3e5e !important;
+                        }
+                        html[data-theme="dark"] .q-items-head strong { color: #f8fafc !important; }
+                        html[data-theme="dark"] #q-items-summary { background: #243550 !important; color: #f8fafc !important; }
+                        html[data-theme="dark"] .q-tab:not(.is-active) { color: #cbd5e1 !important; }
+                        html[data-theme="dark"] .q-item-row,
+                        html[data-theme="dark"] .q-add-bar { border-color: #2a3e5e !important; }
+                        html[data-theme="dark"] .q-add-bar select.form-select {
+                            background-color: #0e1626 !important;
+                            border-color: #2d4263 !important;
+                            color: #f8fafc !important;
+                        }
+                        html[data-theme="dark"] .q-add-bar button.q-add-btn {
+                            background: #243654 !important;
+                            border-color: #364d73 !important;
+                            color: #ffffff !important;
+                        }
+                        html[data-theme="dark"] .q-add-bar button.q-add-btn:hover {
+                            background: #d90429 !important;
+                            border-color: #d90429 !important;
+                        }
+                        html[data-theme="dark"] .q-qty button {
+                            background: #131d30 !important;
+                            border-color: #364d73 !important;
+                            color: #f8fafc !important;
+                        }
+                        html[data-theme="dark"] .q-status {
+                            background: rgba(16, 185, 129, 0.16) !important;
+                            border-color: rgba(16, 185, 129, 0.4) !important;
+                            color: #6ee7b7 !important;
+                        }
+                        @media (max-width: 600px) { .q-row-2 { grid-template-columns: 1fr; } }
+                    </style>
+
+                    <div class="q-tabs" role="tablist">
+                        <button type="button" class="q-tab is-active" data-quote-tab="product" data-vi="Báo giá Sản phẩm">Product Quote</button>
+                        <button type="button" class="q-tab" data-quote-tab="project" data-vi="Báo giá Dự án / ODM-OEM">Project / ODM-OEM Quote</button>
+                    </div>
+
+                    <!-- TAB 1: PRODUCT QUOTE -->
+                    <div class="q-pane is-active" data-quote-pane="product">
+                        <form id="tyvor-product-quote-form" class="form">
+                            <div class="q-items-box">
+                                <div class="q-items-head">
+                                    <strong style="font-size:13.5px;" data-vi="Sản phẩm yêu cầu báo giá">Selected Products for Quote</strong>
+                                    <span id="q-items-summary" style="font-size:12px;color:#5b6b84;">0 items</span>
+                                </div>
+                                <div id="q-items-list"></div>
+                                <div class="q-add-bar">
+                                    <select id="q-add-select" class="form-select" aria-label="Add product">
+                                        <option value="tyvor-v1-base">TYVOR V1 (Base) — 1W ELRS Controller</option>
+                                        <option value="tyvor-edu-diy-kit">TYVOR Edu DIY Kit — Self-Assembly Kit</option>
+                                        <option value="tyvor-pro-gamepad">TYVOR Pro (Gamepad) — SaolaLink V2</option>
+                                        <option value="tyvor-tab-7">TYVOR Tab 7 — 7" Android Smart RC</option>
+                                        <option value="tyvor-gcs-10">TYVOR GCS 10 — 10" Industrial GCS</option>
+                                    </select>
+                                    <button type="button" id="q-add-btn" class="q-add-btn" data-vi="+ Thêm">+ Add</button>
+                                </div>
+                            </div>
+
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pq_name" data-vi="Họ và tên *">Full Name *</label>
+                                    <input class="form-input" id="pq_name" name="name" required type="text" placeholder="Nguyen Van A"/>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pq_email" data-vi="Email nhận báo giá *">Email Address *</label>
+                                    <input class="form-input" id="pq_email" name="email" required type="email" placeholder="you@company.com"/>
+                                </div>
+                            </div>
+
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pq_phone" data-vi="Số điện thoại / Zalo *">Phone / Zalo *</label>
+                                    <input class="form-input" id="pq_phone" name="phone" required type="tel" placeholder="+84 ..."/>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pq_company" data-vi="Công ty / Trường học / Tổ chức">Company / Organization</label>
+                                    <input class="form-input" id="pq_company" name="company" type="text" placeholder="Optional"/>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-label" for="pq_ctype" data-vi="Nhóm khách hàng">Customer Type</label>
+                                <select class="form-select" id="pq_ctype" name="customer_type">
+                                    <option value="Enterprise / UAV Operator">Enterprise / UAV Operator (Doanh nghiệp UAV)</option>
+                                    <option value="University / STEM Education">University / STEM Education (Trường ĐH / Giáo dục)</option>
+                                    <option value="Distributor / Reseller">Distributor / Reseller (Đại lý phân phối)</option>
+                                    <option value="Individual Pilot / FPV">Individual Pilot / FPV (Cá nhân)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-label" for="pq_notes" data-vi="Ghi chú cấu hình &amp; yêu cầu thêm (Mode 1/2, xuất VAT, phụ kiện...)">Configuration Notes (Mode 1/2, VAT Invoice, Accessories...)</label>
+                                <textarea class="form-input" id="pq_notes" name="notes" rows="3" placeholder="e.g., Mode 2 throttle left, need VAT invoice, delivery to HCMC..."></textarea>
+                            </div>
+
+                            <div id="tyvor-pq-status" class="q-status"></div>
+                            <button type="submit" class="button button--primary" style="width:100%;" data-vi="Gửi Yêu Cầu Báo Giá Sản Phẩm">Submit Product Quote Request</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB 2: PROJECT / ODM-OEM QUOTE -->
+                    <div class="q-pane" data-quote-pane="project">
+                        <form id="tyvor-project-quote-form" class="form">
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_name" data-vi="Người liên hệ *">Contact Person *</label>
+                                    <input class="form-input" id="pj_name" name="name" required type="text" placeholder="Your full name"/>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_company" data-vi="Doanh nghiệp / Tổ chức *">Organization / Company *</label>
+                                    <input class="form-input" id="pj_company" name="company" required type="text" placeholder="Company or institution name"/>
+                                </div>
+                            </div>
+
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_email" data-vi="Email công việc *">Work Email *</label>
+                                    <input class="form-input" id="pj_email" name="email" required type="email" placeholder="name@company.com"/>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_phone" data-vi="Số điện thoại *">Phone Number *</label>
+                                    <input class="form-input" id="pj_phone" name="phone" required type="tel" placeholder="+84 ..."/>
+                                </div>
+                            </div>
+
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_scope" data-vi="Hạng mục dự án">Project Scope</label>
+                                    <select class="form-select" id="pj_scope" name="project_scope">
+                                        <option value="ODM / OEM Custom Controller & PCB">ODM / OEM Custom Controller &amp; SaolaLink PCB</option>
+                                        <option value="BVLOS / Industrial UAV System (Tab 7 / GCS 10)">BVLOS / Industrial UAV System (Tab 7 / GCS 10)</option>
+                                        <option value="Academic / STEM Lab Deployment (Edu DIY Kit)">Academic / STEM Lab Deployment (Edu DIY Kit)</option>
+                                        <option value="Custom RF / Telemetry & Firmware Integration">Custom RF / Telemetry &amp; EdgeTX Firmware</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_qty" data-vi="Quy mô số lượng dự kiến">Estimated Quantity</label>
+                                    <select class="form-select" id="pj_qty" name="quantity_tier">
+                                        <option value="1–10 units (Pilot / Prototype)">1–10 units (Pilot / Prototype)</option>
+                                        <option value="10–50 units">10–50 units</option>
+                                        <option value="50–200 units">50–200 units</option>
+                                        <option value="200+ units (Mass Production)">200+ units (Mass Production)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="q-row-2">
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_timeline" data-vi="Tiến độ triển khai">Target Timeline</label>
+                                    <select class="form-select" id="pj_timeline" name="timeline">
+                                        <option value="Urgent (< 1 month)">Urgent (&lt; 1 month)</option>
+                                        <option value="1–3 months">1–3 months</option>
+                                        <option value="3–6 months">3–6 months</option>
+                                        <option value="Budgeting / Exploratory">Budgeting / Exploratory</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="pj_budget" data-vi="Ngân sách dự kiến">Estimated Budget</label>
+                                    <select class="form-select" id="pj_budget" name="budget_range">
+                                        <option value="Under $2,000 (< 50M VND)">Under $2,000 (&lt; 50M VND)</option>
+                                        <option value="$2,000 – $8,000 (50M – 200M VND)">$2,000 – $8,000 (50M – 200M VND)</option>
+                                        <option value="$8,000 – $20,000 (200M – 500M VND)">$8,000 – $20,000 (200M – 500M VND)</option>
+                                        <option value="$20,000+ (> 500M VND / Custom)">$20,000+ (&gt; 500M VND / Custom)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-label" for="pj_notes" data-vi="Mô tả yêu cầu kỹ thuật &amp; phạm vi dự án *">Technical Requirements &amp; Project Brief *</label>
+                                <textarea class="form-input" id="pj_notes" name="notes" required rows="4" placeholder="Describe target UAV platform, RF range, custom switches/branding, certification needs..."></textarea>
+                            </div>
+
+                            <div id="tyvor-pj-status" class="q-status"></div>
+                            <button type="submit" class="button button--primary" style="width:100%;" data-vi="Gửi Hồ Sơ Báo Giá Dự Án">Submit Project Quote Brief</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </main>

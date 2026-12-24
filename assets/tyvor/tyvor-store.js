@@ -104,6 +104,17 @@
 
     const CART_KEY = 'tyvor_inquiry_cart_v2';
     const WISH_KEY = 'tyvor_wishlist_v2';
+    const THEME_KEY = 'tyvor_theme';
+
+    // Apply saved theme immediately to avoid flash on navigation
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) { }
+    })();
 
     function loadList(key) {
         try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
@@ -161,6 +172,15 @@
         updateCartBadges();
         const prod = findProduct(productId);
         showToast(t('Added "' + prod.shortName + '" to Quote Cart', 'Đã thêm "' + prod.shortName + '" vào Giỏ báo giá'));
+    }
+
+    function updateCartQty(productId, delta) {
+        const cart = loadList(CART_KEY);
+        const item = cart.find(i => i.id === productId);
+        if (!item) return;
+        item.qty = Math.max(1, (item.qty || 1) + delta);
+        saveList(CART_KEY, cart);
+        updateCartBadges();
     }
 
     function removeFromCart(productId) {
@@ -232,7 +252,11 @@
                 '<td style="display:flex;align-items:center;gap:14px;"><img src="' + p.img + '" style="width:68px;height:68px;border-radius:10px;object-fit:cover;">' +
                 '<div><a href="' + p.url + '" style="font-weight:700;color:#0b2247;">' + pField(p, 'name') + '</a><div style="font-size:12px;color:#5b6b84;">SKU: ' + p.sku + '</div></div></td>' +
                 '<td>' + pField(p, 'status') + '</td>' +
-                '<td><strong>' + item.qty + '</strong></td>' +
+                '<td><div style="display:inline-flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="button" data-tyvor-qty-dec="' + p.id + '" style="padding:2px 9px;min-width:28px;font-size:14px;">−</button>' +
+                '<strong style="min-width:22px;text-align:center;">' + item.qty + '</strong>' +
+                '<button type="button" class="button" data-tyvor-qty-inc="' + p.id + '" style="padding:2px 9px;min-width:28px;font-size:14px;">+</button>' +
+                '</div></td>' +
                 '<td><button type="button" class="button" data-tyvor-remove-cart="' + p.id + '" style="padding:6px 12px;font-size:12px;">' + t('Remove', 'Xóa') + '</button></td>' +
                 '</tr>';
         });
@@ -497,35 +521,226 @@
             });
         });
 
+        // 2-Tab Product Quote & Project / ODM-OEM Quote on /contact-us/
+        const qTabs = document.querySelectorAll('[data-quote-tab]');
+        const qPanes = document.querySelectorAll('[data-quote-pane]');
+        if (qTabs.length) {
+            function activateQuoteTab(key) {
+                qTabs.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-quote-tab') === key));
+                qPanes.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-quote-pane') === key));
+            }
+            qTabs.forEach(b => b.addEventListener('click', () => activateQuoteTab(b.getAttribute('data-quote-tab'))));
+            const mode = new URLSearchParams(window.location.search).get('mode');
+            if (mode === 'project') activateQuoteTab('project');
+        }
+
+        const qItemsList = document.getElementById('q-items-list');
+        const qItemsSummary = document.getElementById('q-items-summary');
+        function renderQuoteItemsBox() {
+            if (!qItemsList) return;
+            const cart = loadList(CART_KEY);
+            const totalQty = cart.reduce((s, i) => s + (i.qty || 1), 0);
+            if (qItemsSummary) {
+                qItemsSummary.textContent = totalQty + ' ' + t(totalQty === 1 ? 'unit' : 'units', 'bộ');
+            }
+            if (!cart.length) {
+                qItemsList.innerHTML = '<div style="font-size:12.5px;color:#5b6b84;padding:4px 0;">' +
+                    t('No products selected yet — choose a model below and click "+ Add".', 'Chưa chọn sản phẩm nào — hãy chọn mẫu bên dưới rồi bấm "+ Thêm".') + '</div>';
+                return;
+            }
+            qItemsList.innerHTML = cart.map(item => {
+                const p = findProduct(item.id);
+                return '<div class="q-item-row">' +
+                    '<div><strong>' + p.shortName + '</strong> <span style="font-size:11.5px;color:#5b6b84;">(' + p.sku + ')</span></div>' +
+                    '<div class="q-qty">' +
+                    '<button type="button" data-q-dec="' + p.id + '">−</button>' +
+                    '<span>' + (item.qty || 1) + '</span>' +
+                    '<button type="button" data-q-inc="' + p.id + '">+</button>' +
+                    '<button type="button" data-q-rm="' + p.id + '" title="Remove" style="color:#d90429;">&times;</button>' +
+                    '</div></div>';
+            }).join('');
+        }
+        if (qItemsList) {
+            renderQuoteItemsBox();
+            qItemsList.addEventListener('click', e => {
+                const dec = e.target.getAttribute('data-q-dec');
+                const inc = e.target.getAttribute('data-q-inc');
+                const rm = e.target.getAttribute('data-q-rm');
+                if (dec) { updateCartQty(dec, -1); renderQuoteItemsBox(); }
+                else if (inc) { updateCartQty(inc, 1); renderQuoteItemsBox(); }
+                else if (rm) { removeFromCart(rm); renderQuoteItemsBox(); }
+            });
+            const qAddBtn = document.getElementById('q-add-btn');
+            const qAddSel = document.getElementById('q-add-select');
+            if (qAddBtn && qAddSel) {
+                qAddBtn.addEventListener('click', () => {
+                    addToCart(qAddSel.value, 1);
+                    renderQuoteItemsBox();
+                });
+            }
+        }
+
+        async function submitQuotePayload(payload, statusEl, formEl, clearCartAfter) {
+            try {
+                const resp = await fetch('/api/quotes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (resp.ok && data.ok) {
+                    if (clearCartAfter) {
+                        saveList(CART_KEY, []);
+                        updateCartBadges();
+                        renderQuoteItemsBox();
+                    }
+                    if (statusEl) {
+                        statusEl.style.display = 'block';
+                        statusEl.innerHTML = t(
+                            'Request saved! Reference code: <strong>' + data.quote_code + '</strong>. Saolatek team will respond via email/phone shortly.',
+                            'Đã gửi thành công! Mã hồ sơ: <strong>' + data.quote_code + '</strong>. Đội ngũ Saolatek sẽ liên hệ báo giá sớm nhất.'
+                        );
+                    }
+                    showToast(t('Quote ' + data.quote_code + ' submitted!', 'Đã gửi báo giá ' + data.quote_code + '!'));
+                    formEl.reset();
+                    return;
+                }
+                showToast(data.error || t('Please check required fields.', 'Vui lòng kiểm tra lại thông tin bắt buộc.'));
+            } catch (_) {
+                showToast(t('Unable to reach backend API.', 'Không kết nối được máy chủ Backend.'));
+            }
+        }
+
+        const pqForm = document.getElementById('tyvor-product-quote-form');
+        if (pqForm) {
+            pqForm.addEventListener('submit', async e => {
+                e.preventDefault();
+                const fd = new FormData(pqForm);
+                let cart = loadList(CART_KEY);
+                if (!cart.length) {
+                    const sel = document.getElementById('q-add-select');
+                    if (sel && sel.value) cart = [{ id: sel.value, qty: 1 }];
+                }
+                const items = cart.map(c => {
+                    const p = findProduct(c.id);
+                    return { id: p.id, sku: p.sku, name: p.shortName, qty: c.qty || 1 };
+                });
+                await submitQuotePayload({
+                    quote_type: 'product',
+                    name: (fd.get('name') || '').toString().trim(),
+                    email: (fd.get('email') || '').toString().trim(),
+                    phone: (fd.get('phone') || '').toString().trim(),
+                    company: (fd.get('company') || '').toString().trim(),
+                    customer_type: (fd.get('customer_type') || '').toString().trim(),
+                    notes: (fd.get('notes') || '').toString().trim(),
+                    items
+                }, document.getElementById('tyvor-pq-status'), pqForm, true);
+            });
+        }
+
+        const pjForm = document.getElementById('tyvor-project-quote-form');
+        if (pjForm) {
+            pjForm.addEventListener('submit', async e => {
+                e.preventDefault();
+                const fd = new FormData(pjForm);
+                await submitQuotePayload({
+                    quote_type: 'project',
+                    name: (fd.get('name') || '').toString().trim(),
+                    company: (fd.get('company') || '').toString().trim(),
+                    email: (fd.get('email') || '').toString().trim(),
+                    phone: (fd.get('phone') || '').toString().trim(),
+                    project_scope: (fd.get('project_scope') || '').toString().trim(),
+                    quantity_tier: (fd.get('quantity_tier') || '').toString().trim(),
+                    timeline: (fd.get('timeline') || '').toString().trim(),
+                    budget_range: (fd.get('budget_range') || '').toString().trim(),
+                    notes: (fd.get('notes') || '').toString().trim(),
+                    items: []
+                }, document.getElementById('tyvor-pj-status'), pjForm, false);
+            });
+        }
+
         const contactForm = document.getElementById('tyvor-contact-form');
         if (contactForm) {
             contactForm.addEventListener('submit', async e => {
                 e.preventDefault();
                 const fd = new FormData(contactForm);
-                const name = (fd.get('name') || '').toString().trim();
-                const email = (fd.get('email') || '').toString().trim();
-                const topic = (fd.get('topic') || 'TYVOR Quote / Technical Inquiry').toString().trim();
-                const message = (fd.get('message') || '').toString().trim();
+                const name = (fd.get('contact_fullname') || fd.get('name') || '').toString().trim();
+                const company = (fd.get('contact_company') || fd.get('company') || '').toString().trim();
+                const email = (fd.get('contact_email') || fd.get('email') || '').toString().trim();
+                const phone = (fd.get('contact_phone') || fd.get('phone') || '').toString().trim();
+                const topic = (fd.get('contact_topic') || fd.get('topic') || 'TYVOR Quote / Technical Inquiry').toString().trim();
+                const message = (fd.get('contact_question') || fd.get('message') || '').toString().trim();
+                const statusEl = document.getElementById('tyvor-contact-status');
 
-                if (window.TYVOR_FORM_ENDPOINT) {
-                    try {
-                        await fetch(window.TYVOR_FORM_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-                    } catch (_) { }
+                const cart = loadList(CART_KEY);
+                const isQuote = cart.length > 0 || new URLSearchParams(window.location.search).get('inquiry') === 'cart';
+                const endpoint = isQuote ? '/api/quotes' : '/api/contact';
+                const payload = isQuote
+                    ? {
+                        name, company, email, phone, notes: (topic ? '[' + topic + '] ' : '') + message,
+                        items: cart.map(c => {
+                            const p = findProduct(c.id);
+                            return { id: p.id, sku: p.sku, name: p.shortName, qty: c.qty || 1 };
+                        })
+                    }
+                    : { name, company, email, phone, topic, message };
+
+                let savedOnline = false;
+                let quoteCode = '';
+                try {
+                    const resp = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify(payload)
+                    });
+                    const ct = resp.headers.get('content-type') || '';
+                    if (resp.ok && ct.includes('application/json')) {
+                        const data = await resp.json();
+                        if (data && data.ok) {
+                            savedOnline = true;
+                            quoteCode = data.quote_code || '';
+                            if (isQuote && cart.length > 0) {
+                                saveList(CART_KEY, []);
+                                updateCartBadges();
+                            }
+                        }
+                    }
+                } catch (_) { }
+
+                if (savedOnline) {
+                    if (statusEl) {
+                        statusEl.style.display = 'block';
+                        statusEl.innerHTML = quoteCode
+                            ? t(
+                                'Quote request saved! Reference code: <strong>' + quoteCode + '</strong>. Saolatek sales (contact@saolatek.vn) will respond shortly.',
+                                'Đã gửi yêu cầu báo giá thành công! Mã đơn: <strong>' + quoteCode + '</strong>. Đội ngũ kinh doanh Saolatek sẽ liên hệ sớm nhất.'
+                            )
+                            : t(
+                                'Message received! Our Saolatek engineering & sales team will get back to you shortly.',
+                                'Đã tiếp nhận tin nhắn! Đội ngũ kỹ thuật & kinh doanh Saolatek sẽ phản hồi bạn sớm nhất.'
+                            );
+                    }
+                    showToast(quoteCode
+                        ? t('Quote ' + quoteCode + ' submitted!', 'Đã gửi báo giá ' + quoteCode + '!')
+                        : t('Message sent to Saolatek!', 'Đã gửi tin nhắn tới Saolatek!'));
+                    contactForm.reset();
+                    return;
                 }
 
+                // Graceful mailto fallback when running on static-only server
                 const mailSubject = encodeURIComponent('[TYVOR] ' + topic + (name ? ' — ' + name : ''));
                 const mailBody = encodeURIComponent(
                     'Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\nMessage:\n' + message
                 );
                 const mailtoHref = 'mailto:contact@saolatek.vn?subject=' + mailSubject + '&body=' + mailBody;
-
-                const msg = document.getElementById('tyvor-contact-status');
-                if (msg) {
-                    msg.style.display = 'block';
-                    msg.innerHTML =
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.innerHTML =
                         t(
-                            'Thank you! Your inquiry is ready. Click below to send directly via your email app to <strong>contact@saolatek.vn</strong> or call <strong>+84 586 721 021</strong>.',
-                            'Cảm ơn bạn! Yêu cầu đã sẵn sàng. Bấm nút dưới để gửi trực tiếp qua ứng dụng email tới <strong>contact@saolatek.vn</strong> hoặc gọi <strong>+84 586 721 021</strong>.'
+                            'Your inquiry is ready. Click below to send via your email app to <strong>contact@saolatek.vn</strong> or call <strong>+84 586 721 021</strong>.',
+                            'Yêu cầu đã sẵn sàng. Bấm nút dưới để gửi qua ứng dụng email tới <strong>contact@saolatek.vn</strong> hoặc gọi <strong>+84 586 721 021</strong>.'
                         ) +
                         ' <a href="' + mailtoHref + '" style="display:inline-block;margin-left:8px;color:#d90429;font-weight:700;text-decoration:underline;">' +
                         t('Open Email App →', 'Mở ứng dụng Email →') + '</a>';
@@ -537,13 +752,112 @@
 
         const loginForm = document.getElementById('tyvor-login-form');
         if (loginForm) {
-            loginForm.addEventListener('submit', e => {
+            const loginCard = loginForm.closest('.tyvor-section-card');
+            const grid = loginCard ? loginCard.parentElement : null;
+
+            async function refreshPartnerSession() {
+                try {
+                    const resp = await fetch('/api/auth/me', { credentials: 'same-origin' });
+                    if (!resp.ok || !(resp.headers.get('content-type') || '').includes('application/json')) return;
+                    const data = await resp.json();
+                    if (data && data.authenticated && data.user && grid) {
+                        const u = data.user;
+                        const quotesRows = (data.quotes || []).length
+                            ? data.quotes.map(q =>
+                                '<tr><td><strong>' + q.quote_code + '</strong></td><td>' + q.status + '</td><td>' + (q.notes || '—') + '</td><td>' + q.created_at + '</td></tr>'
+                            ).join('')
+                            : '<tr><td colspan="4" style="text-align:center;color:#5b6b84;">' + t('No quote requests yet.', 'Chưa có yêu cầu báo giá nào.') + '</td></tr>';
+
+                        grid.innerHTML =
+                            '<div class="tyvor-section-card">' +
+                            '<h2 style="margin-top:0;">' + t('Welcome, ', 'Xin chào, ') + (u.full_name || u.email) + '</h2>' +
+                            '<p style="color:#5b6b84;">' + u.email + (u.company ? ' · ' + u.company : '') + ' · Role: <strong>' + u.role + '</strong></p>' +
+                            '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">' +
+                            (u.role === 'admin' ? '<a href="/admin/" class="button button--primary">' + t('Open Admin Console →', 'Mở Trang Quản Trị →') + '</a>' : '') +
+                            '<a href="/shop/" class="button">' + t('Browse Products', 'Xem sản phẩm') + '</a>' +
+                            '<button type="button" id="tyvor-logout-btn" class="button">' + t('Sign Out', 'Đăng xuất') + '</button>' +
+                            '</div></div>' +
+                            '<div class="tyvor-section-card">' +
+                            '<h2 style="margin-top:0;">' + t('Your Quote History', 'Lịch Sử Báo Giá Của Bạn') + '</h2>' +
+                            '<table class="tyvor-spec-table"><thead><tr><th>Code</th><th>Status</th><th>Notes</th><th>Date</th></tr></thead><tbody>' + quotesRows + '</tbody></table>' +
+                            '</div>';
+
+                        const outBtn = document.getElementById('tyvor-logout-btn');
+                        if (outBtn) {
+                            outBtn.addEventListener('click', async () => {
+                                await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                                window.location.reload();
+                            });
+                        }
+                    }
+                } catch (_) { }
+            }
+            refreshPartnerSession();
+
+            loginForm.addEventListener('submit', async e => {
                 e.preventDefault();
-                showToast(t(
-                    'Partner portal authentication requires a live Saolatek account (contact@saolatek.vn).',
-                    'Đăng nhập cổng đối tác yêu cầu tài khoản Saolatek chính thức (contact@saolatek.vn).'
-                ));
+                const email = (document.getElementById('login_email')?.value || '').trim();
+                const password = document.getElementById('login_pass')?.value || '';
+                try {
+                    const resp = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (resp.ok && data.ok) {
+                        showToast(t('Signed in successfully!', 'Đăng nhập thành công!'));
+                        if (data.user && data.user.role === 'admin') {
+                            window.location.href = '/admin/';
+                        } else {
+                            refreshPartnerSession();
+                        }
+                    } else {
+                        showToast(data.error || t('Invalid email or password.', 'Sai email hoặc mật khẩu.'));
+                    }
+                } catch (_) {
+                    showToast(t(
+                        'Backend API offline. Start with "npm run dev" to enable Partner Login.',
+                        'Chưa chạy Backend API. Chạy "npm run dev" để sử dụng đăng nhập thật.'
+                    ));
+                }
             });
+
+            const regForm = document.getElementById('tyvor-register-form');
+            if (regForm) {
+                regForm.addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const statusEl = document.getElementById('tyvor-reg-status');
+                    if (statusEl) { statusEl.style.display = 'none'; statusEl.textContent = ''; }
+                    const fd = new FormData(regForm);
+                    try {
+                        const resp = await fetch('/api/auth/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'same-origin',
+                            body: JSON.stringify({
+                                full_name: (fd.get('full_name') || '').toString().trim(),
+                                company: (fd.get('company') || '').toString().trim(),
+                                phone: (fd.get('phone') || '').toString().trim(),
+                                email: (fd.get('email') || '').toString().trim(),
+                                password: (fd.get('password') || '').toString()
+                            })
+                        });
+                        const data = await resp.json().catch(() => ({}));
+                        if (resp.ok && data.ok) {
+                            showToast(t('Partner account created! Signed in.', 'Đã tạo tài khoản đối tác & đăng nhập thành công!'));
+                            refreshPartnerSession();
+                        } else {
+                            const errMsg = data.error || t('Registration failed.', 'Đăng ký thất bại.');
+                            if (statusEl) { statusEl.style.display = 'block'; statusEl.textContent = errMsg; }
+                            showToast(errMsg);
+                        }
+                    } catch (_) {
+                        showToast(t('Unable to reach backend API.', 'Không kết nối được máy chủ Backend.'));
+                    }
+                });
+            }
         }
     }
 
@@ -605,6 +919,18 @@
             e.preventDefault();
             const qtyInput = document.getElementById('tyvor-qty-input');
             addToCart(addBtn.getAttribute('data-tyvor-add-cart'), qtyInput ? qtyInput.value : 1);
+            return;
+        }
+        const decBtn = e.target.closest('[data-tyvor-qty-dec]');
+        if (decBtn) {
+            e.preventDefault();
+            updateCartQty(decBtn.getAttribute('data-tyvor-qty-dec'), -1);
+            return;
+        }
+        const incBtn = e.target.closest('[data-tyvor-qty-inc]');
+        if (incBtn) {
+            e.preventDefault();
+            updateCartQty(incBtn.getAttribute('data-tyvor-qty-inc'), 1);
             return;
         }
         const remBtn = e.target.closest('[data-tyvor-remove-cart]');
@@ -1093,9 +1419,80 @@
         loadFullViDict();
     }
 
+    const MOON_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const SUN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+    function applyTheme(theme) {
+        const normalized = theme === 'dark' ? 'dark' : 'light';
+        window.TYVOR_THEME = normalized;
+        document.documentElement.setAttribute('data-theme', normalized);
+        try { localStorage.setItem(THEME_KEY, normalized); } catch (e) { }
+
+        document.querySelectorAll('.tyvor-theme-btn').forEach(btn => {
+            btn.innerHTML = normalized === 'dark' ? SUN_SVG : MOON_SVG;
+            btn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
+            btn.title = normalized === 'dark'
+                ? t('Switch to Light Mode', 'Chuyển sang Giao diện Sáng')
+                : t('Switch to Dark Mode', 'Chuyển sang Giao diện Tối');
+        });
+
+        // Swap dark/light TYVOR logo on /flasher/ to preserve blue owl eyes
+        document.querySelectorAll('img.fl-logo').forEach(img => {
+            img.src = normalized === 'dark'
+                ? '/assets/tyvor/logo-header-white.png'
+                : '/assets/tyvor/logo-header.png';
+        });
+
+        window.dispatchEvent(new CustomEvent('tyvor:themechange', { detail: { theme: normalized } }));
+    }
+
+    function createThemeButton(extraClass) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tyvor-theme-btn' + (extraClass ? ' ' + extraClass : '');
+        btn.setAttribute('aria-label', 'Toggle dark mode');
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            applyTheme(window.TYVOR_THEME === 'dark' ? 'light' : 'dark');
+        });
+        return btn;
+    }
+
+    function initThemeSwitcher() {
+        const rightActions = document.querySelector('header.header .halo-topHeader .topHeader-item.right .navUser-section');
+        if (rightActions && !rightActions.querySelector('.tyvor-theme-btn')) {
+            const li = document.createElement('li');
+            li.className = 'navUser-item navUser-item--alt navUser-item--theme';
+            li.appendChild(createThemeButton(''));
+            const langLi = rightActions.querySelector('.navUser-item--lang');
+            if (langLi && langLi.nextSibling) {
+                rightActions.insertBefore(li, langLi.nextSibling);
+            } else {
+                rightActions.insertBefore(li, rightActions.firstChild);
+            }
+        }
+
+        const mobileRight = document.querySelector('header.header .halo-middleHeader .middleHeader-item--right');
+        if (mobileRight && !mobileRight.querySelector('.tyvor-theme-btn--mobile')) {
+            const mobileLang = mobileRight.querySelector('.tyvor-lang-switch--mobile');
+            const btn = createThemeButton('tyvor-theme-btn--mobile');
+            if (mobileLang && mobileLang.nextSibling) {
+                mobileRight.insertBefore(btn, mobileLang.nextSibling);
+            } else {
+                mobileRight.insertBefore(btn, mobileRight.firstChild);
+            }
+        }
+
+        let saved = 'light';
+        try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { }
+        applyTheme(saved);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initUnifiedHeader();
         initLanguageSwitcher();
+        initThemeSwitcher();
         initHeroSlideshow();
         initQuickSearch();
         initSearchPage();

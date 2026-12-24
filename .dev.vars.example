@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local dev, or set as Environment Variables / Secrets in Cloudflare Pages Dashboard
+JWT_SECRET=change-me-to-a-long-random-string
+ADMIN_EMAIL=admin@saolatek.vn
+ADMIN_PASSWORD=change-me-strong-password
+NOTIFY_EMAIL=contact@saolatek.vn
+RESEND_FROM=TYVOR Saolatek <noreply@saolatek.vn>
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx

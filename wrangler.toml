@@ -1,0 +1,9 @@
+name = "tyvor-site"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tyvor-db"
+database_id = "local-dev-tyvor-db"
+migrations_dir = "migrations"

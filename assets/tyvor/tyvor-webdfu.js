@@ -105,6 +105,20 @@
             } catch (_) { }
         }
 
+        // 0) Try Cloudflare Workers Edge-cached /api/firmware first (avoids 60 req/hr GitHub limit)
+        try {
+            const edgeUrl = '/api/firmware?model=' + encodeURIComponent(cfg.key) + (forceRefresh ? '&refresh=1' : '');
+            const edgeResp = await fetch(edgeUrl);
+            if (edgeResp.ok && (edgeResp.headers.get('content-type') || '').includes('application/json')) {
+                const edgeData = await edgeResp.json();
+                if (edgeData && edgeData.ok && Array.isArray(edgeData.items)) {
+                    const out = { items: edgeData.items, status: edgeData.status || (edgeData.items.length ? 'synced' : 'empty'), cached: false };
+                    try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items: out.items, status: out.status })); } catch (_) { }
+                    return out;
+                }
+            }
+        } catch (_) { }
+
         const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + cfg.releasesDir + '?ref=' + encodeURIComponent(cfg.branch);
         const resp = await fetch(apiUrl, { headers: { 'Accept': 'application/vnd.github+json' } });
 
@@ -620,6 +634,19 @@
                         'DONE! Firmware flashed & verified. Unplug USB-C and power on your ' + cfg.name + '.',
                         'HOÀN TẤT! Đã nạp & xác thực thành công. Hãy rút cáp USB-C và bật nguồn ' + cfg.name + '.'
                     ));
+                    // Optional anonymous flash telemetry to Cloudflare D1 (fire-and-forget)
+                    try {
+                        fetch('/api/firmware', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                model: cfg.key,
+                                version: firmwareLabel,
+                                source: isLocal ? 'local' : (selectedOpt && selectedOpt.dataset.source ? selectedOpt.dataset.source : 'built-in'),
+                                event: 'flash_ok'
+                            })
+                        }).catch(() => {});
+                    } catch (_) { }
                 } catch (err) {
                     if (device && device.opened) {
                         try { await device.close(); } catch (_) { }
