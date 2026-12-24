@@ -32,7 +32,7 @@
             maxBytes: 512 * 1024,
             owner: 'QuyetThang-2605',
             repo: 'Fimware-TX-TYVOR-V1',
-            branch: 'feat/saolalink-v1-pcb',
+            branch: 'main',
             releasesDir: 'releases',
             repoUrl: 'https://github.com/QuyetThang-2605/Fimware-TX-TYVOR-V1',
             localFallbacks: [

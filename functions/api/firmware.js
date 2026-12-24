@@ -4,7 +4,7 @@ const REPOS = {
     v1: {
         owner: 'QuyetThang-2605',
         repo: 'Fimware-TX-TYVOR-V1',
-        branch: 'feat/saolalink-v1-pcb',
+        branch: 'main',
         dir: 'releases'
     },
     pro: {
