@@ -37,9 +37,9 @@
             repoUrl: 'https://github.com/QuyetThang-2605/Fimware-TX-TYVOR-V1',
             localFallbacks: [
                 {
-                    label: 'TYVOR V1 Latest (2026-12-18 · Built-in)',
+                    label: 'TYVOR V1 Latest (2026-12-25 · Built-in)',
                     url: '/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin',
-                    sha256: '5ec6077f5f1d5314'
+                    sha256: '3e3c5c81a65f751f'
                 },
                 {
                     label: 'TYVOR V1 Stable (2026-10-29 · 53/53 PASS)',
