@@ -39,7 +39,7 @@
                 {
                     label: 'TYVOR V1 Latest (2026-12-25 · Built-in)',
                     url: '/assets/tyvor/firmware/tyvor-v1-saolalinkv1-latest.bin',
-                    sha256: '3e3c5c81a65f751f'
+                    sha256: '6b2385624d1ba604'
                 },
                 {
                     label: 'TYVOR V1 Stable (2026-10-29 · 53/53 PASS)',
