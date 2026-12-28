@@ -341,6 +341,8 @@
         const modelButtons = document.querySelectorAll('[data-dfu-model]');
 
         let activeModelKey = 'v1';
+        let lastSyncState = 'loading';
+        let lastSyncCount = 0;
 
         if (!navigator.usb && supportWarn) {
             supportWarn.style.display = 'block';
@@ -360,6 +362,8 @@
         }
 
         function updateSyncBadge(state, cfg, count) {
+            lastSyncState = state;
+            lastSyncCount = count;
             if (syncRepoLink) {
                 syncRepoLink.href = cfg.repoUrl;
                 syncRepoLink.textContent = cfg.owner + '/' + cfg.repo + ' ↗';
@@ -481,6 +485,24 @@
         if (sourceSelect) {
             sourceSelect.addEventListener('change', syncFileWrapVisibility);
         }
+
+        // Re-translate dynamic WebDFU labels when user toggles EN/VI without reloading
+        window.addEventListener('tyvor:langchange', () => {
+            const cfg = MODEL_CONFIGS[activeModelKey];
+            if (cfg) updateSyncBadge(lastSyncState, cfg, lastSyncCount);
+            if (sourceSelect) {
+                const localOpt = sourceSelect.querySelector('option[value="local"]');
+                if (localOpt) {
+                    localOpt.textContent = msg('Choose local .bin file...', 'Chọn file .bin từ máy tính...');
+                }
+            }
+            if (logEl && logEl.textContent && logEl.textContent.startsWith('Ready ·') || (logEl && logEl.textContent && logEl.textContent.startsWith('Sẵn sàng ·'))) {
+                logEl.textContent = msg(
+                    'Ready · Hold ENTER + RIGHT USB-C → STM32 BOOTLOADER',
+                    'Sẵn sàng · Giữ ENTER + cắm USB-C bên PHẢI → STM32 BOOTLOADER'
+                );
+            }
+        });
 
         // Initial load (supports ?model=pro URL parameter)
         const urlModel = new URLSearchParams(window.location.search).get('model');

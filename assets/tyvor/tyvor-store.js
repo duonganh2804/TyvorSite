@@ -754,6 +754,147 @@
         if (loginForm) {
             const loginCard = loginForm.closest('.tyvor-section-card');
             const grid = loginCard ? loginCard.parentElement : null;
+            const loginStatusEl = document.getElementById('tyvor-login-status');
+
+            // Handle Google OAuth callback status/error parameters
+            try {
+                const qp = new URLSearchParams(window.location.search);
+                const authErr = qp.get('auth_error');
+                const authOk = qp.get('auth');
+                if (authErr) {
+                    const errMap = {
+                        google_not_configured: t(
+                            'Google Sign-In is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .dev.vars (or Cloudflare Pages settings).',
+                            'Đăng nhập Google chưa được cấu hình. Hãy thêm GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET vào file .dev.vars (hoặc cài đặt Cloudflare Pages).'
+                        ),
+                        google_cancelled: t('Google Sign-In was cancelled.', 'Bạn đã hủy đăng nhập bằng Google.'),
+                        google_state_mismatch: t('Security session expired. Please try signing in with Google again.', 'Phiên xác thực đã hết hạn. Vui lòng thử đăng nhập Google lại.'),
+                        google_email_unverified: t('Your Google account email is not verified.', 'Email Google của bạn chưa được xác minh.'),
+                        account_disabled: t('This account has been disabled.', 'Tài khoản này đã bị khóa.'),
+                        google_failed: t('Google Sign-In failed. Please try again.', 'Đăng nhập Google thất bại. Vui lòng thử lại.')
+                    };
+                    const msgText = errMap[authErr] || errMap.google_failed;
+                    if (loginStatusEl) {
+                        loginStatusEl.textContent = msgText;
+                        loginStatusEl.style.display = 'block';
+                    }
+                    showToast(msgText);
+                    window.history.replaceState({}, '', window.location.pathname);
+                } else if (authOk === 'google_ok') {
+                    showToast(t('Signed in with Google!', 'Đăng nhập bằng Google thành công!'));
+                    window.history.replaceState({}, '', window.location.pathname);
+                }
+            } catch (_) { }
+
+            let cachedPartnerSession = null;
+
+            function escPortal(s) {
+                return String(s || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatQuoteItems(itemsJson) {
+                try {
+                    const arr = JSON.parse(itemsJson || '[]');
+                    if (Array.isArray(arr) && arr.length) {
+                        return arr.map(it => escPortal(it.name || it.sku || it.id) + ' × ' + (it.qty || 1)).join(', ');
+                    }
+                } catch (_) { }
+                return t('Project / ODM-OEM Inquiry', 'Yêu cầu dự án / ODM-OEM');
+            }
+
+            function formatQuoteStatus(st) {
+                const key = String(st || 'new').toLowerCase();
+                const map = {
+                    new: t('New', 'Mới'),
+                    contacted: t('Contacted', 'Đã liên hệ'),
+                    quoted: t('Quoted', 'Đã báo giá'),
+                    closed: t('Closed', 'Hoàn tất')
+                };
+                const cls = map[key] ? 'tyvor-qstatus--' + key : 'tyvor-qstatus--new';
+                return '<span class="tyvor-qstatus ' + cls + '">' + (map[key] || escPortal(st)) + '</span>';
+            }
+
+            function renderPartnerSession(data) {
+                if (!data || !data.authenticated || !data.user || !grid) return;
+                const u = data.user;
+                const quotes = Array.isArray(data.quotes) ? data.quotes : [];
+
+                const displayName = u.full_name || u.email || 'Partner';
+                const avatarHtml = u.avatar_url
+                    ? '<img class="tyvor-portal-avatar" src="' + escPortal(u.avatar_url) + '" alt="" referrerpolicy="no-referrer"/>'
+                    : '';
+
+                const metaParts = [u.email, u.company, u.phone].filter(Boolean);
+                const countText = quotes.length
+                    ? quotes.length + ' ' + t(quotes.length === 1 ? 'request' : 'requests', 'yêu cầu')
+                    : '';
+
+                const quotesBody = quotes.length
+                    ? '<div class="tyvor-portal-table-wrap"><table class="tyvor-portal-table">' +
+                      '<thead><tr>' +
+                      '<th>' + t('Quote Code', 'Mã báo giá') + '</th>' +
+                      '<th>' + t('Items', 'Sản phẩm') + '</th>' +
+                      '<th>' + t('Status', 'Trạng thái') + '</th>' +
+                      '<th>' + t('Notes', 'Ghi chú') + '</th>' +
+                      '<th>' + t('Date', 'Ngày gửi') + '</th>' +
+                      '</tr></thead><tbody>' +
+                      quotes.map(q => {
+                          const dateStr = String(q.created_at || '').slice(0, 10);
+                          return '<tr>' +
+                              '<td class="tyvor-portal-code">' + escPortal(q.quote_code) + '</td>' +
+                              '<td>' + formatQuoteItems(q.items_json) + '</td>' +
+                              '<td>' + formatQuoteStatus(q.status) + '</td>' +
+                              '<td>' + (q.notes ? escPortal(q.notes) : '—') + '</td>' +
+                              '<td class="tyvor-portal-date">' + escPortal(dateStr) + '</td>' +
+                              '</tr>';
+                      }).join('') +
+                      '</tbody></table></div>'
+                    : '<p class="tyvor-portal-empty">' + t('No quote requests yet.', 'Chưa có yêu cầu báo giá nào.') + '</p>';
+
+                grid.className = 'tyvor-portal-shell';
+                grid.innerHTML =
+                    '<aside class="tyvor-portal-card">' +
+                        '<div class="tyvor-portal-profile-head">' +
+                            avatarHtml +
+                            '<div>' +
+                                '<h2 class="tyvor-portal-name">' + escPortal(displayName) + '</h2>' +
+                                (u.role === 'admin' ? '<div class="tyvor-portal-sub">Admin</div>' : '') +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="tyvor-portal-meta">' +
+                            metaParts.map(m => '<div>' + escPortal(m) + '</div>').join('') +
+                        '</div>' +
+                        '<div class="tyvor-portal-actions">' +
+                            (u.role === 'admin'
+                                ? '<a href="/admin/" class="tyvor-portal-btn tyvor-portal-btn--primary">' + t('Admin Console', 'Trang quản trị') + '</a>'
+                                : '<a href="/contact-us/" class="tyvor-portal-btn tyvor-portal-btn--primary">' + t('Request Quote', 'Yêu cầu báo giá') + '</a>') +
+                            '<button type="button" id="tyvor-logout-btn" class="tyvor-portal-btn">' + t('Sign Out', 'Đăng xuất') + '</button>' +
+                        '</div>' +
+                    '</aside>' +
+                    '<section class="tyvor-portal-card">' +
+                        '<div class="tyvor-portal-main-head">' +
+                            '<h2>' + t('Quote History', 'Lịch sử báo giá') + '</h2>' +
+                            (countText ? '<span class="tyvor-portal-count">' + countText + '</span>' : '') +
+                        '</div>' +
+                        quotesBody +
+                    '</section>';
+
+                const outBtn = document.getElementById('tyvor-logout-btn');
+                if (outBtn) {
+                    outBtn.addEventListener('click', async () => {
+                        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                        window.location.reload();
+                    });
+                }
+            }
+
+            window.addEventListener('tyvor:langchange', () => {
+                if (cachedPartnerSession) renderPartnerSession(cachedPartnerSession);
+            });
 
             async function refreshPartnerSession() {
                 try {
@@ -761,34 +902,8 @@
                     if (!resp.ok || !(resp.headers.get('content-type') || '').includes('application/json')) return;
                     const data = await resp.json();
                     if (data && data.authenticated && data.user && grid) {
-                        const u = data.user;
-                        const quotesRows = (data.quotes || []).length
-                            ? data.quotes.map(q =>
-                                '<tr><td><strong>' + q.quote_code + '</strong></td><td>' + q.status + '</td><td>' + (q.notes || '—') + '</td><td>' + q.created_at + '</td></tr>'
-                            ).join('')
-                            : '<tr><td colspan="4" style="text-align:center;color:#5b6b84;">' + t('No quote requests yet.', 'Chưa có yêu cầu báo giá nào.') + '</td></tr>';
-
-                        grid.innerHTML =
-                            '<div class="tyvor-section-card">' +
-                            '<h2 style="margin-top:0;">' + t('Welcome, ', 'Xin chào, ') + (u.full_name || u.email) + '</h2>' +
-                            '<p style="color:#5b6b84;">' + u.email + (u.company ? ' · ' + u.company : '') + ' · Role: <strong>' + u.role + '</strong></p>' +
-                            '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">' +
-                            (u.role === 'admin' ? '<a href="/admin/" class="button button--primary">' + t('Open Admin Console →', 'Mở Trang Quản Trị →') + '</a>' : '') +
-                            '<a href="/shop/" class="button">' + t('Browse Products', 'Xem sản phẩm') + '</a>' +
-                            '<button type="button" id="tyvor-logout-btn" class="button">' + t('Sign Out', 'Đăng xuất') + '</button>' +
-                            '</div></div>' +
-                            '<div class="tyvor-section-card">' +
-                            '<h2 style="margin-top:0;">' + t('Your Quote History', 'Lịch Sử Báo Giá Của Bạn') + '</h2>' +
-                            '<table class="tyvor-spec-table"><thead><tr><th>Code</th><th>Status</th><th>Notes</th><th>Date</th></tr></thead><tbody>' + quotesRows + '</tbody></table>' +
-                            '</div>';
-
-                        const outBtn = document.getElementById('tyvor-logout-btn');
-                        if (outBtn) {
-                            outBtn.addEventListener('click', async () => {
-                                await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
-                                window.location.reload();
-                            });
-                        }
+                        cachedPartnerSession = data;
+                        renderPartnerSession(data);
                     }
                 } catch (_) { }
             }
@@ -1273,10 +1388,28 @@
         'Your email address': 'Nhập địa chỉ email của bạn'
     };
     const VI_TITLES = {};
+    const I18N_CACHE_KEY = 'tyvor_i18n_vi_cache_v2';
     let i18nLoaded = false;
 
+    function hydrateViDictFromCache() {
+        if (i18nLoaded) return true;
+        try {
+            const raw = sessionStorage.getItem(I18N_CACHE_KEY);
+            if (!raw) return false;
+            const data = JSON.parse(raw);
+            if (data && data.texts) {
+                Object.assign(VI_DICT, data.texts);
+                if (data.placeholders) Object.assign(VI_PLACEHOLDERS, data.placeholders);
+                if (data.titles) Object.assign(VI_TITLES, data.titles);
+                i18nLoaded = true;
+                return true;
+            }
+        } catch (_) { }
+        return false;
+    }
+
     function loadFullViDict() {
-        if (i18nLoaded) return Promise.resolve();
+        if (hydrateViDictFromCache()) return Promise.resolve();
         return fetch('/assets/tyvor/tyvor-i18n-vi.json')
             .then(r => (r.ok ? r.json() : null))
             .then(data => {
@@ -1285,6 +1418,7 @@
                 if (data.placeholders) Object.assign(VI_PLACEHOLDERS, data.placeholders);
                 if (data.titles) Object.assign(VI_TITLES, data.titles);
                 i18nLoaded = true;
+                try { sessionStorage.setItem(I18N_CACHE_KEY, JSON.stringify(data)); } catch (_) { }
                 if (window.TYVOR_LANG === 'vi') applyLanguage('vi');
             })
             .catch(() => { });
@@ -1361,10 +1495,15 @@
             }
         });
 
-        // Re-render dynamic JS views (Cart, Wishlist, Search) in the active language
+        // Re-render dynamic JS views (Cart, Wishlist, Search, Theme tooltip) in the active language
         updateCartBadges();
         renderWishlistPage();
-        initSearchPage();
+        if (document.getElementById('tyvor-search-results')) initSearchPage();
+        document.querySelectorAll('.tyvor-theme-btn').forEach(btn => {
+            btn.title = window.TYVOR_THEME === 'dark'
+                ? t('Switch to Light Mode', 'Chuyển sang Giao diện Sáng')
+                : t('Switch to Dark Mode', 'Chuyển sang Giao diện Tối');
+        });
 
         // Update active state on all EN/VI toggle buttons
         document.querySelectorAll('.tyvor-lang-btn').forEach(btn => {
@@ -1415,8 +1554,9 @@
 
         let saved = 'en';
         try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { }
+        hydrateViDictFromCache();
         applyLanguage(saved);
-        loadFullViDict();
+        if (!i18nLoaded) loadFullViDict();
     }
 
     const MOON_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';

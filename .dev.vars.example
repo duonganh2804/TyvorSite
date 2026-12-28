@@ -5,3 +5,15 @@ ADMIN_PASSWORD=change-me-strong-password
 NOTIFY_EMAIL=contact@saolatek.vn
 RESEND_FROM=TYVOR Saolatek <noreply@saolatek.vn>
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-your-google-oauth-client-secret
+
+# Optional: E-commerce & Payment Gateways (uncomment when activating online checkout)
+# VIETQR_BANK_ID=MB
+# VIETQR_ACCOUNT_NO=0123456789
+# VIETQR_ACCOUNT_NAME=CONG TY TNHH SAOLATEK
+# PAYMENT_WEBHOOK_SECRET=change-me-webhook-secret
+# PAYOS_CLIENT_ID=
+# PAYOS_API_KEY=
+# PAYOS_CHECKSUM_KEY=
+# STRIPE_SECRET_KEY=

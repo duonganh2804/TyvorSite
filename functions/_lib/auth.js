@@ -115,7 +115,7 @@ export async function getAuthUser(request, env) {
     const payload = await verifyJwt(token, env.JWT_SECRET);
     if (!payload || !payload.uid) return null;
     const user = await env.DB.prepare(
-        'SELECT id, email, full_name, company, phone, role, status, created_at FROM users WHERE id = ?'
+        'SELECT id, email, full_name, company, phone, role, status, avatar_url, created_at FROM users WHERE id = ?'
     ).bind(payload.uid).first();
     if (!user || user.status === 'disabled') return null;
     return user;
