@@ -16,6 +16,10 @@ export async function onRequestGet({ request, env }) {
     }
 
     const state = randomHex(24);
+    const rawNext = (url.searchParams.get('next') || '').trim();
+    const safeNext = (rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.startsWith('/api/'))
+        ? rawNext.slice(0, 240)
+        : '';
     const redirectUri = (env.GOOGLE_REDIRECT_URI || '').trim() || (url.origin + '/api/auth/google/callback');
 
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -28,7 +32,8 @@ export async function onRequestGet({ request, env }) {
 
     const isHttps = url.protocol === 'https:';
     const secureFlag = isHttps ? '; Secure' : '';
-    const stateCookie = `${STATE_COOKIE}=${state}; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=600${secureFlag}`;
+    const cookieVal = safeNext ? `${state}|${encodeURIComponent(safeNext)}` : state;
+    const stateCookie = `${STATE_COOKIE}=${cookieVal}; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=600${secureFlag}`;
 
     return new Response(null, {
         status: 302,

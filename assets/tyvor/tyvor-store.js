@@ -580,7 +580,57 @@
             }
         }
 
+        let quoteAuthChecked = false;
+        let quoteAuthUser = null;
+
+        function redirectToLoginForQuote(customNext) {
+            const nextPath = customNext || (window.location.pathname + window.location.search);
+            window.location.href = '/login/?next=' + encodeURIComponent(nextPath);
+        }
+
+        function autofillQuoteFormsFromUser() {
+            if (!quoteAuthUser) return;
+            const forms = [
+                document.getElementById('tyvor-product-quote-form'),
+                document.getElementById('tyvor-project-quote-form')
+            ].filter(Boolean);
+            forms.forEach(form => {
+                const setIfEmpty = (sel, val) => {
+                    if (!val) return;
+                    const el = form.querySelector(sel);
+                    if (el && !el.value) el.value = val;
+                };
+                setIfEmpty('input[name="name"]', quoteAuthUser.full_name);
+                setIfEmpty('input[name="email"]', quoteAuthUser.email);
+                setIfEmpty('input[name="phone"]', quoteAuthUser.phone);
+                setIfEmpty('input[name="company"]', quoteAuthUser.company);
+            });
+        }
+
+        // Check session once so we can auto-fill quote forms or redirect guests straight to /login/
+        fetch('/api/auth/me', { credentials: 'same-origin' })
+            .then(r => (r.ok && (r.headers.get('content-type') || '').includes('application/json')) ? r.json() : null)
+            .then(data => {
+                quoteAuthChecked = true;
+                quoteAuthUser = (data && data.authenticated && data.user) ? data.user : null;
+                autofillQuoteFormsFromUser();
+            })
+            .catch(() => { });
+
+        // Clicking "Proceed to Quote Request" in Cart / Cart Drawer redirects guests straight to /login/
+        document.addEventListener('click', e => {
+            const link = e.target.closest('a[href="/contact-us/?inquiry=cart"]');
+            if (link && quoteAuthChecked && !quoteAuthUser) {
+                e.preventDefault();
+                redirectToLoginForQuote('/contact-us/?inquiry=cart');
+            }
+        });
+
         async function submitQuotePayload(payload, statusEl, formEl, clearCartAfter) {
+            if (quoteAuthChecked && !quoteAuthUser) {
+                redirectToLoginForQuote();
+                return;
+            }
             try {
                 const resp = await fetch('/api/quotes', {
                     method: 'POST',
@@ -589,6 +639,10 @@
                     body: JSON.stringify(payload)
                 });
                 const data = await resp.json().catch(() => ({}));
+                if (resp.status === 401 || data.code === 'AUTH_REQUIRED') {
+                    redirectToLoginForQuote();
+                    return;
+                }
                 if (resp.ok && data.ok) {
                     if (clearCartAfter) {
                         saveList(CART_KEY, []);
@@ -604,6 +658,7 @@
                     }
                     showToast(t('Quote ' + data.quote_code + ' submitted!', 'Đã gửi báo giá ' + data.quote_code + '!'));
                     formEl.reset();
+                    autofillQuoteFormsFromUser();
                     return;
                 }
                 showToast(data.error || t('Please check required fields.', 'Vui lòng kiểm tra lại thông tin bắt buộc.'));
@@ -695,6 +750,10 @@
                         credentials: 'same-origin',
                         body: JSON.stringify(payload)
                     });
+                    if (isQuote && resp.status === 401) {
+                        redirectToLoginForQuote();
+                        return;
+                    }
                     const ct = resp.headers.get('content-type') || '';
                     if (resp.ok && ct.includes('application/json')) {
                         const data = await resp.json();
@@ -756,11 +815,19 @@
             const grid = loginCard ? loginCard.parentElement : null;
             const loginStatusEl = document.getElementById('tyvor-login-status');
 
-            // Handle Google OAuth callback status/error parameters
+            let safeNextUrl = '';
+            // Handle Google OAuth callback status/error & login-required return URL
             try {
                 const qp = new URLSearchParams(window.location.search);
+                const rawNext = (qp.get('next') || '').trim();
+                if (rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.startsWith('/api/')) {
+                    safeNextUrl = rawNext;
+                    const gBtn = document.getElementById('tyvor-google-login-btn');
+                    if (gBtn) gBtn.href = '/api/auth/google?next=' + encodeURIComponent(safeNextUrl);
+                }
                 const authErr = qp.get('auth_error');
                 const authOk = qp.get('auth');
+                const reason = qp.get('reason');
                 if (authErr) {
                     const errMap = {
                         google_not_configured: t(
@@ -780,6 +847,18 @@
                     }
                     showToast(msgText);
                     window.history.replaceState({}, '', window.location.pathname);
+                } else if (reason === 'quote_required') {
+                    const msgText = t(
+                        'Please sign in or create an account to place an order or request a quote.',
+                        'Vui lòng đăng nhập hoặc tạo tài khoản để mua hàng và gửi yêu cầu báo giá.'
+                    );
+                    if (loginStatusEl) {
+                        loginStatusEl.style.background = '#eff6ff';
+                        loginStatusEl.style.borderColor = '#bfdbfe';
+                        loginStatusEl.style.color = '#1e3a8a';
+                        loginStatusEl.textContent = msgText;
+                        loginStatusEl.style.display = 'block';
+                    }
                 } else if (authOk === 'google_ok') {
                     showToast(t('Signed in with Google!', 'Đăng nhập bằng Google thành công!'));
                     window.history.replaceState({}, '', window.location.pathname);
@@ -923,7 +1002,9 @@
                     const data = await resp.json().catch(() => ({}));
                     if (resp.ok && data.ok) {
                         showToast(t('Signed in successfully!', 'Đăng nhập thành công!'));
-                        if (data.user && data.user.role === 'admin') {
+                        if (safeNextUrl) {
+                            window.location.href = safeNextUrl;
+                        } else if (data.user && data.user.role === 'admin') {
                             window.location.href = '/admin/';
                         } else {
                             refreshPartnerSession();
@@ -962,7 +1043,11 @@
                         const data = await resp.json().catch(() => ({}));
                         if (resp.ok && data.ok) {
                             showToast(t('Partner account created! Signed in.', 'Đã tạo tài khoản đối tác & đăng nhập thành công!'));
-                            refreshPartnerSession();
+                            if (safeNextUrl) {
+                                window.location.href = safeNextUrl;
+                            } else {
+                                refreshPartnerSession();
+                            }
                         } else {
                             const errMsg = data.error || t('Registration failed.', 'Đăng ký thất bại.');
                             if (statusEl) { statusEl.style.display = 'block'; statusEl.textContent = errMsg; }

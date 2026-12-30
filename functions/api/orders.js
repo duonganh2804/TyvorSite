@@ -71,14 +71,25 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+    const authUser = await getAuthUser(request, env).catch(() => null);
+    if (!authUser) {
+        return json(
+            {
+                ok: false,
+                code: 'AUTH_REQUIRED',
+                error: 'Please sign in or create an account to place an order.'
+            },
+            401
+        );
+    }
+
     const body = await readJsonBody(request);
     if (!body) return errorJson('Invalid JSON payload', 400);
 
-    const authUser = await getAuthUser(request, env);
-    const customerName = cleanStr(body.customer_name || body.name || authUser?.full_name, 120);
-    const email = cleanStr(body.email || authUser?.email, 160).toLowerCase();
-    const phone = cleanStr(body.phone || authUser?.phone, 40);
-    const company = cleanStr(body.company || authUser?.company, 160);
+    const customerName = cleanStr(body.customer_name || body.name || authUser.full_name, 120);
+    const email = cleanStr(body.email || authUser.email, 160).toLowerCase();
+    const phone = cleanStr(body.phone || authUser.phone, 40);
+    const company = cleanStr(body.company || authUser.company, 160);
     const shippingAddress = cleanStr(body.shipping_address, 300);
     const shippingCity = cleanStr(body.shipping_city, 100);
     const shippingCountry = cleanStr(body.shipping_country || 'VN', 10).toUpperCase();

@@ -15,5 +15,14 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
+/assets/tyvor/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/tyvor/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/tyvor/*.json
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/tyvor/firmware/*
   Cache-Control: public, max-age=3600

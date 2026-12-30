@@ -39,7 +39,18 @@ export async function onRequestGet({ request, env }) {
 
     const code = url.searchParams.get('code') || '';
     const state = url.searchParams.get('state') || '';
-    const savedState = getCookie(request, STATE_COOKIE) || '';
+    const rawSavedCookie = getCookie(request, STATE_COOKIE) || '';
+    const pipeIdx = rawSavedCookie.indexOf('|');
+    const savedState = pipeIdx === -1 ? rawSavedCookie : rawSavedCookie.slice(0, pipeIdx);
+    let safeNext = '';
+    if (pipeIdx !== -1) {
+        try {
+            const decoded = decodeURIComponent(rawSavedCookie.slice(pipeIdx + 1));
+            if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.startsWith('/api/')) {
+                safeNext = decoded;
+            }
+        } catch (_) { }
+    }
 
     if (!code || !state || !savedState || state !== savedState) {
         return redirectError(url, request, 'google_state_mismatch');
@@ -140,7 +151,7 @@ export async function onRequestGet({ request, env }) {
 
         // 4) Issue standard tyvor_session JWT cookie and redirect
         const sessionToken = await signJwt({ uid: user.id, role: user.role }, env.JWT_SECRET);
-        const dest = user.role === 'admin' ? '/admin/' : '/login/?auth=google_ok';
+        const dest = safeNext || (user.role === 'admin' ? '/admin/' : '/login/?auth=google_ok');
 
         const headers = new Headers();
         headers.set('Location', url.origin + dest);

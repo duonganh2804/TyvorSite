@@ -3,14 +3,26 @@ import { getAuthUser } from '../_lib/auth.js';
 import { sendEmail, escHtml } from '../_lib/email.js';
 
 export async function onRequestPost({ request, env }) {
+    const user = await getAuthUser(request, env).catch(() => null);
+    if (!user) {
+        return json(
+            {
+                ok: false,
+                code: 'AUTH_REQUIRED',
+                error: 'Please sign in or create an account to submit a quote request.'
+            },
+            401
+        );
+    }
+
     const body = await readJsonBody(request);
     if (!body) return errorJson('Invalid JSON payload', 400);
 
     const quoteType = body.quote_type === 'project' ? 'project' : 'product';
-    const customerName = cleanStr(body.name || body.customer_name, 120);
-    const company = cleanStr(body.company, 160);
-    const email = cleanStr(body.email, 160).toLowerCase();
-    const phone = cleanStr(body.phone, 40);
+    const customerName = cleanStr(body.name || body.customer_name || user.full_name, 120);
+    const company = cleanStr(body.company || user.company, 160);
+    const email = cleanStr(body.email || user.email, 160).toLowerCase();
+    const phone = cleanStr(body.phone || user.phone, 40);
     const customerType = cleanStr(body.customer_type, 80);
     const projectScope = cleanStr(body.project_scope, 160);
     const quantityTier = cleanStr(body.quantity_tier, 80);
@@ -27,8 +39,6 @@ export async function onRequestPost({ request, env }) {
     if (quoteType === 'project' && !notes) {
         return errorJson('Please describe your project requirements.', 400);
     }
-
-    const user = await getAuthUser(request, env).catch(() => null);
 
     // Generate structured quote code: TVR-2026-0001XX (product) or TVR-PRJ-2026-0001XX (project)
     const year = new Date().getFullYear();
