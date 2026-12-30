@@ -21,10 +21,56 @@
     <link href="/assets/fonts.googleapis.com/css_c53260d6.css" rel="stylesheet"/>
     <script async src="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/dist/theme-bundle.font.js"></script>
     <link data-stencil-stylesheet="" href="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/css/theme-b71ac2a0-c91f-013f-0e44-6ac23dbe5adc.css" rel="stylesheet"/>
-    <link href="/assets/tyvor/tyvor-custom.css" rel="stylesheet"/>
-    <script defer src="/assets/tyvor/tyvor-store.js?v=20261230"></script>
+    <link href="/assets/tyvor/tyvor-custom.css?v=20261230c" rel="stylesheet"/>
+    <script defer src="/assets/tyvor/tyvor-store.js?v=20261230c"></script>
+    <style>
+        body.tyvor-login-page-docked .tyvor-login-stage {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9988;
+            background: #0b1628 url('/assets/tyvor/banners/spotlight-tyvor-v1.jpg') center center / cover no-repeat;
+        }
+        body.tyvor-login-page-docked::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: rgba(11, 22, 40, 0.24);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            pointer-events: none;
+        }
+        body.tyvor-login-page-docked #tyvor-auth-shell {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 410px;
+            margin: 0 !important;
+            z-index: 9995;
+            background: #ffffff;
+            box-shadow: -12px 0 36px rgba(11, 34, 71, 0.18);
+            overflow-y: auto;
+        }
+        body.tyvor-login-page-docked #tyvor-auth-shell .tyvor-section-card {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            border: 0 !important;
+            margin: 0 !important;
+            min-height: 100%;
+            padding: 32px 32px !important;
+        }
+        html[data-theme="dark"] body.tyvor-login-page-docked #tyvor-auth-shell,
+        html[data-theme="dark"] body.tyvor-login-page-docked #tyvor-auth-shell .tyvor-section-card {
+            background: #131d30 !important;
+        }
+    </style>
 </head>
-<body class="page-type-page" data-page-type="page" style="--swiper-pagination-bullet-inactive-color: transparent;--swiper-pagination-color: #001B44; --scroll: 0">
+<body class="page-type-page tyvor-login-page-docked" data-page-type="page" style="--swiper-pagination-bullet-inactive-color: transparent;--swiper-pagination-color: #001B44; --scroll: 0">
 <svg class="icons-svg-sprite" data-src="/assets/cdn11.bigcommerce.com/s-fnms1h2bjh/stencil/dd70f290-ea90-013d-b1db-2a63f90e6b3a/e/fe275520-cab0-013f-99d0-6aff4a67bcd3/img/icon-sprite.svg"></svg>
 <a class="skip-to-main-link" href="#main-content">Skip to main content</a>
 
@@ -199,29 +245,28 @@
             </ol>
         </nav>
     </div>
-            <main class="page">
-                <h1 class="page-heading">TYVOR &amp; Saolatek Partner Portal</h1>
-                <div class="tyvor-grid-2">
-                    <div class="tyvor-section-card">
-                        <h2 style="margin-top:0;" data-vi="Đăng Nhập">Sign In</h2>
-                        <div id="tyvor-login-status" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;"></div>
-                        <form id="tyvor-login-form" class="form">
-                            <div class="form-field">
-                                <label class="form-label" for="login_email" data-vi="Địa chỉ Email">Email Address</label>
-                                <input class="form-input" id="login_email" required type="email" placeholder="partner@company.com"/>
-                            </div>
-                            <div class="form-field">
-                                <label class="form-label" for="login_pass" data-vi="Mật khẩu">Password</label>
-                                <input class="form-input" id="login_pass" required type="password" placeholder="Password"/>
-                            </div>
-                            <button type="submit" class="button button--primary" style="width:100%;" data-vi="Đăng Nhập">Sign In</button>
-                        </form>
-                        <div style="display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:#64748b;font-size:12.5px;font-weight:600;">
-                            <span style="flex:1;height:1px;background:#e2e8f0;"></span>
-                            <span data-vi="hoặc">or</span>
-                            <span style="flex:1;height:1px;background:#e2e8f0;"></span>
+            <main class="page" style="padding-top:8px;">
+                <div class="tyvor-login-stage" aria-hidden="true"></div>
+                <div id="tyvor-auth-shell">
+                    <div id="tyvor-login-card" class="tyvor-section-card">
+                        <div class="tyvor-auth-drawer-head">
+                            <h1 style="margin:0;font-size:22px;font-weight:700;color:#0b2247;" data-vi="Đăng Nhập">Log In</h1>
+                            <a href="/" class="tyvor-auth-close" aria-label="Close" style="text-decoration:none;">&times;</a>
                         </div>
-                        <a href="/api/auth/google" id="tyvor-google-login-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:44px;padding:0 16px;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,0.06);transition:background 0.15s ease,border-color 0.15s ease;" onmouseover="this.style.background='#f8fafc';this.style.borderColor='#94a3b8';" onmouseout="this.style.background='#ffffff';this.style.borderColor='#cbd5e1';">
+                        <div id="tyvor-login-status" class="tyvor-auth-err"></div>
+                        <form id="tyvor-login-form" class="form">
+                            <div class="tyvor-auth-field">
+                                <label for="login_email" data-vi="Địa chỉ Email">Email Address</label>
+                                <input class="tyvor-auth-input" id="login_email" required type="email" placeholder="partner@company.com"/>
+                            </div>
+                            <div class="tyvor-auth-field">
+                                <label for="login_pass" data-vi="Mật khẩu">Password</label>
+                                <input class="tyvor-auth-input" id="login_pass" required type="password" placeholder="Password"/>
+                            </div>
+                            <button type="submit" class="tyvor-auth-submit" data-vi="Đăng Nhập">Login</button>
+                        </form>
+                        <div class="tyvor-auth-divider"><span data-vi="hoặc">or</span></div>
+                        <a href="/api/auth/google" id="tyvor-google-login-btn" class="tyvor-auth-google">
                             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
                                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -230,34 +275,42 @@
                             </svg>
                             <span data-vi="Tiếp tục với Google">Continue with Google</span>
                         </a>
+                        <div class="tyvor-auth-switch">
+                            <button type="button" id="tyvor-show-register-btn" class="tyvor-auth-switch-btn" data-vi="Tạo tài khoản mới">Create an account</button>
+                        </div>
                     </div>
-                    <div class="tyvor-section-card">
-                        <h2 style="margin-top:0;" data-vi="Đăng Ký Tài Khoản Đối Tác">Register Partner Account</h2>
-                        <p style="color:#42526e;line-height:1.6;margin-bottom:16px;" data-vi="Đăng ký cùng <strong>Công ty TNHH Saolatek</strong> để nhận báo giá số lượng cho TYVOR V1 Base, triển khai Edu DIY Kit và theo dõi lịch sử báo giá trực tuyến.">Register with <strong>Saolatek Co., Ltd.</strong> for volume quotes on TYVOR V1 Base, academic Edu DIY Kit deployments, and online quote tracking.</p>
+                    <div id="tyvor-register-card" class="tyvor-section-card" style="display:none;">
+                        <div class="tyvor-auth-drawer-head">
+                            <h2 style="margin:0;font-size:22px;font-weight:700;color:#0b2247;" data-vi="Tạo Tài Khoản">Create Account</h2>
+                            <a href="/" class="tyvor-auth-close" aria-label="Close" style="text-decoration:none;">&times;</a>
+                        </div>
+                        <div id="tyvor-reg-status" class="tyvor-auth-err"></div>
                         <form id="tyvor-register-form" class="form">
-                            <div class="form-field">
-                                <label class="form-label" for="reg_name" data-vi="Họ và tên *">Full Name *</label>
-                                <input class="form-input" id="reg_name" name="full_name" required type="text" placeholder="Nguyen Van A"/>
+                            <div class="tyvor-auth-field">
+                                <label for="reg_name" data-vi="Họ và tên *">Full Name *</label>
+                                <input class="tyvor-auth-input" id="reg_name" name="full_name" required type="text" placeholder="Nguyen Van A"/>
                             </div>
-                            <div class="form-field">
-                                <label class="form-label" for="reg_company" data-vi="Công ty / Trường học / Tổ chức *">Company / Organization *</label>
-                                <input class="form-input" id="reg_company" name="company" required type="text" placeholder="Company or University"/>
+                            <div class="tyvor-auth-field">
+                                <label for="reg_company" data-vi="Công ty / Tổ chức *">Company / Organization *</label>
+                                <input class="tyvor-auth-input" id="reg_company" name="company" required type="text" placeholder="Company or University"/>
                             </div>
-                            <div class="form-field">
-                                <label class="form-label" for="reg_phone" data-vi="Số điện thoại / Zalo">Phone / Zalo</label>
-                                <input class="form-input" id="reg_phone" name="phone" type="tel" placeholder="+84 ..."/>
+                            <div class="tyvor-auth-field">
+                                <label for="reg_phone" data-vi="Số điện thoại / Zalo">Phone / Zalo</label>
+                                <input class="tyvor-auth-input" id="reg_phone" name="phone" type="tel" placeholder="+84 ..."/>
                             </div>
-                            <div class="form-field">
-                                <label class="form-label" for="reg_email" data-vi="Email công việc *">Work Email *</label>
-                                <input class="form-input" id="reg_email" name="email" required type="email" placeholder="partner@company.com"/>
+                            <div class="tyvor-auth-field">
+                                <label for="reg_email" data-vi="Địa chỉ Email *">Email Address *</label>
+                                <input class="tyvor-auth-input" id="reg_email" name="email" required type="email" placeholder="partner@company.com"/>
                             </div>
-                            <div class="form-field">
-                                <label class="form-label" for="reg_pass" data-vi="Mật khẩu (tối thiểu 6 ký tự) *">Password (min 6 chars) *</label>
-                                <input class="form-input" id="reg_pass" name="password" required minlength="6" type="password" placeholder="••••••••"/>
+                            <div class="tyvor-auth-field">
+                                <label for="reg_pass" data-vi="Mật khẩu (tối thiểu 6 ký tự) *">Password (min 6 chars) *</label>
+                                <input class="tyvor-auth-input" id="reg_pass" name="password" required minlength="6" type="password" placeholder="••••••••"/>
                             </div>
-                            <div id="tyvor-reg-status" style="display:none;margin-bottom:12px;font-size:13px;font-weight:600;color:#d90429;"></div>
-                            <button type="submit" class="button button--primary" style="width:100%;" data-vi="Tạo Tài Khoản Đối Tác">Create Partner Account</button>
+                            <button type="submit" class="tyvor-auth-submit" data-vi="Tạo Tài Khoản">Create Account</button>
                         </form>
+                        <div class="tyvor-auth-switch">
+                            <button type="button" id="tyvor-show-login-btn" class="tyvor-auth-switch-btn" data-vi="Quay lại Đăng Nhập">Back to Login</button>
+                        </div>
                     </div>
                 </div>
             </main>

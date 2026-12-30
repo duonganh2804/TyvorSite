@@ -582,10 +582,176 @@
 
         let quoteAuthChecked = false;
         let quoteAuthUser = null;
+        let quoteAuthPromise = null;
+        let authDrawerNextUrl = '';
+
+        const GOOGLE_SVG =
+            '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">' +
+            '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+            '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+            '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
+            '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
+            '</svg>';
+
+        function ensureAuthDrawer() {
+            let drawer = document.getElementById('tyvor-auth-drawer');
+            if (drawer) return drawer;
+
+            const backdrop = document.createElement('div');
+            backdrop.id = 'tyvor-auth-backdrop';
+            backdrop.className = 'tyvor-auth-backdrop';
+            backdrop.addEventListener('click', closeAuthDrawer);
+
+            drawer = document.createElement('aside');
+            drawer.id = 'tyvor-auth-drawer';
+            drawer.className = 'tyvor-auth-drawer';
+            drawer.setAttribute('aria-hidden', 'true');
+
+            document.body.appendChild(backdrop);
+            document.body.appendChild(drawer);
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeAuthDrawer();
+            });
+            return drawer;
+        }
+
+        function closeAuthDrawer() {
+            const drawer = document.getElementById('tyvor-auth-drawer');
+            const backdrop = document.getElementById('tyvor-auth-backdrop');
+            if (drawer) {
+                if (document.activeElement && drawer.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
+                drawer.classList.remove('is-open');
+                drawer.setAttribute('aria-hidden', 'true');
+            }
+            if (backdrop) backdrop.classList.remove('is-open');
+        }
+
+        function renderAuthDrawer(mode) {
+            const drawer = ensureAuthDrawer();
+            const isReg = mode === 'register';
+            const nextParam = authDrawerNextUrl ? '?next=' + encodeURIComponent(authDrawerNextUrl) : '';
+
+            drawer.innerHTML =
+                '<div class="tyvor-auth-drawer-head">' +
+                    '<h2>' + (isReg ? t('Create Account', 'Tạo Tài Khoản') : t('Log In', 'Đăng Nhập')) + '</h2>' +
+                    '<button type="button" class="tyvor-auth-close" aria-label="Close">&times;</button>' +
+                '</div>' +
+                '<div id="tyvor-drawer-err" class="tyvor-auth-err"></div>' +
+                (isReg
+                    ? '<form id="tyvor-drawer-reg-form">' +
+                        '<div class="tyvor-auth-field"><label>' + t('Full Name *', 'Họ và tên *') + '</label><input class="tyvor-auth-input" name="full_name" required type="text" placeholder="' + t('Nguyen Van A', 'Nguyễn Văn A') + '"/></div>' +
+                        '<div class="tyvor-auth-field"><label>' + t('Company / Organization *', 'Công ty / Tổ chức *') + '</label><input class="tyvor-auth-input" name="company" required type="text" placeholder="' + t('Company or University', 'Công ty / Trường đại học') + '"/></div>' +
+                        '<div class="tyvor-auth-field"><label>' + t('Phone / Zalo', 'Số điện thoại / Zalo') + '</label><input class="tyvor-auth-input" name="phone" type="tel" placeholder="+84 ..."/></div>' +
+                        '<div class="tyvor-auth-field"><label>' + t('Email Address *', 'Địa chỉ Email *') + '</label><input class="tyvor-auth-input" name="email" required type="email" placeholder="partner@company.com"/></div>' +
+                        '<div class="tyvor-auth-field"><label>' + t('Password (min 6 chars) *', 'Mật khẩu (tối thiểu 6 ký tự) *') + '</label><input class="tyvor-auth-input" name="password" required minlength="6" type="password" placeholder="••••••••"/></div>' +
+                        '<button type="submit" class="tyvor-auth-submit">' + t('Create Account', 'Tạo Tài Khoản') + '</button>' +
+                      '</form>' +
+                      '<div class="tyvor-auth-switch"><button type="button" id="tyvor-drawer-to-login" class="tyvor-auth-switch-btn">' + t('Back to Login', 'Quay lại Đăng Nhập') + '</button></div>'
+                    : '<form id="tyvor-drawer-login-form">' +
+                        '<div class="tyvor-auth-field"><label>' + t('Email Address', 'Địa chỉ Email') + '</label><input class="tyvor-auth-input" name="email" required type="email" placeholder="Email"/></div>' +
+                        '<div class="tyvor-auth-field"><label>' + t('Password', 'Mật khẩu') + '</label><input class="tyvor-auth-input" name="password" required type="password" placeholder="' + t('Password', 'Mật khẩu') + '"/></div>' +
+                        '<button type="submit" class="tyvor-auth-submit">' + t('Login', 'Đăng Nhập') + '</button>' +
+                      '</form>' +
+                      '<div class="tyvor-auth-divider"><span>' + t('or', 'hoặc') + '</span></div>' +
+                      '<a href="/api/auth/google' + nextParam + '" class="tyvor-auth-google">' + GOOGLE_SVG + '<span>' + t('Continue with Google', 'Tiếp tục với Google') + '</span></a>' +
+                      '<div class="tyvor-auth-switch"><button type="button" id="tyvor-drawer-to-reg" class="tyvor-auth-switch-btn">' + t('Create an account', 'Tạo tài khoản mới') + '</button></div>');
+
+            drawer.querySelector('.tyvor-auth-close')?.addEventListener('click', closeAuthDrawer);
+            drawer.querySelector('#tyvor-drawer-to-reg')?.addEventListener('click', () => renderAuthDrawer('register'));
+            drawer.querySelector('#tyvor-drawer-to-login')?.addEventListener('click', () => renderAuthDrawer('login'));
+
+            const errBox = drawer.querySelector('#tyvor-drawer-err');
+            const showErr = msg => {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.style.display = 'block';
+            };
+
+            const onAuthSuccess = user => {
+                quoteAuthChecked = true;
+                quoteAuthUser = user;
+                closeAuthDrawer();
+                if (authDrawerNextUrl && authDrawerNextUrl !== (window.location.pathname + window.location.search)) {
+                    window.location.href = authDrawerNextUrl;
+                } else if (user && user.role === 'admin' && !authDrawerNextUrl) {
+                    window.location.href = '/admin/';
+                } else {
+                    autofillQuoteFormsFromUser();
+                    showToast(t('Signed in successfully!', 'Đăng nhập thành công!'));
+                }
+            };
+
+            drawer.querySelector('#tyvor-drawer-login-form')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                try {
+                    const resp = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({
+                            email: (fd.get('email') || '').toString().trim(),
+                            password: (fd.get('password') || '').toString()
+                        })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (resp.ok && data.ok) {
+                        onAuthSuccess(data.user);
+                    } else {
+                        showErr(data.error || t('Invalid email or password.', 'Sai email hoặc mật khẩu.'));
+                    }
+                } catch (_) {
+                    showErr(t('Unable to reach backend API.', 'Không kết nối được máy chủ Backend.'));
+                }
+            });
+
+            drawer.querySelector('#tyvor-drawer-reg-form')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                try {
+                    const resp = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({
+                            full_name: (fd.get('full_name') || '').toString().trim(),
+                            company: (fd.get('company') || '').toString().trim(),
+                            phone: (fd.get('phone') || '').toString().trim(),
+                            email: (fd.get('email') || '').toString().trim(),
+                            password: (fd.get('password') || '').toString()
+                        })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (resp.ok && data.ok) {
+                        onAuthSuccess(data.user);
+                    } else {
+                        showErr(data.error || t('Registration failed.', 'Đăng ký thất bại.'));
+                    }
+                } catch (_) {
+                    showErr(t('Unable to reach backend API.', 'Không kết nối được máy chủ Backend.'));
+                }
+            });
+        }
+
+        function openAuthDrawer(nextUrl, mode) {
+            authDrawerNextUrl = nextUrl || '';
+            renderAuthDrawer(mode || 'login');
+            const drawer = document.getElementById('tyvor-auth-drawer');
+            const backdrop = document.getElementById('tyvor-auth-backdrop');
+            requestAnimationFrame(() => {
+                if (backdrop) backdrop.classList.add('is-open');
+                if (drawer) {
+                    drawer.classList.add('is-open');
+                    drawer.setAttribute('aria-hidden', 'false');
+                }
+            });
+        }
 
         function redirectToLoginForQuote(customNext) {
             const nextPath = customNext || (window.location.pathname + window.location.search);
-            window.location.href = '/login/?next=' + encodeURIComponent(nextPath);
+            openAuthDrawer(nextPath, 'login');
         }
 
         function autofillQuoteFormsFromUser() {
@@ -607,22 +773,56 @@
             });
         }
 
-        // Check session once so we can auto-fill quote forms or redirect guests straight to /login/
-        fetch('/api/auth/me', { credentials: 'same-origin' })
+        // Check session once so we can auto-fill quote forms or open Oxbot-style login drawer
+        quoteAuthPromise = fetch('/api/auth/me', { credentials: 'same-origin' })
             .then(r => (r.ok && (r.headers.get('content-type') || '').includes('application/json')) ? r.json() : null)
             .then(data => {
                 quoteAuthChecked = true;
                 quoteAuthUser = (data && data.authenticated && data.user) ? data.user : null;
                 autofillQuoteFormsFromUser();
+                return quoteAuthUser;
             })
-            .catch(() => { });
+            .catch(() => {
+                quoteAuthChecked = true;
+                return null;
+            });
 
-        // Clicking "Proceed to Quote Request" in Cart / Cart Drawer redirects guests straight to /login/
-        document.addEventListener('click', e => {
-            const link = e.target.closest('a[href="/contact-us/?inquiry=cart"]');
-            if (link && quoteAuthChecked && !quoteAuthUser) {
-                e.preventDefault();
-                redirectToLoginForQuote('/contact-us/?inquiry=cart');
+        // Clicking Account icon in header (on any page except /login/) or Proceed to Quote blurs the current page and opens the right-side Login drawer
+        document.addEventListener('click', async e => {
+            const quoteLink = e.target.closest('a[href="/contact-us/?inquiry=cart"]');
+            if (quoteLink) {
+                if (!quoteAuthChecked && quoteAuthPromise) {
+                    e.preventDefault();
+                    const u = await quoteAuthPromise;
+                    if (u) {
+                        window.location.href = '/contact-us/?inquiry=cart';
+                    } else {
+                        openAuthDrawer('/contact-us/?inquiry=cart', 'login');
+                    }
+                    return;
+                }
+                if (!quoteAuthUser) {
+                    e.preventDefault();
+                    openAuthDrawer('/contact-us/?inquiry=cart', 'login');
+                }
+                return;
+            }
+            const loginLink = e.target.closest('header.header a[href="/login/"], .halo-menu-sidebar a[href="/login/"]');
+            if (loginLink && window.location.pathname !== '/login/') {
+                if (!quoteAuthChecked && quoteAuthPromise) {
+                    e.preventDefault();
+                    const u = await quoteAuthPromise;
+                    if (u) {
+                        window.location.href = '/login/';
+                    } else {
+                        openAuthDrawer(window.location.pathname + window.location.search, 'login');
+                    }
+                    return;
+                }
+                if (!quoteAuthUser) {
+                    e.preventDefault();
+                    openAuthDrawer(window.location.pathname + window.location.search, 'login');
+                }
             }
         });
 
@@ -811,9 +1011,26 @@
 
         const loginForm = document.getElementById('tyvor-login-form');
         if (loginForm) {
-            const loginCard = loginForm.closest('.tyvor-section-card');
-            const grid = loginCard ? loginCard.parentElement : null;
+            const loginCard = document.getElementById('tyvor-login-card') || loginForm.closest('.tyvor-section-card');
+            const registerCard = document.getElementById('tyvor-register-card');
+            const grid = document.getElementById('tyvor-auth-shell') || (loginCard ? loginCard.parentElement : null);
             const loginStatusEl = document.getElementById('tyvor-login-status');
+
+            const showRegBtn = document.getElementById('tyvor-show-register-btn');
+            const showLoginBtn = document.getElementById('tyvor-show-login-btn');
+            function setAuthCardMode(mode) {
+                if (!loginCard || !registerCard) return;
+                const isReg = mode === 'register';
+                loginCard.style.display = isReg ? 'none' : 'block';
+                registerCard.style.display = isReg ? 'block' : 'none';
+            }
+            if (showRegBtn) showRegBtn.addEventListener('click', () => setAuthCardMode('register'));
+            if (showLoginBtn) showLoginBtn.addEventListener('click', () => setAuthCardMode('login'));
+            try {
+                if (new URLSearchParams(window.location.search).get('mode') === 'register') {
+                    setAuthCardMode('register');
+                }
+            } catch (_) { }
 
             let safeNextUrl = '';
             // Handle Google OAuth callback status/error & login-required return URL
@@ -934,6 +1151,9 @@
                       '</tbody></table></div>'
                     : '<p class="tyvor-portal-empty">' + t('No quote requests yet.', 'Chưa có yêu cầu báo giá nào.') + '</p>';
 
+                document.body.classList.remove('tyvor-login-page-docked');
+                document.querySelector('.tyvor-login-stage')?.remove();
+                grid.removeAttribute('style');
                 grid.className = 'tyvor-portal-shell';
                 grid.innerHTML =
                     '<aside class="tyvor-portal-card">' +

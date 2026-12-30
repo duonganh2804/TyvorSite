@@ -3251,3 +3251,285 @@ html[data-theme="dark"] .tyvor-portal-table td {
     color: #e2e8f0 !important;
     border-bottom-color: #1e2d47 !important;
 }
+
+/* ==========================================================================
+   Oxbot-Style Slide-In Login / Register Drawer & Clean Auth Form
+   ========================================================================== */
+.tyvor-auth-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.tyvor-auth-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tyvor-auth-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 410px;
+    background: #ffffff;
+    z-index: 9999;
+    padding: 28px 30px;
+    overflow-y: auto;
+    box-shadow: -12px 0 36px rgba(11, 34, 71, 0.14);
+    transform: translateX(100%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.tyvor-auth-drawer.is-open {
+    transform: translateX(0);
+}
+
+.tyvor-auth-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tyvor-auth-drawer-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0b2247;
+}
+
+.tyvor-auth-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tyvor-auth-close:hover {
+    background: #f1f5f9;
+    color: #0b2247;
+}
+
+.tyvor-auth-field {
+    margin-bottom: 16px;
+}
+
+.tyvor-auth-field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0b2247;
+    margin-bottom: 7px;
+}
+
+.tyvor-auth-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.tyvor-auth-input:focus {
+    border-color: #0b2247;
+    box-shadow: 0 0 0 3px rgba(11, 34, 71, 0.08);
+}
+
+.tyvor-auth-submit {
+    width: 100%;
+    height: 46px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: #d90429;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.tyvor-auth-submit:hover {
+    background: #b80322;
+}
+
+.tyvor-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: #94a3b8;
+    font-size: 12.5px;
+}
+
+.tyvor-auth-divider::before,
+.tyvor-auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.tyvor-auth-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.tyvor-auth-google:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.tyvor-auth-switch {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.tyvor-auth-switch-btn {
+    border: 0;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b2247;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.tyvor-auth-switch-btn:hover {
+    color: #d90429;
+}
+
+.tyvor-auth-err {
+    display: none;
+    margin-bottom: 14px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .tyvor-auth-drawer {
+    background: #131d30 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-drawer-head {
+    border-bottom-color: #243550 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-drawer-head h2,
+html[data-theme="dark"] .tyvor-auth-field label,
+html[data-theme="dark"] .tyvor-auth-switch-btn {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-close {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-close:hover {
+    background: #1e2d47 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-input,
+html[data-theme="dark"] .tyvor-auth-google {
+    background: #19253b !important;
+    border-color: #2a3e5e !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .tyvor-auth-divider::before,
+html[data-theme="dark"] .tyvor-auth-divider::after {
+    background: #243550 !important;
+}
+
+/* Standalone /login/ page: Oxbot-style right-docked panel over blurred backdrop */
+body.tyvor-login-page-docked .tyvor-login-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: url('/assets/tyvor/banners/hero-3d-studio-bg.jpg?v=3') center center / cover no-repeat;
+}
+
+body.tyvor-login-page-docked .tyvor-login-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 22, 40, 0.36);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body.tyvor-login-page-docked #tyvor-auth-shell {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 !important;
+    z-index: 9995;
+    background: #ffffff;
+    box-shadow: -12px 0 36px rgba(11, 34, 71, 0.16);
+    overflow-y: auto;
+}
+
+body.tyvor-login-page-docked #tyvor-auth-shell .tyvor-section-card {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    min-height: 100%;
+    padding: 32px 32px !important;
+}
+
+html[data-theme="dark"] body.tyvor-login-page-docked #tyvor-auth-shell,
+html[data-theme="dark"] body.tyvor-login-page-docked #tyvor-auth-shell .tyvor-section-card {
+    background: #131d30 !important;
+}

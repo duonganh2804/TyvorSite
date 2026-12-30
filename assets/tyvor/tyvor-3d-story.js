@@ -233,7 +233,7 @@
         addPanel(0xd8dde4, 10, 12, -11, 4, 4, 0, Math.PI / 3);
         addPanel(0x475569, 12, 8, 0, -6, -10, 0, 0);
 
-        const rt = pmrem.fromScene(envScene, 0.06);
+        const rt = pmrem.fromScene(envScene, 0.04);
         pmrem.dispose();
         return rt.texture;
     }
